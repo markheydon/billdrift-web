@@ -36,10 +36,11 @@ Approved binding decisions use **Accepted**. Amend with an inline status note (s
 | ADR | Title | Status | Agent note |
 | --- | --- | --- | --- |
 | [0001](./adr-0001-pure-domain-library.md) | Pure domain library without external dependencies | Accepted | Binding |
-| [0002](./adr-0002-azure-blob-and-table-persistence.md) | Azure Blob and Table persistence layout | Accepted | Binding |
-| [0003](./adr-0003-reconciliation-engine-pipeline.md) | Deterministic reconciliation engine and product-matching precedence | Accepted | Binding |
-| [0004](./adr-0004-exception-surfacing-separate-from-mismatches.md) | Exception surfacing separate from engine mismatches | Accepted | Binding |
-| [0005](./adr-0005-approval-exports-changesets-only.md) | Human approval exports changesets only | Accepted | Binding |
-| [0006](./adr-0006-immutable-run-archives.md) | Immutable reconciliation run archives | Accepted | Binding |
-| [0007](./adr-0007-catalogue-reconciliation-price-replacement.md) | Standalone catalogue reconciliation and price replacement fixes | Accepted | Binding |
-| [0008](./adr-0008-reconciliation-item-classification-rules.md) | Reconciliation item classification rule precedence | Accepted | Binding |
+| [0002](./adr-0002-azure-blob-and-table-persistence.md) | Azure Blob and Table persistence layout | Accepted | Binding for retained features; catalogue persistence needs a new ADR ([0009](./adr-0009-catalogue-first-product-boundary.md)) |
+| [0003](./adr-0003-reconciliation-engine-pipeline.md) | Deterministic reconciliation engine and product-matching precedence | Accepted | Retained reconciliation only ([0009](./adr-0009-catalogue-first-product-boundary.md)) |
+| [0004](./adr-0004-exception-surfacing-separate-from-mismatches.md) | Exception surfacing separate from engine mismatches | Accepted | Retained reconciliation only ([0009](./adr-0009-catalogue-first-product-boundary.md)) |
+| [0005](./adr-0005-approval-exports-changesets-only.md) | Human approval exports changesets only | Accepted | Retained billing export path; "v1" in body means former BillDrift release. Sync destination writes need a new ADR ([0009](./adr-0009-catalogue-first-product-boundary.md)) |
+| [0006](./adr-0006-immutable-run-archives.md) | Immutable reconciliation run archives | Accepted | Retained reconciliation only ([0009](./adr-0009-catalogue-first-product-boundary.md)) |
+| [0007](./adr-0007-catalogue-reconciliation-price-replacement.md) | Standalone catalogue reconciliation and price replacement fixes | Accepted | Stripe price-reconciliation, not the authoritative business catalogue ([0009](./adr-0009-catalogue-first-product-boundary.md)) |
+| [0008](./adr-0008-reconciliation-item-classification-rules.md) | Reconciliation item classification rule precedence | Accepted | Retained reconciliation only ([0009](./adr-0009-catalogue-first-product-boundary.md)) |
+| [0009](./adr-0009-catalogue-first-product-boundary.md) | Catalogue-first product boundary | Accepted | Binding for product scope and new catalogue work |

@@ -2,7 +2,7 @@
 
 Synthetic fixtures for Giacom `SubscriptionManagementReport.csv` ingestion tests.
 
-Production CSV exports were unavailable when this feature was implemented; fixtures exercise header alias variants and scope rules enforced by `SubscriptionManagementCsvIngester` and tests in `tests/BillDrift.Infrastructure.Tests/Ingestion/`.
+Production CSV exports were unavailable when this feature was implemented; fixtures exercise header alias variants and scope rules enforced by `SubscriptionManagementCsvIngester` and tests in `tests/CatalogCore.Infrastructure.Tests/Ingestion/`.
 
 | Fixture | Purpose |
 |---------|---------|

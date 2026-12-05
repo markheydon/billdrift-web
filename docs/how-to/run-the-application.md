@@ -2,7 +2,7 @@
 
 ## When to use this guide
 
-You want to start the distributed BillDrift stack (API, Blazor operator UI, Azurite-backed storage) for manual validation or operator workflows.
+You want to start the distributed CatalogCore stack (API, Blazor operator UI, Azurite-backed storage) for manual validation or operator workflows.
 
 ## Prerequisites
 
@@ -16,7 +16,7 @@ You want to start the distributed BillDrift stack (API, Blazor operator UI, Azur
 From the repository root:
 
 ```bash
-dotnet run --project src/BillDrift.AppHost
+dotnet run --project src/CatalogCore.AppHost
 ```
 
 Alternatively, use the Aspire CLI from the repository root if you prefer (`aspire start --non-interactive`); both launch the same distributed application model.
@@ -34,7 +34,7 @@ Health endpoints exist on API and Web at `/health`.
 3. Review exceptions, classification, and catalogue checks as applicable.
 4. Create approval proposals, review them, and export approved changesets (no unattended Stripe writes; see [reconciliation workflow](../explanation/reconciliation-workflow.md)).
 
-Exercise each primary workflow through the operator UI (imports, reconciliation run, exceptions, classification, catalogue checks, approval proposals, export). Test fixtures live under `tests/fixtures/` and back automated tests in `tests/BillDrift.*.Tests/`.
+Exercise each primary workflow through the operator UI (imports, reconciliation run, exceptions, classification, catalogue checks, approval proposals, export). Test fixtures live under `tests/fixtures/` and back automated tests in `tests/CatalogCore.*.Tests/`.
 
 ### 4. Operator identity in development
 
@@ -43,7 +43,7 @@ Approval APIs resolve operator context on the server ([ADR-0005](../../adr/adr-0
 - `X-Operator-Id`: sets the operator identifier for the request.
 - `X-Operator-ReadOnly: true`: denies approval write access even if an id is present.
 
-Outside Development these headers are ignored. When authentication is wired in, use claims and the `ApprovalOperator` role (`OperatorContextResolver` in `BillDrift.Api`).
+Outside Development these headers are ignored. When authentication is wired in, use claims and the `ApprovalOperator` role (`OperatorContextResolver` in `CatalogCore.Api`).
 
 ## Troubleshooting
 

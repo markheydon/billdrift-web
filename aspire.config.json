@@ -1,6 +1,6 @@
 {
   "appHost": {
-    "path": "src/BillDrift.AppHost/BillDrift.AppHost.csproj",
+    "path": "src/CatalogCore.AppHost/CatalogCore.AppHost.csproj",
     "language": "csharp"
   },
   "sdk": {

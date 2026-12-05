@@ -44,7 +44,7 @@ Repeat this cycle until the analyze pass reports no **CRITICAL** or **HIGH** iss
 
 Start the next loop only after step 2 is done (or step 1 reported no significant issues).
 
-This is a **tasks and paperwork gap-filling** exercise only. **Do not** implement product code, change `BillDrift.slnx` projects, or run build/test gates meant for implementation.
+This is a **tasks and paperwork gap-filling** exercise only. **Do not** implement product code, change `CatalogCore.slnx` projects, or run build/test gates meant for implementation.
 
 Do **not** edit `.specify/` or Spec Kit skill files unless the user explicitly asks (see [AGENTS.md](../../AGENTS.md)).
 

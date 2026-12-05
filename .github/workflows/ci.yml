@@ -61,13 +61,13 @@ jobs:
           global-json-file: global.json
 
       - name: Restore dependencies
-        run: dotnet restore BillDrift.slnx
+        run: dotnet restore CatalogCore.slnx
 
       - name: Verify formatting
-        run: dotnet format BillDrift.slnx --no-restore --verify-no-changes --verbosity minimal
+        run: dotnet format CatalogCore.slnx --no-restore --verify-no-changes --verbosity minimal
 
       - name: Build solution
-        run: dotnet build BillDrift.slnx --no-restore
+        run: dotnet build CatalogCore.slnx --no-restore
 
       - name: Trust ASP.NET HTTPS development certificate
         run: |
@@ -77,4 +77,4 @@ jobs:
       - name: Run tests
         run: |
           export SSL_CERT_DIR="$HOME/.aspnet/dev-certs/trust:/etc/ssl/certs"
-          dotnet test BillDrift.slnx --no-build --verbosity normal
+          dotnet test CatalogCore.slnx --no-build --verbosity normal

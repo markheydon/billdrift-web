@@ -27,7 +27,7 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 
 ## Local dependencies
 
-- **Azure Storage emulator** for storage integration tests: modelled only in **BillDrift.AppHost** (`RunAsEmulator()` on Azure Storage). Infrastructure integration tests start that AppHost through `Aspire.Hosting.Testing` (Docker required). Do not add manual Azurite boot to the Dev Container.
+- **Azure Storage emulator** for storage integration tests: modelled only in **CatalogCore.AppHost** (`RunAsEmulator()` on Azure Storage). Infrastructure integration tests start that AppHost through `Aspire.Hosting.Testing` (Docker required). Do not add manual Azurite boot to the Dev Container.
 - **Solo Dev Vault** (`sv`): Dev Container feature installs the CLI; use `solo-vault.json` and `sv run` for local secrets (requires `az login` in the container). Do not commit manifests with secret values.
 
 ## Skills
@@ -82,7 +82,7 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 
 ## Aspire and dependencies
 
-When a distributed app is modelled in the BillDrift AppHost, consume every integrated resource through the DI registrations and client types from the matching Aspire integration package. Do **not** construct connections from guessed or hard-coded connection strings when AppHost already models that resource.
+When a distributed app is modelled in the CatalogCore AppHost, consume every integrated resource through the DI registrations and client types from the matching Aspire integration package. Do **not** construct connections from guessed or hard-coded connection strings when AppHost already models that resource.
 
 Do not unit-test Aspire AppHost resource modelling or orchestration.
 
@@ -101,9 +101,11 @@ Do not add or remove NuGet packages unless the user has explicitly instructed th
 
 ## Spec Kit
 
-The Dev Container includes the Specify CLI (`spec-kit` feature). Repository Spec Kit assets (`.specify/`, `specs/`, `.cursor/skills/speckit-*`) are not checked in until Spec Kit is initialised again for the next product direction. Until then, use `GOALS.md`, `SCOPE.md`, and `adr/` for product constraints. Do not edit `.specify/` templates or Spec Kit skill sources unless the user explicitly asks.
+The Dev Container includes the Specify CLI (`spec-kit` feature). **Roadmaps only** are checked in under `specs/**/roadmap.md`, sequenced from [ROADMAP.md](ROADMAP.md). A roadmap row names a slice; it is not permission to implement without a Spec Kit feature spec and tasks. Do not add `spec.md`, `plan.md`, or `tasks.md` under `specs/` unless the user asks for Spec Kit specify work.
 
-When `specs/` and `.specify/memory/constitution.md` are present, ground feature work in Spec Kit; where the constitution conflicts with this file on test tooling, `CONVENTIONS.md` wins until amended.
+`.specify/` and `.cursor/skills/speckit-*` are still absent until Spec Kit is re-initialised (`/speckit-constitution` and related steps). Until then, use `GOALS.md`, `SCOPE.md`, `ROADMAP.md`, and `adr/` for product constraints. Do not edit `.specify/` templates or Spec Kit skill sources unless the user explicitly asks.
+
+When `.specify/memory/constitution.md` and per-feature specs exist, ground feature work in Spec Kit; where the constitution conflicts with this file on test tooling, `CONVENTIONS.md` wins until amended.
 
 Typical flow once Spec Kit is active:
 
@@ -123,7 +125,7 @@ Typical flow once Spec Kit is active:
 ## Task Routing
 
 - **Code** (`src/`, `tests/`): `CONVENTIONS.md` and path-scoped rules in `.cursor/rules/`.
-- **New product work:** `GOALS.md`, `SCOPE.md`, ADRs, and `implementation-guardrails`; add Spec Kit under `specs/` when reintroduced.
+- **New product work:** `GOALS.md`, `SCOPE.md`, `ROADMAP.md`, ADRs, and `implementation-guardrails`; run Spec Kit specify/plan/tasks for one roadmap row at a time after re-init.
 - **Documentation** (`**/*.md` except `adr/`): `project-documentation` skill.
 - **ADRs** (`adr/*.md`): ADR skill only.
 - **Feature specs** (`specs/**`): Spec Kit skills and constitution when present.
@@ -142,10 +144,10 @@ Before opening a PR (run the full test suite with Docker available so storage in
 
 ```bash
 bash scripts/verify-no-em-dash.sh
-dotnet format BillDrift.slnx --verify-no-changes
-dotnet restore BillDrift.slnx
-dotnet build BillDrift.slnx --no-restore
-dotnet test BillDrift.slnx --no-build
+dotnet format CatalogCore.slnx --verify-no-changes
+dotnet restore CatalogCore.slnx
+dotnet build CatalogCore.slnx --no-restore
+dotnet test CatalogCore.slnx --no-build
 ```
 
 For a full clean verification, use the sequence in [`.cursor/rules/dotnet-build-quality.mdc`](.cursor/rules/dotnet-build-quality.mdc).

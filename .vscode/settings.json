@@ -1,4 +1,4 @@
 {
     "aspire.enableSettingsFileCreationPromptOnStartup": false,
-    "dotnet.defaultSolution": "BillDrift.slnx"
+    "dotnet.defaultSolution": "CatalogCore.slnx"
 }
