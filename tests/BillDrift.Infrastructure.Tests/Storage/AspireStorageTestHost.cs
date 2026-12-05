@@ -82,7 +82,11 @@ internal static class AspireStorageTestHost
         }
         catch (Exception ex)
         {
-            _startupFailure = ex;
+            if (ex is not OperationCanceledException)
+            {
+                _startupFailure = ex;
+            }
+
             throw;
         }
         finally

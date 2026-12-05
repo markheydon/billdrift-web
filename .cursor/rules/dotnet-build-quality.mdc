@@ -32,6 +32,6 @@ At this point, all tests should pass and the build should be clean. If any of th
 
 ## Integration Tests and Container Runtime Checks
 
-Some integration tests require Azurite (Azure Storage emulator). CI starts Azurite via Docker before running tests.
+Some integration tests start the BillDrift AppHost storage emulator through `Aspire.Hosting.Testing`, which requires a container runtime (Docker). In CI, `CI=true` is set and those tests fail rather than skip if the host cannot start.
 
-If Azurite-dependent tests fail locally, first check whether Docker or Podman is available and running. If neither can be made available, report the issue as an environment prerequisite problem, not as a completed test failure.
+If storage integration tests fail or skip locally, first check whether Docker or Podman is available and running. If neither can be made available, report the issue as an environment prerequisite problem, not as a completed test failure.

@@ -18,10 +18,20 @@ internal static class AzureStorageTestSupport
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
+            if (IsContinuousIntegration())
+            {
+                throw new InvalidOperationException(
+                    "Aspire storage integration tests require Docker and a working AppHost test host in CI.",
+                    ex);
+            }
+
             Assert.Skip(
                 $"Aspire storage emulator not available. Ensure Docker is running. {ex.Message}");
         }
     }
+
+    private static bool IsContinuousIntegration() =>
+        string.Equals(Environment.GetEnvironmentVariable("CI"), "true", StringComparison.OrdinalIgnoreCase);
 
     public static string GetBlobsConnectionString() => AspireStorageTestHost.GetBlobsConnectionString();
 
