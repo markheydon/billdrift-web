@@ -61,7 +61,7 @@ Architectural rules are in [`adr/`](../../adr/) (see [adr/README.md](../../adr/R
 - **HTTP API:** `BillDrift.Api`
 - **Operator UI:** `BillDrift.Web` (Fluent UI Blazor)
 
-Key ADRs: engine determinism and matching ([ADR-0003](../../adr/adr-0003-reconciliation-engine-pipeline.md)), exception surfacing ([ADR-0004](../../adr/adr-0004-exception-surfacing-separate-from-mismatches.md)), approval export-only ([ADR-0005](../../adr/adr-0005-approval-exports-changesets-only.md)), storage layout ([ADR-0002](../../adr/adr-0002-azure-blob-and-table-persistence.md)).
+Key ADRs: engine determinism and matching ([ADR-0003](../../adr/adr-0003-reconciliation-engine-pipeline.md)), item classification ([ADR-0008](../../adr/adr-0008-reconciliation-item-classification-rules.md)), exception surfacing ([ADR-0004](../../adr/adr-0004-exception-surfacing-separate-from-mismatches.md)), approval export-only ([ADR-0005](../../adr/adr-0005-approval-exports-changesets-only.md)), storage layout ([ADR-0002](../../adr/adr-0002-azure-blob-and-table-persistence.md)).
 
 See [projects and features](../reference/projects-and-features.md) for a project map.
 

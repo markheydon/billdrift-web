@@ -99,16 +99,34 @@ Do not add or remove NuGet packages unless the user has explicitly instructed th
 - xUnit v3, built-in `Assert`, NSubstitute; fixture and integration tests for ingestion and APIs.
 - Do **not** add Playwright, browser E2E projects, or a `playwright-cli` skill. Browser checks stay manual or in-editor when needed.
 
-## Spec Kit (tooling only)
+## Spec Kit
 
-The Dev Container includes the Specify CLI (`spec-kit` feature). Repository Spec Kit folders and agent skills are not present until Spec Kit is initialised again for the next product direction.
+The Dev Container includes the Specify CLI (`spec-kit` feature). Repository Spec Kit assets (`.specify/`, `specs/`, `.cursor/skills/speckit-*`) are not checked in until Spec Kit is initialised again for the next product direction. Until then, use `GOALS.md`, `SCOPE.md`, and `adr/` for product constraints. Do not edit `.specify/` templates or Spec Kit skill sources unless the user explicitly asks.
+
+When `specs/` and `.specify/memory/constitution.md` are present, ground feature work in Spec Kit; where the constitution conflicts with this file on test tooling, `CONVENTIONS.md` wins until amended.
+
+Typical flow once Spec Kit is active:
+
+```text
+/speckit-constitution → /speckit-specify → /speckit-plan → /speckit-tasks
+  → (optional) do-analyse-after-tasks → do-implement → (optional) do-converge-after-implement
+  → (optional) loop-code-review
+```
+
+| Cursor command | Role |
+| --- | --- |
+| [do-analyse-after-tasks.md](.cursor/commands/do-analyse-after-tasks.md) | Optional pre-implementation audit of spec/plan/tasks |
+| [do-implement.md](.cursor/commands/do-implement.md) | Implement `tasks.md` with branch, build/test, and PR conventions |
+| [do-converge-after-implement.md](.cursor/commands/do-converge-after-implement.md) | Optional post-implementation gap pass |
+| [loop-code-review.md](.cursor/commands/loop-code-review.md) | Looped merge-readiness review |
 
 ## Task Routing
 
 - **Code** (`src/`, `tests/`): `CONVENTIONS.md` and path-scoped rules in `.cursor/rules/`.
-- **New product work:** `GOALS.md`, `SCOPE.md`, ADRs, and `implementation-guardrails` until Spec Kit is reintroduced.
+- **New product work:** `GOALS.md`, `SCOPE.md`, ADRs, and `implementation-guardrails`; add Spec Kit under `specs/` when reintroduced.
 - **Documentation** (`**/*.md` except `adr/`): `project-documentation` skill.
 - **ADRs** (`adr/*.md`): ADR skill only.
+- **Feature specs** (`specs/**`): Spec Kit skills and constitution when present.
 
 ## Not allowed without explicit instruction
 

@@ -1,6 +1,6 @@
 # Classification Test Fixtures
 
-Maps JSON fixtures under this directory to `ClassificationRuleEngine` tests in `tests/BillDrift.Application.Tests/Classification/`.
+Maps JSON fixtures under this directory to `ClassificationRuleEngine` tests in `tests/BillDrift.Application.Tests/Classification/` ([ADR-0008](../../../adr/adr-0008-reconciliation-item-classification-rules.md)).
 
 | Fixture | Scenario | Expected |
 |---------|----------|----------|

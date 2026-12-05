@@ -1,6 +1,6 @@
 # Reconciliation Test Fixtures
 
-Sanitized test data for the billing reconciliation engine (`004-reconciliation-engine`).
+Sanitized test data for the billing reconciliation engine ([ADR-0003](../../../adr/adr-0003-reconciliation-engine-pipeline.md)).
 
 ## Policy
 
@@ -9,19 +9,19 @@ Sanitized test data for the billing reconciliation engine (`004-reconciliation-e
 
 ## Fixture Files
 
-| File | Quickstart Scenario | Validates |
-|------|---------------------|-----------|
-| `clean-match-all-domains.json` | Scenario 1 | All domains aligned, zero mismatches |
-| `missing-in-stripe.json` | Scenario 2 | MissingInStripe + CreateMissingItem |
-| `quantity-mismatch.json` | Scenario 3 | QuantityMismatch + UpdateQuantity |
-| `billing-frequency-mismatch.json` | Scenario 4 | BillingFrequencyMismatch + SwitchPrice |
-| `price-mismatch.json` | Scenario 5 | PriceMismatch |
-| `catalogue-missing.json` | Scenario 6 | CatalogueMissing + CreateOrUpdateCatalogueEntry |
-| `mapping-missing.json` | Scenario 7 | MappingMissing, no bill-impacting actions |
-| `mapping-ambiguous.json` | Scenario 8 | MappingAmbiguous |
-| `non-csp-supplier-line.json` | Scenario 9 | Non-CSP MappingMissing warning |
-| `duplicate-stripe-items.json` | Edge case | Duplicate Stripe → MappingAmbiguous |
-| `supplier-orphan-line.json` | US3 scenario 5 | Orphan supplier line |
+| File | Scenario name | Validates |
+|------|---------------|-----------|
+| `clean-match-all-domains.json` | `clean-match-all-domains` | All domains aligned, zero mismatches |
+| `missing-in-stripe.json` | `missing-in-stripe` | MissingInStripe + CreateMissingItem |
+| `quantity-mismatch.json` | `quantity-mismatch` | QuantityMismatch + UpdateQuantity |
+| `billing-frequency-mismatch.json` | `billing-frequency-mismatch` | BillingFrequencyMismatch + SwitchPrice |
+| `price-mismatch.json` | `price-mismatch` | PriceMismatch |
+| `catalogue-missing.json` | `catalogue-missing` | CatalogueMissing + CreateOrUpdateCatalogueEntry |
+| `mapping-missing.json` | `mapping-missing` | MappingMissing, no bill-impacting actions |
+| `mapping-ambiguous.json` | `mapping-ambiguous` | MappingAmbiguous |
+| `non-csp-supplier-line.json` | `non-csp-supplier-line` | Non-CSP MappingMissing warning |
+| `duplicate-stripe-items.json` | `duplicate-stripe-items` | Duplicate Stripe → MappingAmbiguous |
+| `supplier-orphan-line.json` | `supplier-orphan-line` | Orphan supplier line |
 | `expected/quantity-mismatch-run.json` | Golden run | Deterministic mismatch output |
 
 ## Loading Fixtures

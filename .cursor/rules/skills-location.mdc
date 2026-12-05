@@ -16,6 +16,7 @@ Project-authored agent skills live in `.agents/skills/`. Cursor plugin skills lo
 | `tests/**/*.cs` | [testing.mdc](testing.mdc) | `run-tests`, `code-testing`, `platform-detection` |
 | `**/*.md` (except `adr/`) | [markdown.mdc](markdown.mdc) | `project-documentation` |
 | `adr/*.md` | [adr.mdc](adr.mdc) | `create-architectural-decision-record` |
+| `specs/**` | (no glob rule) | Spec Kit: `.cursor/skills/speckit-*` via `/speckit-*` or [do-implement](../commands/do-implement.md) when present |
 | `.cursor/skills/fluentui-blazor-usage/**` | (no glob rule) | `fluentui-blazor-usage` for Fluent UI Blazor operator UI |
 
 Precedence and the full plugin catalogue: [`AGENTS.md`](../../AGENTS.md) (Skills).

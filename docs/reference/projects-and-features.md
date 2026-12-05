@@ -19,7 +19,7 @@
 | Ingestion parsers and archives | `src/BillDrift.Infrastructure/Import/`, `.../Ingestion/` | [ADR-0002](../../adr/adr-0002-azure-blob-and-table-persistence.md) |
 | Reconciliation engine | `src/BillDrift.Application/Reconciliation/` | [ADR-0003](../../adr/adr-0003-reconciliation-engine-pipeline.md) |
 | Exception surfacing | `src/BillDrift.Application/Reconciliation/ExceptionSurfacing/` | [ADR-0004](../../adr/adr-0004-exception-surfacing-separate-from-mismatches.md) |
-| Classification | `src/BillDrift.Application/Classification/` | (see tests and API endpoints) |
+| Classification | `src/BillDrift.Application/Classification/` | [ADR-0008](../../adr/adr-0008-reconciliation-item-classification-rules.md) |
 | Approval and export | `src/BillDrift.Application/Approval/`, `.../Infrastructure/Approval/` | [ADR-0005](../../adr/adr-0005-approval-exports-changesets-only.md) |
 | Run history | `src/BillDrift.Application/History/`, `.../Infrastructure/History/` | [ADR-0006](../../adr/adr-0006-immutable-run-archives.md) |
 | Catalogue reconciliation | `src/BillDrift.Application/CatalogueReconciliation/` | [ADR-0007](../../adr/adr-0007-catalogue-reconciliation-price-replacement.md) |
