@@ -12,6 +12,8 @@ updates:
       - markheydon
     labels:
       - type/chore
+      - status/todo
+      - priority/medium
     ignore:
       - dependency-name: "Microsoft.Extensions.*"
         update-types:
@@ -83,6 +85,8 @@ updates:
       - markheydon
     labels:
       - type/chore
+      - status/todo
+      - priority/medium
     groups:
       github-actions:
         patterns:
@@ -104,6 +108,8 @@ updates:
       - markheydon
     labels:
       - type/chore
+      - status/todo
+      - priority/medium
     groups:
       devcontainers:
         patterns:

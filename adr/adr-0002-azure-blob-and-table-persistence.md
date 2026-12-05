@@ -38,7 +38,7 @@ Run history defaults to a **24-month** retention period (`RunHistoryStorageOptio
 
 ### Positive
 
-- **POS-001**: Aligns with Aspire-emulated storage for local development and CI (Azurite).
+- **POS-001**: Aligns with Aspire-emulated Azurite for local AppHost runs; storage integration tests use the same model via `Aspire.Hosting.Testing` (Docker required in CI and locally for those tests).
 - **POS-002**: Separates bulky JSON from queryable index rows.
 - **POS-003**: Keeps secrets and connection resolution in the host, not in the Blazor app.
 

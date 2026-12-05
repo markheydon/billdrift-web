@@ -12,7 +12,7 @@ public sealed class AzureTableItemClassificationStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task SaveOverrideAsync_RoundTripsOverride()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var cancellationToken = TestContext.Current.CancellationToken;
         var tableServiceClient = AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetTablesConnectionString());

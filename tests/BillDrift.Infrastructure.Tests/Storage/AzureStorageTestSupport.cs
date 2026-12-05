@@ -10,11 +10,11 @@ internal static class AzureStorageTestSupport
 {
     public const string IntegrationTrait = "Integration";
 
-    public static void EnsureAvailableOrSkip()
+    public static async Task EnsureAvailableOrSkipAsync(CancellationToken cancellationToken = default)
     {
         try
         {
-            AspireStorageTestHost.EnsureStartedAsync().GetAwaiter().GetResult();
+            await AspireStorageTestHost.EnsureStartedAsync(cancellationToken).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
@@ -23,17 +23,9 @@ internal static class AzureStorageTestSupport
         }
     }
 
-    public static string GetBlobsConnectionString()
-    {
-        EnsureAvailableOrSkip();
-        return AspireStorageTestHost.GetBlobsConnectionString();
-    }
+    public static string GetBlobsConnectionString() => AspireStorageTestHost.GetBlobsConnectionString();
 
-    public static string GetTablesConnectionString()
-    {
-        EnsureAvailableOrSkip();
-        return AspireStorageTestHost.GetTablesConnectionString();
-    }
+    public static string GetTablesConnectionString() => AspireStorageTestHost.GetTablesConnectionString();
 
     /// <summary>Returns the blob service connection string for tests that need a single connection for both clients.</summary>
     public static string GetConnectionString() => GetBlobsConnectionString();

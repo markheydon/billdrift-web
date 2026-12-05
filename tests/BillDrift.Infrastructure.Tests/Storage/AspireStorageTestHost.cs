@@ -45,26 +45,37 @@ internal static class AspireStorageTestHost
                 .CreateAsync<Projects.BillDrift_AppHost>(["UseVolumes=false"], cancellationToken)
                 .ConfigureAwait(false);
 
-            var app = await appHost.BuildAsync(cancellationToken).ConfigureAwait(false);
-            await app.StartAsync(cancellationToken).ConfigureAwait(false);
+            DistributedApplication? app = await appHost.BuildAsync(cancellationToken).ConfigureAwait(false);
+            try
+            {
+                await app.StartAsync(cancellationToken).ConfigureAwait(false);
 
-            using var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            timeoutSource.CancelAfter(StartupTimeout);
+                using var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                timeoutSource.CancelAfter(StartupTimeout);
 
-            await app.ResourceNotifications
-                .WaitForResourceHealthyAsync("blobs", timeoutSource.Token)
-                .ConfigureAwait(false);
-            await app.ResourceNotifications
-                .WaitForResourceHealthyAsync("tables", timeoutSource.Token)
-                .ConfigureAwait(false);
+                await app.ResourceNotifications
+                    .WaitForResourceHealthyAsync("blobs", timeoutSource.Token)
+                    .ConfigureAwait(false);
+                await app.ResourceNotifications
+                    .WaitForResourceHealthyAsync("tables", timeoutSource.Token)
+                    .ConfigureAwait(false);
 
-            _blobsConnectionString = await app
-                .GetConnectionStringAsync("blobs", timeoutSource.Token)
-                .ConfigureAwait(false);
-            _tablesConnectionString = await app
-                .GetConnectionStringAsync("tables", timeoutSource.Token)
-                .ConfigureAwait(false);
-            _app = app;
+                _blobsConnectionString = await app
+                    .GetConnectionStringAsync("blobs", timeoutSource.Token)
+                    .ConfigureAwait(false);
+                _tablesConnectionString = await app
+                    .GetConnectionStringAsync("tables", timeoutSource.Token)
+                    .ConfigureAwait(false);
+                _app = app;
+                app = null;
+            }
+            finally
+            {
+                if (app is not null)
+                {
+                    await app.DisposeAsync().ConfigureAwait(false);
+                }
+            }
         }
         catch (Exception ex)
         {

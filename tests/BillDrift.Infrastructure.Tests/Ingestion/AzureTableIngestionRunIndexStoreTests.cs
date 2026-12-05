@@ -12,7 +12,7 @@ public sealed class AzureTableIngestionRunIndexStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Ingestion_run_round_trips_through_table()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var store = CreateStore($"ingestiontable{Guid.NewGuid():N}");
         var ingestionId = Guid.NewGuid();
@@ -52,7 +52,7 @@ public sealed class AzureTableIngestionRunIndexStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Retail_pricing_run_round_trips_through_table()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var store = CreateStore($"retailtable{Guid.NewGuid():N}");
         var ingestionId = Guid.NewGuid();

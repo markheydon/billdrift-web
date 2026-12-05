@@ -11,7 +11,7 @@ public sealed class AzureCatalogueReconciliationStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Catalogue_run_round_trips_through_blob_and_table()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var options = Options.Create(new CatalogueReconciliationStorageOptions
         {

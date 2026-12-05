@@ -14,7 +14,7 @@ public sealed class AzureTableRunHistoryStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Run_index_round_trips_through_table()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var tableName = $"runhistorytest{Guid.NewGuid():N}";
         var store = CreateStore(tableName);
@@ -33,7 +33,7 @@ public sealed class AzureTableRunHistoryStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Audit_events_append_on_persist_operations()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var tableName = $"runhistoryaudit{Guid.NewGuid():N}";
         var store = CreateStore(tableName);
@@ -78,7 +78,7 @@ public sealed class AzureBlobRunArchiveStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Blob_round_trip_and_manifest_hash_validates()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var containerName = $"runhistoryblob{Guid.NewGuid():N}";
         var store = CreateStore(containerName);
@@ -107,7 +107,7 @@ public sealed class AzureBlobRunArchiveStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Absent_input_domain_reads_as_empty_snapshot_not_error()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var containerName = $"runhistoryblob{Guid.NewGuid():N}";
         var store = CreateStore(containerName);
@@ -136,7 +136,7 @@ public sealed class AzureBlobRunArchiveStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Missing_run_still_throws_not_found_on_input_read()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var containerName = $"runhistoryblob{Guid.NewGuid():N}";
         var store = CreateStore(containerName);

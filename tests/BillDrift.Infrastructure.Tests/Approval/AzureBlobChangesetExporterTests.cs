@@ -14,7 +14,7 @@ public sealed class AzureBlobChangesetExporterTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Blob_round_trip_against_azurite_when_available()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var cancellationToken = TestContext.Current.CancellationToken;
         var blobClient = AzureStorageTestSupport.CreateBlobServiceClient(AzureStorageTestSupport.GetConnectionString());
