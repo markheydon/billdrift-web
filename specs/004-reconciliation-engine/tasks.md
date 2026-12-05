@@ -2,9 +2,9 @@
 
 **Input**: Design documents from `/specs/004-reconciliation-engine/`
 
-**Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/, quickstart.md; `001-billing-domain-model` complete (domain reconciliation types, `ProductMapping`, `ReconciliationInputs`); `IProductMappingResolver` in Application; `003-stripe-csv-ingestion` complete (Stripe raw ingest — normalizers may be stubbed for fixture-based tests)
+**Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/, quickstart.md; `001-billing-domain-model` complete (domain reconciliation types, `ProductMapping`, `ReconciliationInputs`); `IProductMappingResolver` in Application; `003-stripe-csv-ingestion` complete (Stripe raw ingest  -  normalizers may be stubbed for fixture-based tests)
 
-**UI note**: Backend-only — no Blazor reconciliation UI or Stripe write workflow in scope (see plan.md Out of Scope).
+**UI note**: Backend-only  -  no Blazor reconciliation UI or Stripe write workflow in scope (see plan.md Out of Scope).
 
 **Tests**: Included per constitution Principle II, `quickstart.md` validation scenarios, and `contracts/mismatch-rules.md` test contract.
 
@@ -56,7 +56,7 @@
 
 ---
 
-## Phase 3: User Story 2 — Build and Maintain Canonical Product Mapping (Priority: P1)
+## Phase 3: User Story 2  -  Build and Maintain Canonical Product Mapping (Priority: P1)
 
 **Goal**: Resolve products across domains using offer/SKU first, Stripe metadata, exact name variants, and deterministic fuzzy fallback; scope customers by Mex ID; record match confidence.
 
@@ -85,7 +85,7 @@
 
 ---
 
-## Phase 4: User Story 5 — Review Explainable Reconciliation Results (Priority: P1)
+## Phase 4: User Story 5  -  Review Explainable Reconciliation Results (Priority: P1)
 
 **Goal**: Emit typed mismatches with expected/actual values, operator-facing descriptions, proposed actions with guards, deterministic ordering, and idempotency keys.
 
@@ -114,7 +114,7 @@
 
 ---
 
-## Phase 5: User Story 1 — Reconcile Subscription Truth Against Stripe (Priority: P1) 🎯 MVP
+## Phase 5: User Story 1  -  Reconcile Subscription Truth Against Stripe (Priority: P1) 🎯 MVP
 
 **Goal**: Match active subscription truth lines to Stripe items; detect missing-in-Stripe, quantity, billing frequency, and price mismatches; propose corrective actions.
 
@@ -146,7 +146,7 @@
 
 ---
 
-## Phase 6: User Story 3 — Reconcile Supplier Cost Lines (Priority: P2)
+## Phase 6: User Story 3  -  Reconcile Supplier Cost Lines (Priority: P2)
 
 **Goal**: Attach supplier cost lines to match groups; flag unmapped and non-CSP lines; exclude pro-rata from quantity totals.
 
@@ -169,7 +169,7 @@
 
 ---
 
-## Phase 7: User Story 4 — Reconcile Stripe Catalogue (Priority: P2)
+## Phase 7: User Story 4  -  Reconcile Stripe Catalogue (Priority: P2)
 
 **Goal**: Detect missing Stripe products/prices for mapped offer/SKU combinations; compare catalogue prices to intended RRP; propose catalogue maintenance actions.
 
@@ -211,13 +211,13 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
-- **US2 (Phase 3)**: Depends on Foundational — **BLOCKS US1, US5 integration** (match groups + product resolution)
-- **US5 (Phase 4)**: Depends on US2 — provides detector/factory/engine shell needed for US1 end-to-end tests
-- **US1 (Phase 5)**: Depends on US5 — MVP subscription truth reconciliation
-- **US3 (Phase 6)**: Depends on US1 pipeline wiring — can parallel with US4 after US5
-- **US4 (Phase 7)**: Depends on US5 — can parallel with US3 after US5
+- **Setup (Phase 1)**: No dependencies  -  start immediately
+- **Foundational (Phase 2)**: Depends on Setup  -  **BLOCKS all user stories**
+- **US2 (Phase 3)**: Depends on Foundational  -  **BLOCKS US1, US5 integration** (match groups + product resolution)
+- **US5 (Phase 4)**: Depends on US2  -  provides detector/factory/engine shell needed for US1 end-to-end tests
+- **US1 (Phase 5)**: Depends on US5  -  MVP subscription truth reconciliation
+- **US3 (Phase 6)**: Depends on US1 pipeline wiring  -  can parallel with US4 after US5
+- **US4 (Phase 7)**: Depends on US5  -  can parallel with US3 after US5
 - **Polish (Phase 8)**: Depends on US1–US4 completion
 
 ### User Story Dependencies
@@ -226,7 +226,7 @@
 |-------|------------|------------------------|
 | US2 (P1) | Foundational | Product resolution + match groups via unit tests |
 | US5 (P1) | US2 | Mismatch/proposal/detector unit tests + empty pipeline run |
-| US1 (P1) | US5 | **MVP** — truth ↔ Stripe integration tests |
+| US1 (P1) | US5 | **MVP**  -  truth ↔ Stripe integration tests |
 | US3 (P2) | US1 | Supplier cost attachment tests |
 | US4 (P2) | US5 | Catalogue gap tests |
 
@@ -309,8 +309,8 @@ With multiple developers after Phase 2:
 
 ## Notes
 
-- Domain types in `BillDrift.Domain.Reconciliation` are pre-built (001); avoid domain changes unless `ReconciliationInputs` lacks catalogue fields — document in PR if extended
+- Domain types in `BillDrift.Domain.Reconciliation` are pre-built (001); avoid domain changes unless `ReconciliationInputs` lacks catalogue fields  -  document in PR if extended
 - Normalized fixture data may use hand-built `ReconciliationInputs` JSON until normalizers ship; loader helper (T005) decouples tests from ingest pipeline
-- `[P]` tasks touch different files — safe to parallelize within phase constraints above
+- `[P]` tasks touch different files  -  safe to parallelize within phase constraints above
 - Commit after each task or logical group
 - Stop at any **Checkpoint** to validate story independence before continuing

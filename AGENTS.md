@@ -27,7 +27,7 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 
 ## Local dependencies
 
-- **Azurite** for integration tests: started in CI and in the Dev Container `postStartCommand` (blob, queue, table on ports 10000-10002).
+- **Azurite** for storage integration tests: modelled in **BillDrift.AppHost** (`RunAsEmulator()` on Azure Storage) when you run the distributed app locally; CI starts a standalone Azurite container in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (ports 10000-10002). Do not add manual Azurite boot to the Dev Container; Aspire setup is under active review.
 - **Solo Dev Vault** (`sv`): Dev Container feature installs the CLI; use `solo-vault.json` and `sv run` for local secrets (requires `az login` in the container). Do not commit manifests with secret values.
 
 ## Skills
@@ -138,7 +138,7 @@ Typical flow:
 
 Follow [plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md) and [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
 
-Before opening a PR (integration tests need Azurite running, as in CI):
+Before opening a PR (run storage integration tests with Azurite as in CI, or with the AppHost storage emulator when you are validating Aspire locally):
 
 ```bash
 bash scripts/verify-no-em-dash.sh

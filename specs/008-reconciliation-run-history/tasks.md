@@ -61,7 +61,7 @@
 
 ---
 
-## Phase 3: User Story 1 — Persist Complete Reconciliation Run Record (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1  -  Persist Complete Reconciliation Run Record (Priority: P1) 🎯 MVP
 
 **Goal**: Every completed reconciliation run is stored as an immutable record with normalized input snapshots, mapping version, results, and drift index rows.
 
@@ -101,7 +101,7 @@
 
 ---
 
-## Phase 4: User Story 2 — Browse and Inspect Run History (Priority: P1)
+## Phase 4: User Story 2  -  Browse and Inspect Run History (Priority: P1)
 
 **Goal**: Operators browse past runs, filter by billing period and date, and open run detail with input metadata, summary metrics, and exception counts.
 
@@ -135,7 +135,7 @@
 
 ---
 
-## Phase 5: User Story 3 — Compare Runs Month-to-Month (Priority: P2)
+## Phase 5: User Story 3  -  Compare Runs Month-to-Month (Priority: P2)
 
 **Goal**: Operators compare two stored runs and receive structured delta reports for exceptions (new, resolved, persisting) and input changes.
 
@@ -165,7 +165,7 @@
 
 ---
 
-## Phase 6: User Story 4 — Identify Recurring Drift Trends (Priority: P2)
+## Phase 6: User Story 4  -  Identify Recurring Drift Trends (Priority: P2)
 
 **Goal**: Surface mismatches repeating across multiple runs with occurrence count, first/last seen dates, and issue category grouping.
 
@@ -193,7 +193,7 @@
 
 ---
 
-## Phase 7: User Story 5 — Track Pricing Drift (RRP vs Stripe Catalogue) (Priority: P2)
+## Phase 7: User Story 5  -  Track Pricing Drift (RRP vs Stripe Catalogue) (Priority: P2)
 
 **Goal**: Timeline showing intended retail pricing, manual overrides, and Stripe catalogue price evolution across runs with lag persistence.
 
@@ -221,7 +221,7 @@
 
 ---
 
-## Phase 8: User Story 6 — Link Approval and Execution Outcomes (Priority: P3)
+## Phase 8: User Story 6  -  Link Approval and Execution Outcomes (Priority: P3)
 
 **Goal**: Run detail reflects approval decisions from feature 007 and reserves execution outcome fields for future write-back.
 
@@ -256,7 +256,7 @@
 
 - [X] T108 Register `AddRunHistory()` and call `AddRunHistoryStorage()` from `src/BillDrift.Api/Program.cs` after Aspire client registration
 - [X] T109 [P] Verify `BillDrift.Web` has **no** `TableServiceClient` or `BlobServiceClient` registration (API-only storage access)
-- [X] T110 [P] Grep run history codebase for SQL/EF Core references — confirm none introduced
+- [X] T110 [P] Grep run history codebase for SQL/EF Core references  -  confirm none introduced
 - [X] T111 Implement `POST /api/run-history/compare/export` optional comparison export to blob in `src/BillDrift.Api/History/RunHistoryEndpoints.cs`
 - [X] T112 Implement retention options (`DefaultRetentionMonths`, `ArchivedAt`) enforcement stub in `RunHistoryService.cs` per research R10
 - [X] T113 Add blob integrity mismatch error handling in `AzureBlobRunArchiveStore.cs` per `quickstart.md` V11
@@ -264,7 +264,7 @@
 - [X] T115 Add audit events on persist and compare test in `AzureTableRunHistoryStoreTests.cs` per `quickstart.md` V12
 - [X] T116 Run full `quickstart.md` validation scenarios V1–V12; document pass/fail in `specs/008-reconciliation-run-history/quickstart.md` checklist section
 - [X] T117 Run `dotnet clean`, `dotnet restore`, `dotnet build --no-restore`, and `dotnet test --no-build` on full solution with zero errors/warnings per workspace rules
-- [X] T118 [P] Principle VI simplicity review — confirm `IRunHistoryStore` is sole new persistence abstraction; no SQL introduced
+- [X] T118 [P] Principle VI simplicity review  -  confirm `IRunHistoryStore` is sole new persistence abstraction; no SQL introduced
 
 **Checkpoint**: Full test suite passes; quickstart scenarios verified; storage and safety constraints confirmed.
 
@@ -274,14 +274,14 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
-- **User Story 1 (Phase 3)**: Depends on Foundational — **MVP (persist runs)**
-- **User Story 2 (Phase 4)**: Depends on US1 persist — list/detail reads stored runs
-- **User Story 3 (Phase 5)**: Depends on US1 persist — needs two stored runs
-- **User Story 4 (Phase 6)**: Depends on US1 drift index — can parallel with US3 after US1
-- **User Story 5 (Phase 7)**: Depends on US1 input blobs — can parallel with US3/US4 after US1
-- **User Story 6 (Phase 8)**: Depends on US2 detail page — approval join needs detail view
+- **Setup (Phase 1)**: No dependencies  -  start immediately
+- **Foundational (Phase 2)**: Depends on Setup  -  **BLOCKS all user stories**
+- **User Story 1 (Phase 3)**: Depends on Foundational  -  **MVP (persist runs)**
+- **User Story 2 (Phase 4)**: Depends on US1 persist  -  list/detail reads stored runs
+- **User Story 3 (Phase 5)**: Depends on US1 persist  -  needs two stored runs
+- **User Story 4 (Phase 6)**: Depends on US1 drift index  -  can parallel with US3 after US1
+- **User Story 5 (Phase 7)**: Depends on US1 input blobs  -  can parallel with US3/US4 after US1
+- **User Story 6 (Phase 8)**: Depends on US2 detail page  -  approval join needs detail view
 - **Polish (Phase 9)**: Depends on all desired user stories
 
 ### User Story Dependencies
@@ -361,17 +361,17 @@ Developer C: PricingDriftAnalyzer + DriftTrendsPage pricing tab (US5)
 
 ### Suggested MVP Scope
 
-**Minimum viable**: Phase 1 + Phase 2 + Phase 3 (US1) + Phase 4 (US2) — operators can persist and inspect run history.
+**Minimum viable**: Phase 1 + Phase 2 + Phase 3 (US1) + Phase 4 (US2)  -  operators can persist and inspect run history.
 
-**High value add**: Phase 5 (US3) — month-to-month comparison is the primary audit workflow after inspection.
+**High value add**: Phase 5 (US3)  -  month-to-month comparison is the primary audit workflow after inspection.
 
 ---
 
 ## Notes
 
-- Azure Table + Blob only — **no SQL** per user guardrail and plan
+- Azure Table + Blob only  -  **no SQL** per user guardrail and plan
 - Use Aspire DI-injected `TableServiceClient` and `BlobServiceClient` only in Infrastructure
-- Approval decision state joined from `IApprovalStore` at read time — never copied into blob snapshots
-- `StableMismatchKey` is distinct from run-scoped `MismatchId` — required for cross-run analysis
+- Approval decision state joined from `IApprovalStore` at read time  -  never copied into blob snapshots
+- `StableMismatchKey` is distinct from run-scoped `MismatchId`  -  required for cross-run analysis
 - Manual upload input metadata (Phase 1 build queue) populated from ingestion pipeline when persisting
 - Write-back `ExecutionOutcome` fields modeled but left empty until future apply feature

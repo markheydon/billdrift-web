@@ -7,14 +7,14 @@
 
 - .NET 10 SDK
 - Repository built: `dotnet build BillDrift.sln`
-- Aspire AppHost with Azure Storage emulator (Azurite) — tables + blobs wired in `AppHost.cs`
+- Aspire AppHost with Azure Storage emulator (Azurite)  -  tables + blobs wired in `AppHost.cs`
 - Features 001–007 implemented (domain, ingestion, reconciliation engine, exceptions, classification, approval)
 - Branch: `008-reconciliation-run-history`
 
 ## Run Tests (primary validation)
 
 ```powershell
-# Application unit tests — comparison, trends, stable keys
+# Application unit tests  -  comparison, trends, stable keys
 dotnet test tests/BillDrift.Application.Tests --filter "FullyQualifiedName~History"
 
 # Infrastructure table/blob store tests (Azurite)
@@ -129,14 +129,14 @@ curl -X POST -H "Content-Type: application/json" -H "X-Operator-Id: dev@local" `
 
 | SC | Validation |
 |----|------------|
-| SC-001 | V1 + V4 — detail load timing in integration test |
-| SC-002 | V2 — all domains explicit |
-| SC-003 | V6 — comparison classification fixture |
-| SC-004 | V8 — recurring drift fixture |
-| SC-005 | V9 — pricing lag fixture |
-| SC-006 | V5 — approval join on detail |
+| SC-001 | V1 + V4  -  detail load timing in integration test |
+| SC-002 | V2  -  all domains explicit |
+| SC-003 | V6  -  comparison classification fixture |
+| SC-004 | V8  -  recurring drift fixture |
+| SC-005 | V9  -  pricing lag fixture |
+| SC-006 | V5  -  approval join on detail |
 | SC-007 | Retention options test (unit) |
-| SC-008 | Manual usability — deferred to operator validation |
+| SC-008 | Manual usability  -  deferred to operator validation |
 
 ## Related Contracts
 

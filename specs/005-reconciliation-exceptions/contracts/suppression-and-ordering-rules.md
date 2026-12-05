@@ -100,7 +100,7 @@ Computed in **Finalize** phase after suppression.
 - `Severity == Error`
 - Category ∈ `{MissingBillingItem, OrphanedBillingItem, QuantityLicenceMismatch, BillingFrequencyMismatch, ProductMismatch}`
 - No active SR-1 or SR-2 suppression on the group's billing exceptions
-- `MatchConfidence` ≥ `Medium` (or no match group — derived exceptions use detector confidence)
+- `MatchConfidence` ≥ `Medium` (or no match group  -  derived exceptions use detector confidence)
 
 ### AR-2: Corrective Action Ready
 
@@ -116,7 +116,7 @@ Computed in **Finalize** phase after suppression.
 - Category ∈ `{OfferSkuAmbiguousMapping, MexIdMismatch, StripeProductMissing, StripePriceMissing, NonCspManualReview}`
 - Operator must resolve before billing corrections
 
-**Note**: AR-3 reflects blocking setup per spec FR-011 — not "ready to apply" bill changes.
+**Note**: AR-3 reflects blocking setup per spec FR-011  -  not "ready to apply" bill changes.
 
 ### AR-4: Default
 
@@ -149,9 +149,9 @@ Lower number = higher priority.
 
 Sort key (ascending unless noted):
 
-1. `HighestSeverity` — Error (0) < Warning (1) < Info (2)
-2. `RequiresActionNowCount` — descending
-3. `Customer.MexId.Value` — ordinal ascending
+1. `HighestSeverity`  -  Error (0) < Warning (1) < Info (2)
+2. `RequiresActionNowCount`  -  descending
+3. `Customer.MexId.Value`  -  ordinal ascending
 
 ---
 
@@ -159,11 +159,11 @@ Sort key (ascending unless noted):
 
 Sort key:
 
-1. `Severity` — Error < Warning < Info
-2. `RequiresActionNow` — true before false
+1. `Severity`  -  Error < Warning < Info
+2. `RequiresActionNow`  -  true before false
 3. `Category` priority from table above
-4. `Product.CommercialKey` — ordinal string of `OfferId/SkuId/Term/Frequency`, nulls last
-5. `Id.Value` — ordinal ascending (stable tie-break)
+4. `Product.CommercialKey`  -  ordinal string of `OfferId/SkuId/Term/Frequency`, nulls last
+5. `Id.Value`  -  ordinal ascending (stable tie-break)
 
 ---
 

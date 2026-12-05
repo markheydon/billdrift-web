@@ -6,7 +6,7 @@
 
 ## Storage Policy
 
-BillDrift v1 uses Azure Blob Storage and Azure Table Storage exclusively for catalogue run persistence. **No SQL.** Clients MUST be obtained via Aspire DI — **no manual connection string construction**.
+BillDrift v1 uses Azure Blob Storage and Azure Table Storage exclusively for catalogue run persistence. **No SQL.** Clients MUST be obtained via Aspire DI  -  **no manual connection string construction**.
 
 ## Container
 

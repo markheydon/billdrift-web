@@ -63,7 +63,7 @@ List reconciliation run records.
 Get run detail with input metadata, summary metrics, and proposal status links.
 
 **Query**:
-- `includeResults` (default `false`) — when true, include mismatches and proposals from blob
+- `includeResults` (default `false`)  -  when true, include mismatches and proposals from blob
 - `includeMatchGroups` (default `false`)
 
 **Response** `200`: `RunDetailViewModel`  
@@ -236,4 +236,4 @@ builder.Services.AddRunHistoryApplication();
 app.MapRunHistoryEndpoints();
 ```
 
-Storage extension follows `ApprovalStorageExtensions` pattern — registers Azure stores when not in test override mode.
+Storage extension follows `ApprovalStorageExtensions` pattern  -  registers Azure stores when not in test override mode.

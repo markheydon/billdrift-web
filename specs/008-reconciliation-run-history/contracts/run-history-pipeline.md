@@ -6,7 +6,7 @@
 
 ## Overview
 
-After reconciliation completes, the orchestration layer persists an immutable run record. The reconciliation engine itself is unchanged — persistence is a post-run concern.
+After reconciliation completes, the orchestration layer persists an immutable run record. The reconciliation engine itself is unchanged  -  persistence is a post-run concern.
 
 ```mermaid
 sequenceDiagram
@@ -55,7 +55,7 @@ Task<ReconciliationRunRecord> PersistAsync(
 
 **On failure**: Set status `Failed` with `FailureReason`; retain partial blobs for diagnosis.
 
-**Immutability**: Any existing record for a `RunId` (regardless of status — `InProgress`, `Failed`, or `Completed`) rejects re-persist (HTTP 409 from API). Each run attempt is a durable, immutable historical record; retries must be performed as a new run with a new `RunId`.
+**Immutability**: Any existing record for a `RunId` (regardless of status  -  `InProgress`, `Failed`, or `Completed`) rejects re-persist (HTTP 409 from API). Each run attempt is a durable, immutable historical record; retries must be performed as a new run with a new `RunId`.
 
 ---
 
@@ -66,7 +66,7 @@ Task<ReconciliationRunRecord> PersistAsync(
 | Method | Purpose |
 |--------|---------|
 | `ListRunsAsync(filter)` | Query table `run` partition |
-| `GetRunSummaryAsync(runId)` | Table read only — list/detail header |
+| `GetRunSummaryAsync(runId)` | Table read only  -  list/detail header |
 | `GetRunDetailAsync(runId)` | Table + selective blob reads + approval join |
 | `CompareRunsAsync(earlierId, laterId)` | Load two result snapshots; delegate to `RunComparisonService` |
 | `GetDriftTrendsAsync(window)` | Query `drift` index; aggregate |
@@ -94,7 +94,7 @@ Persist is **synchronous** in v1 (operator waits for archive completion). Async 
 
 - Persist does **not** call approval ingest automatically (operator may ingest separately).
 - `GetRunDetailAsync` joins `IApprovalStore.ListProposalsByRunAsync(runId)` for proposal status links.
-- Export metadata from 007 queryable via `IApprovalStore` — referenced in run detail, not copied.
+- Export metadata from 007 queryable via `IApprovalStore`  -  referenced in run detail, not copied.
 
 ---
 
@@ -118,7 +118,7 @@ Persist is **synchronous** in v1 (operator waits for archive completion). Async 
 | Run not found | 404 |
 | Re-persist completed run | 409 |
 | Blob integrity hash mismatch | 500 with logged corruption alert |
-| Missing approval store data | Degrade gracefully — `ProposalStatusLink.DecisionState = unknown` |
+| Missing approval store data | Degrade gracefully  -  `ProposalStatusLink.DecisionState = unknown` |
 
 ---
 

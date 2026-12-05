@@ -1,4 +1,4 @@
-# Contract: Azure Blob — Approved Changeset Export
+# Contract: Azure Blob  -  Approved Changeset Export
 
 **Feature**: `007-reconciliation-approval-workflow`  
 **Storage**: Azure Blob Storage via Aspire-injected `BlobServiceClient`  
@@ -16,7 +16,7 @@ Create container idempotently on first export.
 builder.AddAzureBlobServiceClient("blobs");
 ```
 
-Exporter: `AzureBlobChangesetExporter(BlobServiceClient client, IOptions<ApprovalStorageOptions> options)` — **no manual connection string construction**.
+Exporter: `AzureBlobChangesetExporter(BlobServiceClient client, IOptions<ApprovalStorageOptions> options)`  -  **no manual connection string construction**.
 
 ---
 

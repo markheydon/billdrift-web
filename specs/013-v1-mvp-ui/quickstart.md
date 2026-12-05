@@ -18,9 +18,9 @@ Open Web URL from Aspire dashboard (typically `https://localhost:7xxx`).
 
 ---
 
-## Phase A — API Enablement (can test via HTTP before UI)
+## Phase A  -  API Enablement (can test via HTTP before UI)
 
-### A1 — Upload Giacom PDF
+### A1  -  Upload Giacom PDF
 
 ```powershell
 curl -X POST "https://localhost:7yyy/api/imports/giacom-pdf" `
@@ -31,7 +31,7 @@ curl -X POST "https://localhost:7yyy/api/imports/giacom-pdf" `
 
 **Maps to**: FR-007, User Story 1 scenario 3
 
-### A2 — Upload Stripe CSV bundle
+### A2  -  Upload Stripe CSV bundle
 
 ```powershell
 curl -X POST "https://localhost:7yyy/api/imports/stripe-csv" `
@@ -44,16 +44,16 @@ curl -X POST "https://localhost:7yyy/api/imports/stripe-csv" `
 
 **Maps to**: FR-008, User Story 1 scenario 4
 
-### A3 — Upload Subscription Management CSV (existing API)
+### A3  -  Upload Subscription Management CSV (existing API)
 
 ```powershell
 curl -X POST "https://localhost:7yyy/api/imports/subscription-management" `
   -F "file=@tests/fixtures/giacom/subscription-management.csv"
 ```
 
-**Expected**: `200 OK` — confirms existing API still works.
+**Expected**: `200 OK`  -  confirms existing API still works.
 
-### A4 — Upload retail pricing CSV (existing API)
+### A4  -  Upload retail pricing CSV (existing API)
 
 ```powershell
 curl -X POST "https://localhost:7yyy/api/imports/retail-pricing" `
@@ -62,7 +62,7 @@ curl -X POST "https://localhost:7yyy/api/imports/retail-pricing" `
 
 **Expected**: `200 OK` with resolved price count.
 
-### A5 — Start reconciliation run
+### A5  -  Start reconciliation run
 
 Use ingestion IDs from A1–A4:
 
@@ -84,7 +84,7 @@ curl -X POST "https://localhost:7yyy/api/reconciliation/runs" `
 
 **Maps to**: FR-009, FR-013, User Story 2
 
-### A6 — Ingest proposals from run
+### A6  -  Ingest proposals from run
 
 ```powershell
 curl -X POST "https://localhost:7yyy/api/reconciliation/<runId>/approvals/ingest-from-run" `
@@ -98,9 +98,9 @@ curl -X POST "https://localhost:7yyy/api/reconciliation/<runId>/approvals/ingest
 
 ---
 
-## Phase B — Ingestion UI
+## Phase B  -  Ingestion UI
 
-### B1 — Upload all source types via `/ingestion`
+### B1  -  Upload all source types via `/ingestion`
 
 1. Navigate to **Ingestion**
 2. Upload each file type on respective tab
@@ -111,7 +111,7 @@ curl -X POST "https://localhost:7yyy/api/reconciliation/<runId>/approvals/ingest
 
 **Maps to**: FR-001–FR-006, SC-001
 
-### B2 — Invalid file handling
+### B2  -  Invalid file handling
 
 Upload a non-CSV file to Subscription Management tab.
 
@@ -121,9 +121,9 @@ Upload a non-CSV file to Subscription Management tab.
 
 ---
 
-## Phase C — Reconciliation UI
+## Phase C  -  Reconciliation UI
 
-### C1 — Start reconciliation from UI
+### C1  -  Start reconciliation from UI
 
 1. Navigate to **Reconciliation**
 2. Select ingestion runs from dropdowns (or use latest)
@@ -135,7 +135,7 @@ Upload a non-CSV file to Subscription Management tab.
 
 **Maps to**: FR-013, User Story 2 scenario 1
 
-### C2 — Exception dashboard filtering
+### C2  -  Exception dashboard filtering
 
 1. Open exceptions for a run with multiple categories
 2. Filter to "Quantity mismatch" only
@@ -144,7 +144,7 @@ Upload a non-CSV file to Subscription Management tab.
 
 **Maps to**: FR-014, FR-015, SC-004, SC-005
 
-### C3 — Clean run indication
+### C3  -  Clean run indication
 
 Run reconciliation with aligned fixture data.
 
@@ -152,7 +152,7 @@ Run reconciliation with aligned fixture data.
 
 **Maps to**: FR-016
 
-### C4 — Margin view
+### C4  -  Margin view
 
 1. Open margin tab for a run with cost + RRP data
 2. Verify negative margins highlighted
@@ -163,9 +163,9 @@ Run reconciliation with aligned fixture data.
 
 ---
 
-## Phase D — Approval & History
+## Phase D  -  Approval & History
 
-### D1 — Full approval cycle
+### D1  -  Full approval cycle
 
 1. From reconciliation results, click **Send to approval queue**
 2. Navigate to `/approvals/{runId}`
@@ -176,7 +176,7 @@ Run reconciliation with aligned fixture data.
 
 **Maps to**: FR-021–FR-028, SC-002, SC-007
 
-### D2 — Bulk approve with preview
+### D2  -  Bulk approve with preview
 
 1. Select multiple pending proposals
 2. Click bulk approve
@@ -186,18 +186,18 @@ Run reconciliation with aligned fixture data.
 
 **Maps to**: FR-023, SC-006
 
-### D3 — Run history polish
+### D3  -  Run history polish
 
 1. Navigate to **Run History**
 2. Filter by billing period
-3. Open run detail — verify all tabs
+3. Open run detail  -  verify all tabs
 4. Compare two runs via dropdowns (not GUID entry)
 
 **Expected**: Input presence badges; compare shows deltas.
 
 **Maps to**: FR-031–FR-035, SC-008
 
-### D4 — Drift trends
+### D4  -  Drift trends
 
 Navigate to **Run History → Trends**.
 
@@ -207,9 +207,9 @@ Navigate to **Run History → Trends**.
 
 ---
 
-## Phase E — Remaining Pages
+## Phase E  -  Remaining Pages
 
-### E1 — Navigation completeness
+### E1  -  Navigation completeness
 
 Click every main nav item.
 
@@ -217,7 +217,7 @@ Click every main nav item.
 
 **Maps to**: FR-036, SC-003
 
-### E2 — Home workflow orientation
+### E2  -  Home workflow orientation
 
 Open `/`.
 
@@ -225,7 +225,7 @@ Open `/`.
 
 **Maps to**: FR-037, SC-010
 
-### E3 — Catalogue reconciliation UI
+### E3  -  Catalogue reconciliation UI
 
 1. Navigate to **Catalogue**
 2. Start run with Stripe + pricing ingestion IDs
@@ -236,7 +236,7 @@ Open `/`.
 
 **Maps to**: FR-029, FR-030, User Story 6
 
-### E4 — Classification overrides
+### E4  -  Classification overrides
 
 1. Navigate to **Mapping / Classification**
 2. Apply override for a non-CSP item
@@ -246,11 +246,11 @@ Open `/`.
 
 **Maps to**: FR-019, FR-020
 
-### E5 — Session mapping (deferred persistence)
+### E5  -  Session mapping (deferred persistence)
 
 1. Edit mappings on Mapping page
 2. Start reconciliation using session mappings
-3. Close browser — mappings not persisted globally
+3. Close browser  -  mappings not persisted globally
 
 **Expected**: Mappings work for current session; banner explains no persistent store.
 

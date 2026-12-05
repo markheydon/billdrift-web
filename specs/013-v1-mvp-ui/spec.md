@@ -6,20 +6,20 @@
 
 **Status**: Draft
 
-**Input**: User description: "The codebase backend is now at V1 for BillDrift. The UI needs to be available for the various use cases and workflows that the backend currently supports. Scope excludes new Application-layer features/functionality (the domain/business logic is frozen), but DOES include adding API endpoints that expose existing Application-layer capabilities so the UI can access them. For example, Giacom billing PDF ingestion logic exists in the Application layer but has no API endpoint; adding that endpoint (and the UI for it) is in scope. Highlight only mismatches that would require new Application-layer features/functionality — those remain out of scope and are not planned."
+**Input**: User description: "The codebase backend is now at V1 for BillDrift. The UI needs to be available for the various use cases and workflows that the backend currently supports. Scope excludes new Application-layer features/functionality (the domain/business logic is frozen), but DOES include adding API endpoints that expose existing Application-layer capabilities so the UI can access them. For example, Giacom billing PDF ingestion logic exists in the Application layer but has no API endpoint; adding that endpoint (and the UI for it) is in scope. Highlight only mismatches that would require new Application-layer features/functionality  -  those remain out of scope and are not planned."
 
 ## Overview
 
 BillDrift keeps Stripe (customer billing source of truth) in sync with supplier cost reality (Giacom billing PDFs), Microsoft 365 subscription truth (Giacom Subscription Management report), and intended retail pricing (Giacom price list). Operators detect mismatches, review margin anomalies, and produce a human-approved change set before drift becomes revenue leakage or customer over/under-billing.
 
-The **Application layer** (domain and business logic for V1 ingestion, reconciliation, exception surfacing, classification, catalogue validation, approval workflow, and run history) is functionally complete and is **frozen for this feature** — no new Application-layer features or functionality are in scope. However, several of these capabilities exist only as Application-layer services with **no HTTP/API endpoint**, so the UI cannot reach them, and some navigation routes are dead or partially implemented.
+The **Application layer** (domain and business logic for V1 ingestion, reconciliation, exception surfacing, classification, catalogue validation, approval workflow, and run history) is functionally complete and is **frozen for this feature**  -  no new Application-layer features or functionality are in scope. However, several of these capabilities exist only as Application-layer services with **no HTTP/API endpoint**, so the UI cannot reach them, and some navigation routes are dead or partially implemented.
 
 This feature delivers the **operator UI** needed to perform the MVP workflows end-to-end. Its scope spans two layers:
 
-- **API layer (in scope)**: Add or extend HTTP endpoints that expose *existing* Application-layer capabilities (e.g. Giacom PDF ingestion, Stripe CSV ingestion, reconciliation orchestration, exception surfacing) so the UI can consume them. These endpoints are thin adapters over existing services — they orchestrate and expose, they do not introduce new domain logic.
+- **API layer (in scope)**: Add or extend HTTP endpoints that expose *existing* Application-layer capabilities (e.g. Giacom PDF ingestion, Stripe CSV ingestion, reconciliation orchestration, exception surfacing) so the UI can consume them. These endpoints are thin adapters over existing services  -  they orchestrate and expose, they do not introduce new domain logic.
 - **Web/UI layer (in scope)**: Build the Blazor operator screens for every MVP workflow, wiring them to the API.
 
-The **Application layer is out of scope**. Any capability that would require *new* Application-layer features or functionality (new domain services, new business rules, new persistence models) is documented in **Application-Layer Capability Notes** — flagged for awareness, not planned for this feature.
+The **Application layer is out of scope**. Any capability that would require *new* Application-layer features or functionality (new domain services, new business rules, new persistence models) is documented in **Application-Layer Capability Notes**  -  flagged for awareness, not planned for this feature.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -46,7 +46,7 @@ An operator preparing for reconciliation uploads the available source files (Gia
 
 An operator initiates a reconciliation run using ingested data snapshots, reviews surfaced exceptions grouped by type (missing in Stripe, quantity mismatch, billing frequency mismatch, price mismatch, missing catalogue item, mapping/metadata mismatch, non-CSP items), and understands proposed corrective actions before any approval.
 
-**Why this priority**: Exception review is the core value proposition — detecting drift between supplier truth, cost reality, intended pricing, and Stripe.
+**Why this priority**: Exception review is the core value proposition  -  detecting drift between supplier truth, cost reality, intended pricing, and Stripe.
 
 **Independent Test**: Can be fully tested by triggering a reconciliation (via the reconciliation orchestration endpoint added in this feature, which wraps the existing reconciliation engine and exception-surfacing services), viewing the exception dashboard with filters, and verifying each exception shows what differs and why it was flagged.
 
@@ -198,7 +198,7 @@ An operator lands on a home page that orients them to the current billing cycle 
 - **FR-005**: System MUST show import history per source type with status, timestamp, and record counts.
 - **FR-006**: System MUST display clear, actionable error messages when file upload or parsing fails.
 
-**API Enablement** *(thin adapters over existing Application-layer services — no new domain logic)*
+**API Enablement** *(thin adapters over existing Application-layer services  -  no new domain logic)*
 
 - **FR-007**: System MUST expose an API endpoint to ingest Giacom billing PDFs by invoking the existing Application-layer PDF ingester.
 - **FR-008**: System MUST expose an API endpoint to ingest Stripe CSV files (subscriptions, products, prices) by invoking the existing Application-layer Stripe ingester and persisting via the existing blob store.
@@ -288,12 +288,12 @@ An operator lands on a home page that orients them to the current billing cycle 
 - V1 ingestion is manual file upload only (PDF and CSV); Stripe API integration and automated ingestion are out of scope.
 - Stripe write operations remain export-only; operators apply approved changes manually or via a future API integration phase.
 - Authentication and authorization for operator-facing pages follow existing application security patterns already enforced on API endpoints.
-- **Scope boundary**: The Application layer (domain/business logic) is frozen — no new Application-layer features or functionality. Adding or extending API-layer HTTP endpoints that expose *existing* Application-layer capabilities IS in scope, as is all Web/UI work.
+- **Scope boundary**: The Application layer (domain/business logic) is frozen  -  no new Application-layer features or functionality. Adding or extending API-layer HTTP endpoints that expose *existing* Application-layer capabilities IS in scope, as is all Web/UI work.
 - API endpoints added by this feature are thin adapters over existing Application-layer services; they may orchestrate and expose but must not implement new domain rules.
 - Responsive layout and accessibility follow established component patterns already adopted in partial UI implementations.
 - PDF and Stripe CSV upload UIs are in scope because the underlying ingestion logic already exists in the Application layer; this feature adds the missing API endpoints to expose them.
 
-## Application-Layer Capability Notes (Out of Scope — Frozen)
+## Application-Layer Capability Notes (Out of Scope  -  Frozen)
 
 The API-endpoint gaps identified earlier (PDF upload, Stripe CSV upload, reconciliation orchestration, exception exposure, and approval-ingest convenience) are now **in scope** as API-layer work (see the API Enablement functional requirements), because the underlying Application-layer capabilities already exist.
 
@@ -310,6 +310,6 @@ The following remaining gaps would require **new Application-layer features or f
 
 - Existing Application-layer services (frozen): Giacom PDF ingester, Stripe CSV ingester, reconciliation engine, exception-surfacing service, classification, catalogue reconciliation, approval workflow, run history.
 - Existing backend APIs: subscription management import, retail pricing import, classification, approval workflow, catalogue reconciliation, run history.
-- New API endpoints (in scope): PDF ingestion, Stripe CSV ingestion, reconciliation orchestration, and exception/proposal exposure as needed — all as thin adapters over the frozen Application layer.
+- New API endpoints (in scope): PDF ingestion, Stripe CSV ingestion, reconciliation orchestration, and exception/proposal exposure as needed  -  all as thin adapters over the frozen Application layer.
 - Partial UI implementations in `BillDrift.Web`: approval queue pages, run history pages, Fluent UI layout, API clients for approval and run history.
-- Prior feature specifications (001–012) defining domain model, ingestion formats, reconciliation rules, exception categories, approval contracts, and catalogue reconciliation behavior — UI and new endpoints must align with terminology and workflows defined there.
+- Prior feature specifications (001–012) defining domain model, ingestion formats, reconciliation rules, exception categories, approval contracts, and catalogue reconciliation behavior  -  UI and new endpoints must align with terminology and workflows defined there.

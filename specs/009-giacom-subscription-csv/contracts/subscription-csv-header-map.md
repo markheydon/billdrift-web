@@ -20,14 +20,14 @@ Maps Giacom `SubscriptionManagementReport.csv` column headers to logical ingesti
 | `Licences` | `Licences`, `Licenses`, `License Count`, `Qty`, `Quantity`, `Seats` |
 | `Status` | `Status`, `Subscription Status`, `Sub Status` |
 
-## Optional Logical Fields — Customer
+## Optional Logical Fields  -  Customer
 
 | Logical field | Accepted header aliases |
 |---------------|-------------------------|
 | `CustomerName` | `Customer`, `Customer Name`, `Account Name`, `Company` |
 | `TenantId` | `Tenant ID`, `Tenant Id`, `tenant_id`, `Microsoft Tenant ID`, `Tenant` |
 
-## Optional Logical Fields — Product
+## Optional Logical Fields  -  Product
 
 | Logical field | Accepted header aliases |
 |---------------|-------------------------|
@@ -35,7 +35,7 @@ Maps Giacom `SubscriptionManagementReport.csv` column headers to logical ingesti
 | `ProductName` | `Product`, `Product Name`, `Subscription`, `SKU Name` |
 | `ProductType` | `Product Type`, `ProductType`, `Type`, `Billing Type` |
 
-## Optional Logical Fields — Subscription Lifecycle
+## Optional Logical Fields  -  Subscription Lifecycle
 
 | Logical field | Accepted header aliases |
 |---------------|-------------------------|
@@ -50,7 +50,7 @@ Maps Giacom `SubscriptionManagementReport.csv` column headers to logical ingesti
 | `MigrationToNce` | `Migration to NCE`, `NCE Migration`, `Migrate to NCE` |
 | `AssignedLicences` | `Assigned Licences`, `Assigned Licenses`, `Assigned`, `Assigned Seats` |
 
-## Optional Logical Fields — Pricing
+## Optional Logical Fields  -  Pricing
 
 | Logical field | Accepted header aliases |
 |---------------|-------------------------|
@@ -62,19 +62,19 @@ Maps Giacom `SubscriptionManagementReport.csv` column headers to logical ingesti
 | Condition | Outcome |
 |-----------|---------|
 | No header row | `DocumentUnreadable` / file fail |
-| Zero data rows | `EmptyFile` — success with empty output |
-| Mandatory logical field has no alias match | `MandatoryHeaderMissing` — file fail |
+| Zero data rows | `EmptyFile`  -  success with empty output |
+| Mandatory logical field has no alias match | `MandatoryHeaderMissing`  -  file fail |
 | Duplicate header names | First occurrence wins; log warning |
 
 ## Row-Level Validation
 
 | Condition | Outcome |
 |-----------|---------|
-| Empty Mex ID | Row skip — `MexIdMissing` |
-| Unparseable licences | Row skip — `LicenceCountUnparseable` |
-| Unparseable price when column mapped and non-empty | Row skip — `PriceUnparseable` |
-| Missing offer or SKU | Warning — `CommercialKeyMissing`; raw row emitted |
-| Out of scope product | Scope exclude — `ProductOutOfScope` |
+| Empty Mex ID | Row skip  -  `MexIdMissing` |
+| Unparseable licences | Row skip  -  `LicenceCountUnparseable` |
+| Unparseable price when column mapped and non-empty | Row skip  -  `PriceUnparseable` |
+| Missing offer or SKU | Warning  -  `CommercialKeyMissing`; raw row emitted |
+| Out of scope product | Scope exclude  -  `ProductOutOfScope` |
 
 ## Fixture Authoring
 

@@ -4,7 +4,7 @@ namespace BillDrift.Application.Import;
 /// Parses Stripe dashboard CSV exports into raw import records for downstream normalization.
 /// </summary>
 /// <remarks>
-/// Never throws for parse failures — inspect <see cref="StripeCsvIngestionResult.Status"/>.
+/// Never throws for parse failures  -  inspect <see cref="StripeCsvIngestionResult.Status"/>.
 /// Normalization to <c>StripeBillingItem</c> is a separate stage via <c>IStripeBillingNormalizer</c>.
 /// </remarks>
 public interface IStripeBillingCsvIngester

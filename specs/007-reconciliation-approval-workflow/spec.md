@@ -12,7 +12,7 @@
 
 ### User Story 1 - Review and Decide on Proposed Subscription Corrections (Priority: P1)
 
-As a billing operator, I need to review proposed subscription corrective actions from reconciliation results—create missing billing items, update quantities, switch prices, and flag items for manual investigation—so I can approve or reject each change with full context before anything is applied to Stripe.
+As a billing operator, I need to review proposed subscription corrective actions from reconciliation results - create missing billing items, update quantities, switch prices, and flag items for manual investigation - so I can approve or reject each change with full context before anything is applied to Stripe.
 
 **Why this priority**: Subscription billing corrections are the highest-value, highest-risk changes. Operators must gate every bill-impacting proposal through explicit human review before any downstream application.
 
@@ -46,7 +46,7 @@ As a billing operator, I need to move each proposed change through a clear lifec
 
 ### User Story 3 - Review Optional Catalogue Fixes with Conflict Safeguards (Priority: P2)
 
-As a billing operator, I need catalogue proposals—creating missing products or prices, or flagging duplicates and conflicts—presented separately from subscription corrections but under the same approval discipline, so that pricing correctness is achievable without conflating catalogue setup with live subscription changes.
+As a billing operator, I need catalogue proposals - creating missing products or prices, or flagging duplicates and conflicts - presented separately from subscription corrections but under the same approval discipline, so that pricing correctness is achievable without conflating catalogue setup with live subscription changes.
 
 **Why this priority**: Catalogue fixes unlock correct price-switch proposals but are lower urgency than direct subscription billing gaps. They still require human control because duplicate or conflicting catalogue entries affect many customers.
 

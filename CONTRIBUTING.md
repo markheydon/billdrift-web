@@ -6,7 +6,7 @@ Read [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md
 
 ## Build and test
 
-From the repository root (Azurite required for integration tests, as in [`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
+From the repository root. Most tests run without Azure; storage integration tests need Azurite (CI starts it in [`.github/workflows/ci.yml`](.github/workflows/ci.yml)). Locally, run BillDrift AppHost for the storage emulator modelled in `AppHost.cs`, or mirror CI's Azurite container when executing those tests explicitly:
 
 ```bash
 dotnet restore BillDrift.slnx
@@ -16,6 +16,8 @@ dotnet test BillDrift.slnx --no-build
 ```
 
 Before large documentation edits, run `bash scripts/verify-no-em-dash.sh` when you are preparing a PR.
+
+For HTTPS trust when browsing the app from a Windows host against a Dev Container, run `bash scripts/export-dev-cert-for-windows-host.sh` (writes a **public** cert under `.local/`, which is gitignored).
 
 ## Pull requests
 

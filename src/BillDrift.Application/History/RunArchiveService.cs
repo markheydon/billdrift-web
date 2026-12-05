@@ -23,7 +23,7 @@ public sealed class RunArchiveService(
         if (existing is not null)
         {
             // Every archived run attempt is immutable regardless of status. A prior
-            // InProgress or Failed record must never be overwritten — retries must be
+            // InProgress or Failed record must never be overwritten  -  retries must be
             // performed through an explicit re-run producing a new RunId.
             throw new RunAlreadyArchivedException(runId);
         }

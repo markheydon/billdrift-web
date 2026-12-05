@@ -52,14 +52,14 @@ Ensures supersession when a newer catalogue run produces updated proposals.
 | Condition | Eligibility |
 |-----------|-------------|
 | `CreateProduct`, `CreatePrice`, `CreateReplacementPrice` | `Eligible` |
-| `FlagManualCleanup` | `CatalogueConflict` — no export as bill-impacting action |
+| `FlagManualCleanup` | `CatalogueConflict`  -  no export as bill-impacting action |
 | Duplicate conflict on same root | `InvestigationOnly` until manual cleanup acknowledged |
 
 ---
 
 ## Export Ordering
 
-Catalogue proposals retain execution order `10` per 007 contract — catalogue before subscription corrections when both are ingested for the same operator session.
+Catalogue proposals retain execution order `10` per 007 contract  -  catalogue before subscription corrections when both are ingested for the same operator session.
 
 ---
 

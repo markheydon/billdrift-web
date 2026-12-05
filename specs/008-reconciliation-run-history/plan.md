@@ -6,16 +6,16 @@
 
 ## Summary
 
-Persist every reconciliation run as an immutable historical record using **Azure Table Storage** for queryable run metadata, drift indexes, and audit events, and **Azure Blob Storage** for large normalized input and results snapshots. Domain types in `BillDrift.Domain.History`; orchestration in `BillDrift.Application.History`; Azure persistence via Aspire-injected `TableServiceClient` and `BlobServiceClient` only; REST API in `BillDrift.Api`; operator views in **Fluent UI Blazor v5** (`BillDrift.Web`). Cross-run comparison, drift trends, and pricing drift timelines are computed in Application from stored snapshots. Approval status is joined at read time from feature 007 — not duplicated. No SQL; write-back execution outcomes reserved for future apply feature.
+Persist every reconciliation run as an immutable historical record using **Azure Table Storage** for queryable run metadata, drift indexes, and audit events, and **Azure Blob Storage** for large normalized input and results snapshots. Domain types in `BillDrift.Domain.History`; orchestration in `BillDrift.Application.History`; Azure persistence via Aspire-injected `TableServiceClient` and `BlobServiceClient` only; REST API in `BillDrift.Api`; operator views in **Fluent UI Blazor v5** (`BillDrift.Web`). Cross-run comparison, drift trends, and pricing drift timelines are computed in Application from stored snapshots. Approval status is joined at read time from feature 007  -  not duplicated. No SQL; write-back execution outcomes reserved for future apply feature.
 
 ## Technical Context
 
 **Language/Version**: C# 14 / .NET 10  
 **Primary Dependencies**: `Azure.Data.Tables`, `Azure.Storage.Blobs` (Infrastructure); `Microsoft.FluentUI.AspNetCore.Components` v5 (Web); `System.Text.Json` source-gen serializers in Infrastructure  
-**Storage**: Azure Table Storage — `reconciliationrunhistory` table (run index, input metadata, drift index rows, audit). Azure Blob Storage — `reconciliation-runs` container (per-run JSON snapshots). **No SQL.** Clients via Aspire DI (`TableServiceClient`, `BlobServiceClient`) in API/Infrastructure only — no manual connection string construction  
+**Storage**: Azure Table Storage  -  `reconciliationrunhistory` table (run index, input metadata, drift index rows, audit). Azure Blob Storage  -  `reconciliation-runs` container (per-run JSON snapshots). **No SQL.** Clients via Aspire DI (`TableServiceClient`, `BlobServiceClient`) in API/Infrastructure only  -  no manual connection string construction  
 **Testing**: xUnit + FluentAssertions; `InMemoryRunHistoryStore` for unit tests; Azurite integration tests for table/blob stores; API integration tests; comparison/trend algorithm unit tests with multi-run fixtures  
 **Target Platform**: Azure (Aspire AppHost + Azurite locally)  
-**Project Type**: Modular .NET Aspire solution — Domain + Application + Infrastructure + API + Web (Blazor Interactive Server)  
+**Project Type**: Modular .NET Aspire solution  -  Domain + Application + Infrastructure + API + Web (Blazor Interactive Server)  
 **Performance Goals**: Run list load <2s for 100 runs; run detail summary <5s (SC-001); two-run comparison <10s (SC-003); drift trend query <5s for six-month window  
 **Constraints**: Immutable finalized runs; Aspire DI storage clients only; Web calls API only; manual upload inputs (Phase 1 build queue); no Stripe write-back in v1; 24-month default retention  
 **Scale/Scope**: Single-tenant reseller; ~12–24 runs/year typical; runs up to ~500 customer-product groups; blob payloads up to low tens of MB per run
@@ -69,7 +69,7 @@ Persist every reconciliation run as an immutable historical record using **Azure
 | V | ✅ PASS | Stored results immutable; approval state read from 007 store |
 | VI | ✅ PASS | In-memory store for tests; single `RunHistoryService`; no SQL |
 
-**Gate result**: PASS — proceed to `/speckit-tasks`.
+**Gate result**: PASS  -  proceed to `/speckit-tasks`.
 
 ## Project Structure
 
@@ -165,7 +165,7 @@ tests/
         └── pricing-lag-timeline/
 ```
 
-**Structure Decision**: Run history spans Domain, Application, Infrastructure, API, and Web. Reconciliation engine gains a post-run hook call (`RunArchiveService.PersistAsync`) but engine logic unchanged. Comparison and trend analyzers are pure Application services over deserialized snapshots — no SQL analytics layer.
+**Structure Decision**: Run history spans Domain, Application, Infrastructure, API, and Web. Reconciliation engine gains a post-run hook call (`RunArchiveService.PersistAsync`) but engine logic unchanged. Comparison and trend analyzers are pure Application services over deserialized snapshots  -  no SQL analytics layer.
 
 ## Complexity Tracking
 
@@ -173,11 +173,11 @@ tests/
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| — | — | — |
+|  -  |  -  |  -  |
 
 ## Phase 0 Output
 
-See [research.md](./research.md) — all technical context items resolved:
+See [research.md](./research.md)  -  all technical context items resolved:
 
 - R1: Hybrid Table (metadata/index) + Blob (payloads) storage split
 - R2: Per-run blob layout under `{runId}/`
@@ -189,7 +189,7 @@ See [research.md](./research.md) — all technical context items resolved:
 - R8: Denormalized drift index rows on persist for trend query performance
 - R9: Comparison/trends computed in Application (no SQL)
 - R10: Retention via `ArchivedAt` table flag + blob tier metadata
-- R11: Manual upload Phase 1 — input metadata from ingestion pipeline
+- R11: Manual upload Phase 1  -  input metadata from ingestion pipeline
 - R12: Testing strategy (in-memory + Azurite + multi-run fixtures)
 
 ## Phase 1 Output
@@ -209,8 +209,8 @@ See [research.md](./research.md) — all technical context items resolved:
 ## Implementation Notes
 
 1. **Persist immediately after reconciliation**: `RunArchiveService.PersistAsync(ReconciliationRun, RunArchiveContext)` called from reconciliation completion path (API orchestration layer, not inside engine stages).
-2. **Blob first, then table index**: Write blob payloads, compute content hashes, then insert table rows — partial failure leaves failed run record with `Status=Failed`.
-3. **Approval join on read**: `RunHistoryService.GetRunDetailAsync` queries `IApprovalStore.ListProposalsByRunAsync` — never copy decision state into blob snapshot.
+2. **Blob first, then table index**: Write blob payloads, compute content hashes, then insert table rows  -  partial failure leaves failed run record with `Status=Failed`.
+3. **Approval join on read**: `RunHistoryService.GetRunDetailAsync` queries `IApprovalStore.ListProposalsByRunAsync`  -  never copy decision state into blob snapshot.
 4. **Stable mismatch key**: Computed at persist time and stored in drift index table rows; see [mismatch-comparison-rules.md](./contracts/mismatch-comparison-rules.md).
 5. **No Web storage access**: Do not add `TableServiceClient` or `BlobServiceClient` to `BillDrift.Web`.
 6. **Immutable persist**: An existing record for a `RunId` (any status) rejects re-persist. Each attempt is durable and immutable; retries require a new `RunId`.
@@ -218,14 +218,14 @@ See [research.md](./research.md) — all technical context items resolved:
 
 ## Storage Constraints (user-provided)
 
-- Azure Blob + Table Storage exclusively for v1 — **no SQL**
+- Azure Blob + Table Storage exclusively for v1  -  **no SQL**
 - Use Aspire DI-injected `BlobServiceClient` and `TableServiceClient` only
 - Tables: run index, input metadata, drift index, audit
 - Blobs: per-run input and results JSON snapshots
 
 ## Phase 2 Status
 
-**Status**: Pending — see `/speckit-tasks`
+**Status**: Pending  -  see `/speckit-tasks`
 
 ## Deferred (explicitly out of scope)
 

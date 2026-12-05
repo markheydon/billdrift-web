@@ -3,7 +3,7 @@ using BillDrift.Domain.Common;
 namespace BillDrift.Domain.Billing;
 
 /// <summary>
-/// Flattened view of a Stripe subscription item for reconciliation — one row per billable item in customer billing (source of truth).
+/// Flattened view of a Stripe subscription item for reconciliation  -  one row per billable item in customer billing (source of truth).
 /// Compared against supplier cost, subscription truth, and intended pricing to detect billing drift.
 /// </summary>
 /// <param name="Id">Domain-generated identifier assigned during normalization.</param>

@@ -4,7 +4,7 @@
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/, quickstart.md; `001-billing-domain-model` complete (`RawSubscriptionManagementRow`, `MicrosoftSubscriptionLine`, `ISubscriptionManagementNormalizer` stub); `002-giacom-pdf-ingestion` and `003-stripe-csv-ingestion` complete (shared `IngestionLogEntry`, `GoldenFileComparer`, CsvHelper in Infrastructure); `008-reconciliation-run-history` complete (`InputSnapshotMetadata` consumer)
 
-**UI note**: Blazor upload UI is **out of scope** — API endpoints only. `BillDrift.Web` calls API; no `BlobServiceClient` or `TableServiceClient` in Web project.
+**UI note**: Blazor upload UI is **out of scope**  -  API endpoints only. `BillDrift.Web` calls API; no `BlobServiceClient` or `TableServiceClient` in Web project.
 
 **Tests**: Included per constitution Principle II, `quickstart.md` validation scenarios, and `contracts/csv-ingestion-pipeline.md`.
 
@@ -66,7 +66,7 @@
 
 ---
 
-## Phase 3: User Story 1 — Import Microsoft Subscription Truth (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1  -  Import Microsoft Subscription Truth (Priority: P1) 🎯 MVP
 
 **Goal**: Submit `SubscriptionManagementReport.csv` and receive `RawSubscriptionManagementRow` plus `MicrosoftSubscriptionLine` records with customer, commercial keys, licence count, term, frequency, renewal date, status, and supplier subscription reference.
 
@@ -97,7 +97,7 @@
 
 ---
 
-## Phase 4: User Story 2 — Scope to Microsoft 365 CSP Products Only (Priority: P1)
+## Phase 4: User Story 2  -  Scope to Microsoft 365 CSP Products Only (Priority: P1)
 
 **Goal**: Exclude non-M365 / non-CSP products (e.g., Exclaimer) from output with logged exclusion summary counts.
 
@@ -120,7 +120,7 @@
 
 ---
 
-## Phase 5: User Story 3 — Normalise Customer and Product Identity (Priority: P1)
+## Phase 5: User Story 3  -  Normalise Customer and Product Identity (Priority: P1)
 
 **Goal**: Mex ID as primary customer key; Offer ID + SKU ID as primary product keys; raw values retained for traceability.
 
@@ -145,7 +145,7 @@
 
 ---
 
-## Phase 6: User Story 4 — Extended Lifecycle and Pricing Fields (Priority: P2)
+## Phase 6: User Story 4  -  Extended Lifecycle and Pricing Fields (Priority: P2)
 
 **Goal**: Capture NCE/trial flags, end-of-term action, cancellable-until, migration-to-NCE, assigned licences, price/ERP when columns present.
 
@@ -168,7 +168,7 @@
 
 ---
 
-## Phase 7: User Story 5 — Format Variation and Partial Row Failures (Priority: P2)
+## Phase 7: User Story 5  -  Format Variation and Partial Row Failures (Priority: P2)
 
 **Goal**: Tolerate column reordering/synonyms; continue on individual row failures with structured logging and partial success status.
 
@@ -194,7 +194,7 @@
 
 ## Phase 8: Azure Persistence and API Upload
 
-**Purpose**: Persist uploads and results via Aspire-injected `BlobServiceClient` and `TableServiceClient` only — **no SQL**, no manual connection strings.
+**Purpose**: Persist uploads and results via Aspire-injected `BlobServiceClient` and `TableServiceClient` only  -  **no SQL**, no manual connection strings.
 
 **Independent Test**: `POST /api/imports/subscription-management` stores source CSV blob, result JSON blobs, table index row; `GET` returns run summary.
 
@@ -228,7 +228,7 @@
 - [X] T087 [P] Add XML doc comments on public ingestion interfaces and normalizer per constitution Principle I
 - [X] T088 Run full `quickstart.md` validation scenarios (V1–V6) and document pass/fail in `specs/009-giacom-subscription-csv/quickstart.md` checklist section
 - [X] T089 Run `dotnet clean`, `dotnet restore`, `dotnet build --no-restore`, `dotnet test --no-build` from solution root per workspace build-quality rules
-- [X] T090 Verify no `new BlobServiceClient(connectionString)` or `new TableServiceClient(connectionString)` introduced — Aspire DI only (grep audit)
+- [X] T090 Verify no `new BlobServiceClient(connectionString)` or `new TableServiceClient(connectionString)` introduced  -  Aspire DI only (grep audit)
 
 **Checkpoint**: All tests pass; quickstart validated; storage constraints verified.
 
@@ -238,8 +238,8 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
+- **Setup (Phase 1)**: No dependencies  -  start immediately
+- **Foundational (Phase 2)**: Depends on Setup  -  **BLOCKS all user stories**
 - **User Stories (Phases 3–7)**: Depend on Foundational; recommended order US1 → US2 → US3 → US4 → US5 (US2 can parallel US3 after US1 mapper exists)
 - **Azure Persistence (Phase 8)**: Depends on US1 ingester minimum; full value after US3 normalizer
 - **Polish (Phase 9)**: Depends on Phases 3–8
@@ -335,15 +335,15 @@ T011: SubscriptionManagementCsvIngestionRequest.cs
 
 | Phase | Tasks | Story |
 |-------|-------|-------|
-| 1 Setup | T001–T004 (4) | — |
-| 2 Foundational | T005–T029 (25) | — |
+| 1 Setup | T001–T004 (4) |  -  |
+| 2 Foundational | T005–T029 (25) |  -  |
 | 3 US1 | T030–T042 (13) | US1 |
 | 4 US2 | T043–T049 (7) | US2 |
 | 5 US3 | T050–T058 (9) | US3 |
 | 6 US4 | T059–T065 (7) | US4 |
 | 7 US5 | T066–T073 (8) | US5 |
-| 8 Azure + API | T074–T085 (12) | — |
-| 9 Polish | T086–T090 (5) | — |
+| 8 Azure + API | T074–T085 (12) |  -  |
+| 9 Polish | T086–T090 (5) |  -  |
 | **Total** | **90 tasks** | |
 
 **Format validation**: All tasks use `- [X] [TaskID] [P?] [Story?] Description with file path` format.

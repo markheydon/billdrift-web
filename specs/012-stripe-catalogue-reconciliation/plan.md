@@ -4,7 +4,7 @@
 
 **Input**: Feature specification from `/specs/012-stripe-catalogue-reconciliation/spec.md`
 
-**Operator constraint (plan input)**: BillDrift v1 uses **Azure Blob Storage** and **Azure Table Storage** exclusively — **no SQL database** until a validated requirement emerges that cannot be satisfied by blob and table storage. Storage access MUST use Aspire DI-injected `BlobServiceClient` and `TableServiceClient`; **no manual connection string construction** or environment guessing unless phenomenally justified and documented in Complexity Tracking.
+**Operator constraint (plan input)**: BillDrift v1 uses **Azure Blob Storage** and **Azure Table Storage** exclusively  -  **no SQL database** until a validated requirement emerges that cannot be satisfied by blob and table storage. Storage access MUST use Aspire DI-injected `BlobServiceClient` and `TableServiceClient`; **no manual connection string construction** or environment guessing unless phenomenally justified and documented in Complexity Tracking.
 
 ## Summary
 
@@ -14,10 +14,10 @@ Implement a standalone **catalogue reconciliation** pipeline that validates Stri
 
 **Language/Version**: C# 14 / .NET 10  
 **Primary Dependencies**: BCL + existing domain types; `Azure.Data.Tables`, `Azure.Storage.Blobs` (Infrastructure); `System.Text.Json` source-gen serializers  
-**Storage**: Azure Blob Storage — `catalogue-reconciliation-runs` container (input + result JSON). Azure Table Storage — `cataloguereconciliationruns` table (run index). **No SQL.** Clients via Aspire DI (`BlobServiceClient`, `TableServiceClient`) registered in `BillDrift.Api` only — infrastructure stores receive clients via constructor injection; **no** `new BlobServiceClient(...)`, `Environment.GetEnvironmentVariable`, or manual connection string parsing  
+**Storage**: Azure Blob Storage  -  `catalogue-reconciliation-runs` container (input + result JSON). Azure Table Storage  -  `cataloguereconciliationruns` table (run index). **No SQL.** Clients via Aspire DI (`BlobServiceClient`, `TableServiceClient`) registered in `BillDrift.Api` only  -  infrastructure stores receive clients via constructor injection; **no** `new BlobServiceClient(...)`, `Environment.GetEnvironmentVariable`, or manual connection string parsing  
 **Testing**: xUnit + FluentAssertions; engine unit tests with JSON fixtures (no Azure); `InMemoryCatalogueReconciliationStore` for service tests; Azurite integration tests for blob/table stores; approval adapter tests  
 **Target Platform**: Azure (Aspire AppHost + Azurite emulator locally)  
-**Project Type**: Modular .NET Aspire solution — Domain + Application engine + Infrastructure storage + API endpoints  
+**Project Type**: Modular .NET Aspire solution  -  Domain + Application engine + Infrastructure storage + API endpoints  
 **Performance Goals**: Reconcile 500 mapped products × ~4 price slots in <10 seconds engine time (SC-001 review budget); persist + API round-trip <30 seconds  
 **Constraints**: Deterministic output (FR-021, SC-004); no Stripe API writes; human approval before catalogue changes (FR-020); exact RRP match default; Web UI deferred to follow-on  
 **Scale/Scope**: Single-tenant reseller; catalogue snapshots up to ~1,000 products / ~4,000 prices; monthly hygiene runs
@@ -52,7 +52,7 @@ Implement a standalone **catalogue reconciliation** pipeline that validates Stri
 | Artifact | Usage |
 |----------|-------|
 | `ProductMappingIndex`, `IntendedPriceIndex` | Reuse indexing |
-| `CatalogueReconcileStage` | Coexists — customer-scoped catalogue gaps during full reconciliation |
+| `CatalogueReconcileStage` | Coexists  -  customer-scoped catalogue gaps during full reconciliation |
 | `ProposedChangeFactory` patterns | Catalogue fix payload shapes |
 
 ### Dependency on 007-reconciliation-approval-workflow
@@ -96,7 +96,7 @@ Implement a standalone **catalogue reconciliation** pipeline that validates Stri
 | V | ✅ PASS | Immutable price correction via create-replacement; duplicate flags non-actionable |
 | VI | ✅ PASS | Extends ingestion archives; `InMemoryCatalogueReconciliationStore`; no new database technology |
 
-**Gate result**: PASS — proceed to `/speckit-tasks`.
+**Gate result**: PASS  -  proceed to `/speckit-tasks`.
 
 ## Project Structure
 
@@ -148,7 +148,7 @@ src/
 │       ├── AzureCatalogueReconciliationStore.cs    # BlobServiceClient + TableServiceClient via DI
 │       ├── InMemoryCatalogueReconciliationStore.cs
 │       └── CatalogueReconciliationServiceCollectionExtensions.cs
-└── BillDrift.Web/                          # HTTP to API only — no BlobServiceClient
+└── BillDrift.Web/                          # HTTP to API only  -  no BlobServiceClient
 
 tests/
 ├── BillDrift.Application.Tests/CatalogueReconciliation/
@@ -164,7 +164,7 @@ tests/
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| — | — | — |
+|  -  |  -  |  -  |
 
 ## Phase 0 & Phase 1 Artifacts
 
@@ -183,10 +183,10 @@ tests/
 ## Implementation Notes
 
 1. **`StripeCatalogueSnapshotIndex`** indexes full products/prices CSV output, not subscription items only.
-2. **Incorrect price** always proposes **create replacement price** — document Stripe immutability in code comments (constitution I).
+2. **Incorrect price** always proposes **create replacement price**  -  document Stripe immutability in code comments (constitution I).
 3. **Storage registration** (API only, Aspire DI):
    ```csharp
-   // AppHost.cs — already wired
+   // AppHost.cs  -  already wired
    var storage = builder.AddAzureStorage("storage").RunAsEmulator();
    var tables = storage.AddTables("tables");
    var blobs = storage.AddBlobs("blobs");

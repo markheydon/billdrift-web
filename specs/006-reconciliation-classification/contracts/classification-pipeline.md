@@ -33,7 +33,7 @@ sequenceDiagram
     ES-->>API: ReconciliationExceptionViewModel
 ```
 
-## Stage 1 — Extract Item Refs
+## Stage 1  -  Extract Item Refs
 
 From `ReconciliationInputs`, enumerate:
 
@@ -45,12 +45,12 @@ From `ReconciliationInputs`, enumerate:
 
 Skip out-of-scope period lines per `BillingPeriod` scope (same rules as reconciliation engine).
 
-## Stage 2 — Load Persistence
+## Stage 2  -  Load Persistence
 
 1. Load `ClassificationRuleConfiguration`
-2. Batch-load active overrides for extracted `StableKey` values (point lookups or partition scan — implementation may cache per run)
+2. Batch-load active overrides for extracted `StableKey` values (point lookups or partition scan  -  implementation may cache per run)
 
-## Stage 3 — Build Signal Context
+## Stage 3  -  Build Signal Context
 
 Per item, compute signal bundle:
 
@@ -67,17 +67,17 @@ Per item, compute signal bundle:
 
 `InSubscriptionTruth` correlation: same `MexId` and (`CommercialKeyRoot` match OR supplier product name maps to same mapping).
 
-## Stage 4 — Apply Rule Chain
+## Stage 4  -  Apply Rule Chain
 
 See [classification-rules.md](./classification-rules.md). Output `ItemClassification` per ref.
 
-## Stage 5 — Attach to Reconciliation
+## Stage 5  -  Attach to Reconciliation
 
 `ReconciliationRequest` gains optional `ClassificationContext? Classifications`.
 
 If null (tests / legacy): engine falls back to `ProductMapping.Classification` only.
 
-## Stage 6 — Exception Surfacing Input
+## Stage 6  -  Exception Surfacing Input
 
 `ExceptionSurfacingService.Surface` overload or `SurfacingContext` accepts `ClassificationContext?` for SR-6 internal suppression.
 

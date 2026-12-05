@@ -16,7 +16,7 @@ Create container idempotently on first write.
 builder.AddAzureBlobServiceClient("blobs");
 ```
 
-Store constructor: `AzureCatalogueReconciliationStore(BlobServiceClient client, IOptions<CatalogueReconciliationStorageOptions> options)` — **no manual connection strings**.
+Store constructor: `AzureCatalogueReconciliationStore(BlobServiceClient client, IOptions<CatalogueReconciliationStorageOptions> options)`  -  **no manual connection strings**.
 
 ---
 

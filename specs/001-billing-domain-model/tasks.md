@@ -23,15 +23,15 @@
 
 - [x] T001 Audit current `BillDrift.slnx` and `src/` layout against `plan.md` Project Structure; document rename/move list in feature notes if needed
 - [x] T002 [P] Rename `src/BillDrift.ApiService/` to `src/BillDrift.Api/` (`BillDrift.Api.csproj`, namespace `BillDrift.Api`) and update all project references
-- [x] T003 [P] Create `src/BillDrift.Domain/BillDrift.Domain.csproj` — .NET 10 class library, zero NuGet dependencies (BCL only per `contracts/domain-assembly.md`)
+- [x] T003 [P] Create `src/BillDrift.Domain/BillDrift.Domain.csproj`  -  .NET 10 class library, zero NuGet dependencies (BCL only per `contracts/domain-assembly.md`)
 - [x] T004 [P] Create `src/BillDrift.Application/BillDrift.Application.csproj` with project reference to `BillDrift.Domain`
 - [x] T005 [P] Create `src/BillDrift.Infrastructure/BillDrift.Infrastructure.csproj` as empty placeholder referencing `BillDrift.Application` and `BillDrift.Domain`
 - [x] T006 Create `tests/BillDrift.Domain.Tests/BillDrift.Domain.Tests.csproj` with xUnit + FluentAssertions referencing `BillDrift.Domain`
 - [x] T007 [P] Create `tests/BillDrift.Application.Tests/BillDrift.Application.Tests.csproj` with xUnit + FluentAssertions referencing `BillDrift.Application`
-- [x] T008 Update `BillDrift.slnx` to include Domain, Application, Infrastructure, `BillDrift.Api`, `tests/BillDrift.Domain.Tests`, and `tests/BillDrift.Application.Tests`; rename `src/BillDrift.Tests` → `tests/BillDrift.AppHost.Tests` (Aspire orchestration tests — keep separate from domain unit tests)
+- [x] T008 Update `BillDrift.slnx` to include Domain, Application, Infrastructure, `BillDrift.Api`, `tests/BillDrift.Domain.Tests`, and `tests/BillDrift.Application.Tests`; rename `src/BillDrift.Tests` → `tests/BillDrift.AppHost.Tests` (Aspire orchestration tests  -  keep separate from domain unit tests)
 - [x] T009 Update `src/BillDrift.AppHost/AppHost.cs` and `BillDrift.AppHost.csproj` to reference renamed `BillDrift.Api` project (replace `BillDrift_ApiService`/`apiservice` identifiers)
-- [x] T010 Strip Weather sample from `src/BillDrift.Api/Program.cs` — retain `AddServiceDefaults`, health/OpenAPI scaffold, remove `/weatherforecast` endpoint and `WeatherForecast` record
-- [x] T011 [P] Strip Weather sample from `src/BillDrift.Web/` — remove `Weather.razor`, `WeatherApiClient.cs`, NavMenu weather link, and `HttpClient` registration in `Program.cs`; keep minimal Blazor SSR shell
+- [x] T010 Strip Weather sample from `src/BillDrift.Api/Program.cs`  -  retain `AddServiceDefaults`, health/OpenAPI scaffold, remove `/weatherforecast` endpoint and `WeatherForecast` record
+- [x] T011 [P] Strip Weather sample from `src/BillDrift.Web/`  -  remove `Weather.razor`, `WeatherApiClient.cs`, NavMenu weather link, and `HttpClient` registration in `Program.cs`; keep minimal Blazor SSR shell
 - [x] T012 Wire project references: `BillDrift.Api` → `BillDrift.Application` + `BillDrift.ServiceDefaults`; verify `BillDrift.Web` → `BillDrift.ServiceDefaults` only (no domain coupling in scaffold)
 - [x] T013 Run `dotnet build BillDrift.slnx` from repo root and fix any broken references after refactor
 
@@ -63,7 +63,7 @@
 
 ---
 
-## Phase 3: User Story 1 — Represent Imported Billing Data Faithfully (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1  -  Represent Imported Billing Data Faithfully (Priority: P1) 🎯 MVP
 
 **Goal**: Define distinct raw import structures for all four data sources (Giacom PDF, Subscription Management, price list CSV, Stripe) preserving source fidelity without premature normalization.
 
@@ -91,7 +91,7 @@
 
 ---
 
-## Phase 4: User Story 2 — Normalize Cross-Domain Identifiers (Priority: P1)
+## Phase 4: User Story 2  -  Normalize Cross-Domain Identifiers (Priority: P1)
 
 **Goal**: Define normalized billing entities keyed by shared identifiers (`MexId`, `CommercialKey`, `CustomerIdentity`) enabling cross-domain comparison.
 
@@ -117,7 +117,7 @@
 
 ---
 
-## Phase 5: User Story 3 — Maintain Canonical Product Mapping (Priority: P1)
+## Phase 5: User Story 3  -  Maintain Canonical Product Mapping (Priority: P1)
 
 **Goal**: First-class `ProductMapping` linking offer/SKU keys, supplier naming variants, Stripe catalogue IDs, and mapping confidence.
 
@@ -139,7 +139,7 @@
 
 ---
 
-## Phase 6: User Story 4 — Execute and Record Reconciliation Runs (Priority: P2)
+## Phase 6: User Story 4  -  Execute and Record Reconciliation Runs (Priority: P2)
 
 **Goal**: `ReconciliationRun` captures inputs, matched entity groups, mismatches, and proposed changes for reproducible, deterministic analysis.
 
@@ -164,7 +164,7 @@
 
 ---
 
-## Phase 7: User Story 5 — Classify Mismatches and Propose Actions (Priority: P2)
+## Phase 7: User Story 5  -  Classify Mismatches and Propose Actions (Priority: P2)
 
 **Goal**: All seven mismatch types and four proposed action types are representable with idempotency keys and operator-facing context.
 
@@ -207,9 +207,9 @@
 
 ### Phase Dependencies
 
-- **Phase 1 (Setup)**: No dependencies — start immediately; blocks everything until solution aligns with plan
-- **Phase 2 (Foundational)**: Depends on Phase 1 — BLOCKS all user stories
-- **Phase 3 (US1)**: Depends on Phase 2 — raw types need common value objects
+- **Phase 1 (Setup)**: No dependencies  -  start immediately; blocks everything until solution aligns with plan
+- **Phase 2 (Foundational)**: Depends on Phase 1  -  BLOCKS all user stories
+- **Phase 3 (US1)**: Depends on Phase 2  -  raw types need common value objects
 - **Phase 4 (US2)**: Depends on Phase 2; logically follows US1 (normalized entities reference raw via `SourceReference`, not raw types directly)
 - **Phase 5 (US3)**: Depends on Phase 2; can parallel with US2 after foundational (uses `CommercialKeyRoot`, not billing entities)
 - **Phase 6 (US4)**: Depends on US2 and US3 (reconciliation inputs reference billing + mapping types)
@@ -220,11 +220,11 @@
 
 | Story | Priority | Depends On | Can Start After |
 |-------|----------|------------|-----------------|
-| US1 — Raw imports | P1 | Foundational | Phase 2 complete |
-| US2 — Normalized entities | P1 | Foundational, US1 (conceptual) | Phase 2; US1 types for fixture linkage |
-| US3 — Product mapping | P1 | Foundational | Phase 2 (parallel with US2) |
-| US4 — Reconciliation runs | P2 | US2, US3 | Phases 4–5 complete |
-| US5 — Mismatches & actions | P2 | US4 | Phase 6 complete |
+| US1  -  Raw imports | P1 | Foundational | Phase 2 complete |
+| US2  -  Normalized entities | P1 | Foundational, US1 (conceptual) | Phase 2; US1 types for fixture linkage |
+| US3  -  Product mapping | P1 | Foundational | Phase 2 (parallel with US2) |
+| US4  -  Reconciliation runs | P2 | US2, US3 | Phases 4–5 complete |
+| US5  -  Mismatches & actions | P2 | US4 | Phase 6 complete |
 
 ### Within Each User Story
 
@@ -311,5 +311,5 @@ T022–T024: Enum files
 - Do NOT implement PDF parsing, Stripe API clients, Azure persistence, or Blazor UI in this feature
 - `BillDrift.Application` receives interface stubs only; full normalizer and engine implementations are later features
 - Use `readonly record struct` for value objects and `sealed record` for entities per research R2
-- Entity IDs may use `Guid.CreateVersion5` from `RawImportId` for stable normalization (per `contracts/normalization.md`) — decide during US2 implementation
+- Entity IDs may use `Guid.CreateVersion5` from `RawImportId` for stable normalization (per `contracts/normalization.md`)  -  decide during US2 implementation
 - Commit after each phase checkpoint or logical task group

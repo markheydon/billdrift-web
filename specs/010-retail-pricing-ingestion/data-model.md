@@ -55,7 +55,7 @@ Add optional parameters:
 | `Platform` | `PricingPlatform` | Default `Unknown` for manual overrides |
 | `Classification` | `ProductClassification` | `Csp` for catalogue; `NonCsp` for manual overrides |
 
-`RawManualPriceEntry` — **no change** (001 shape sufficient).
+`RawManualPriceEntry`  -  **no change** (001 shape sufficient).
 
 ## Application Layer (Public)
 
@@ -205,7 +205,7 @@ Persisted copy of accepted `RawManualPriceEntry[]` from the upload.
 | `DuplicateCommercialKey` | Second catalogue row for same key |
 | `UnsupportedCurrency` | Non-GBP when currency column present |
 | `ManualOverrideValidationFailed` | Override missing required fields |
-| `PlatformUnrecognised` | Warning only — maps to Unknown |
+| `PlatformUnrecognised` | Warning only  -  maps to Unknown |
 
 ## Validation Rules
 

@@ -4,7 +4,7 @@
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/, quickstart.md; features 001–005 complete (domain model, ingestion, reconciliation engine, exception surfacing)
 
-**UI note**: Backend-only — no Blazor classification UI in scope (see plan.md). Delivers `ClassificationService`, persistence, and minimal API for future Fluent UI consumers.
+**UI note**: Backend-only  -  no Blazor classification UI in scope (see plan.md). Delivers `ClassificationService`, persistence, and minimal API for future Fluent UI consumers.
 
 **Tests**: Included per constitution Principle II (billing-critical), `quickstart.md` validation scenarios, and contract rule matrices in `contracts/classification-rules.md`.
 
@@ -59,7 +59,7 @@
 
 ---
 
-## Phase 3: User Story 1 — Automatically Classify Reconciliation Items by Origin (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1  -  Automatically Classify Reconciliation Items by Origin (Priority: P1) 🎯 MVP
 
 **Goal**: Every reconciliation item receives one of four origin classifications with rule basis and confidence via deterministic automatic rules.
 
@@ -96,7 +96,7 @@
 
 ---
 
-## Phase 4: User Story 2 — Apply Manual Classification Overrides with Audit Notes (Priority: P1)
+## Phase 4: User Story 2  -  Apply Manual Classification Overrides with Audit Notes (Priority: P1)
 
 **Goal**: Operators can override automatic classification, persist notes, and retain audit history; overrides take precedence on subsequent runs.
 
@@ -128,7 +128,7 @@
 
 ---
 
-## Phase 5: User Story 3 — Suppress False Missing-Billing Alerts for Internal Items (Priority: P1)
+## Phase 5: User Story 3  -  Suppress False Missing-Billing Alerts for Internal Items (Priority: P1)
 
 **Goal**: Internal-classified items do not generate missing-billing mismatches or surfaced exceptions when no Stripe counterpart exists.
 
@@ -158,7 +158,7 @@
 
 ---
 
-## Phase 6: User Story 4 — Route Non-CSP Items to Manual Mapping and Pricing Workflows (Priority: P1)
+## Phase 6: User Story 4  -  Route Non-CSP Items to Manual Mapping and Pricing Workflows (Priority: P1)
 
 **Goal**: Non-CSP-classified supplier lines surface manual review, block CSP auto-match, and emit no bill-impacting proposals without operator mapping.
 
@@ -184,7 +184,7 @@
 
 ---
 
-## Phase 7: User Story 5 — Configure Classification Rules for Operators (Priority: P2)
+## Phase 7: User Story 5  -  Configure Classification Rules for Operators (Priority: P2)
 
 **Goal**: Administrators can configure internal Mex IDs and product category rules without code changes; config changes affect next classification run.
 
@@ -219,7 +219,7 @@
 - [X] T086 [P] Verify `ClassificationContext == null` preserves existing 004 reconciliation test behaviour in `tests/BillDrift.Application.Tests/Reconciliation/ReconciliationEngineTests.cs`
 - [X] T087 [P] Add optional classification evidence fields to `SurfacedException` in `src/BillDrift.Application/Reconciliation/ExceptionSurfacing/ReconciliationExceptionViewModel.cs` per FR-019 (if not deferred)
 - [X] T088 Run full `quickstart.md` validation scenarios V1–V8 and document results in `specs/006-reconciliation-classification/quickstart.md` checklist section
-- [X] T089 [P] Principle VI simplicity review — confirm no extra interfaces beyond `IItemClassificationStore` and no SQL dependencies introduced
+- [X] T089 [P] Principle VI simplicity review  -  confirm no extra interfaces beyond `IItemClassificationStore` and no SQL dependencies introduced
 
 **Checkpoint**: Full test suite passes; quickstart scenarios verified; backward compatibility intact.
 
@@ -229,9 +229,9 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
-- **User Story 1 (Phase 3)**: Depends on Foundational — **MVP**
+- **Setup (Phase 1)**: No dependencies  -  start immediately
+- **Foundational (Phase 2)**: Depends on Setup  -  **BLOCKS all user stories**
+- **User Story 1 (Phase 3)**: Depends on Foundational  -  **MVP**
 - **User Story 2 (Phase 4)**: Depends on US1 rule engine (override integrates CR-0)
 - **User Story 3 (Phase 5)**: Depends on US1 classifications; can parallel with US2 after US1
 - **User Story 4 (Phase 6)**: Depends on US1; best after US3 engine hooks started
@@ -282,7 +282,7 @@ T036 classify-conservative-partial-sku.json
 1. Complete Phase 1: Setup
 2. Complete Phase 2: Foundational
 3. Complete Phase 3: User Story 1
-4. **STOP and VALIDATE**: `dotnet test --filter "FullyQualifiedName~Classification"` — all US1 tests pass
+4. **STOP and VALIDATE**: `dotnet test --filter "FullyQualifiedName~Classification"`  -  all US1 tests pass
 5. Demo automatic classification on fixtures
 
 ### Incremental Delivery
@@ -296,15 +296,15 @@ T036 classify-conservative-partial-sku.json
 
 ### Suggested MVP Scope
 
-**User Story 1 only** (Phases 1–3): delivers deterministic four-type classification with in-memory store — sufficient to prove rule engine before Azure persistence.
+**User Story 1 only** (Phases 1–3): delivers deterministic four-type classification with in-memory store  -  sufficient to prove rule engine before Azure persistence.
 
 ---
 
 ## Notes
 
-- Use Aspire-injected `TableServiceClient` / `BlobServiceClient` only — never parse connection strings in application code
+- Use Aspire-injected `TableServiceClient` / `BlobServiceClient` only  -  never parse connection strings in application code
 - No SQL database; Azure Tables primary, Blobs optional for config snapshots
-- No Fluent UI in this feature — API endpoints ready for future Blazor work
+- No Fluent UI in this feature  -  API endpoints ready for future Blazor work
 - `[P]` tasks = different files, no ordering dependency within the same phase checkpoint
 - Commit after each phase checkpoint
 - Total tasks: **89** (T001–T089)

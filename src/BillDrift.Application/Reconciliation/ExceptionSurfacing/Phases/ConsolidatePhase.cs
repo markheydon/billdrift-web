@@ -1,7 +1,7 @@
 namespace BillDrift.Application.Reconciliation.ExceptionSurfacing.Phases;
 
 /// <summary>
-/// Phase 3 — merges catalogue exceptions sharing the same commercial key (CR-1).
+/// Phase 3  -  merges catalogue exceptions sharing the same commercial key (CR-1).
 /// </summary>
 public sealed class ConsolidatePhase
 {

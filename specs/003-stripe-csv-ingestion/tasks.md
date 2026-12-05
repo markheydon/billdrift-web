@@ -4,7 +4,7 @@
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/, quickstart.md; `001-billing-domain-model` complete (`RawStripe*` types, `ImportSourceKind.StripeExport`); `002-giacom-pdf-ingestion` complete (shared `IngestionLogEntry`, `GoldenFileComparer`)
 
-**UI note**: This feature is **backend-only** — no Blazor upload UI, API endpoints, or Fluent UI work is in scope (see plan.md Out of Scope). `BillDrift.Web` still uses the Aspire starter Bootstrap shell with **no Fluent UI Blazor setup**. When a future upload UI feature is specified, migrate to Fluent UI Blazor v5 per `.cursor/skills/fluentui-blazor-usage/SKILL.md` (`Microsoft.FluentUI.AspNetCore.Components`, `AddFluentUIComponents()`, `<FluentProviders />`, stylesheet in `App.razor`) — refactor the skeleton starter app before adding ingestion UI.
+**UI note**: This feature is **backend-only**  -  no Blazor upload UI, API endpoints, or Fluent UI work is in scope (see plan.md Out of Scope). `BillDrift.Web` still uses the Aspire starter Bootstrap shell with **no Fluent UI Blazor setup**. When a future upload UI feature is specified, migrate to Fluent UI Blazor v5 per `.cursor/skills/fluentui-blazor-usage/SKILL.md` (`Microsoft.FluentUI.AspNetCore.Components`, `AddFluentUIComponents()`, `<FluentProviders />`, stylesheet in `App.razor`)  -  refactor the skeleton starter app before adding ingestion UI.
 
 **Tests**: Included per constitution Principle II, `quickstart.md` validation scenarios, and `contracts/csv-ingestion-pipeline.md`.
 
@@ -62,7 +62,7 @@
 
 ---
 
-## Phase 3: User Story 1 — Import Customer Billing State from Subscriptions Export (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1  -  Import Customer Billing State from Subscriptions Export (Priority: P1) 🎯 MVP
 
 **Goal**: Submit a Stripe subscriptions CSV and receive one `RawStripeSubscriptionItem` per subscription item row with customer, subscription, product/price IDs, quantity, interval, amount, and status.
 
@@ -91,7 +91,7 @@
 
 ---
 
-## Phase 4: User Story 2 — Import Stripe Product and Price Catalogue (Priority: P1)
+## Phase 4: User Story 2  -  Import Stripe Product and Price Catalogue (Priority: P1)
 
 **Goal**: Ingest products and prices CSV exports; emit `RawStripeProduct` and `RawStripePrice` collections joinable by subscription item product/price IDs.
 
@@ -115,7 +115,7 @@
 
 ---
 
-## Phase 5: User Story 3 — Filter Subscriptions by Status (Priority: P2)
+## Phase 5: User Story 3  -  Filter Subscriptions by Status (Priority: P2)
 
 **Goal**: Include active subscriptions by default (`active`, `trialing`, `past_due`); optional inclusion of inactive statuses for diagnostics with summary counts.
 
@@ -136,7 +136,7 @@
 
 ---
 
-## Phase 6: User Story 4 — Parse and Flag Mapping Metadata (Priority: P2)
+## Phase 6: User Story 4  -  Parse and Flag Mapping Metadata (Priority: P2)
 
 **Goal**: Extract Mex ID, offer ID, SKU ID, and supplier references from metadata columns; warn on missing/inconsistent metadata without blocking row emission.
 
@@ -159,7 +159,7 @@
 
 ---
 
-## Phase 7: User Story 5 — Tolerate CSV Format Variation and Partial Row Failures (Priority: P2)
+## Phase 7: User Story 5  -  Tolerate CSV Format Variation and Partial Row Failures (Priority: P2)
 
 **Goal**: Header alias matching tolerates column reorder/rename; individual bad rows skipped with structured logs; partial success outcome when valid siblings exist.
 
@@ -200,12 +200,12 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
+- **Setup (Phase 1)**: No dependencies  -  start immediately
+- **Foundational (Phase 2)**: Depends on Setup  -  **BLOCKS all user stories**
 - **User Stories (Phase 3–7)**: All depend on Foundational completion
-  - US1 (Phase 3) is MVP — subscriptions-only ingest
-  - US2 (Phase 4) adds catalogue parsers — builds on orchestrator from US1
-  - US3–US5 extend orchestrator (filter, metadata, error tiers) — sequential recommended after US1 core
+  - US1 (Phase 3) is MVP  -  subscriptions-only ingest
+  - US2 (Phase 4) adds catalogue parsers  -  builds on orchestrator from US1
+  - US3–US5 extend orchestrator (filter, metadata, error tiers)  -  sequential recommended after US1 core
 - **Polish (Phase 8)**: Depends on US1–US5 completion
 
 ### User Story Dependencies
@@ -268,7 +268,7 @@ Task T040: "Implement PricesCsvParser.cs"
 2. Complete Phase 2: Foundational (CRITICAL)
 3. Complete Phase 3: User Story 1
 4. **STOP and VALIDATE**: Subscriptions golden test passes; multi-item rows correct
-5. Demo via test runner — no UI required
+5. Demo via test runner  -  no UI required
 
 ### Incremental Delivery
 
@@ -295,7 +295,7 @@ With multiple developers after Foundational:
 - [P] tasks = different files, no dependencies on incomplete tasks
 - [Story] label maps task to user story for traceability
 - CSV fixtures (T004) may block golden tests but not type/contract work
-- **No Fluent UI tasks** in this feature — UI deferred to future upload feature; when planned, follow `.cursor/skills/fluentui-blazor-usage/SKILL.md` to refactor `BillDrift.Web` from Bootstrap skeleton to Fluent UI Blazor v5 before building ingestion screens
-- Ingester MUST NOT throw for parse failures — return `StripeCsvIngestionResult` with appropriate `Status` (only `ArgumentNullException` / `OperationCanceledException` per contract)
+- **No Fluent UI tasks** in this feature  -  UI deferred to future upload feature; when planned, follow `.cursor/skills/fluentui-blazor-usage/SKILL.md` to refactor `BillDrift.Web` from Bootstrap skeleton to Fluent UI Blazor v5 before building ingestion screens
+- Ingester MUST NOT throw for parse failures  -  return `StripeCsvIngestionResult` with appropriate `Status` (only `ArgumentNullException` / `OperationCanceledException` per contract)
 - Normalization via `IStripeBillingNormalizer` is **not** implemented in this feature
 - Commit after each task or logical group

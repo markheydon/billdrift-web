@@ -1,4 +1,4 @@
-# Contract: Fluent UI Integration — Run History
+# Contract: Fluent UI Integration  -  Run History
 
 **Feature**: `008-reconciliation-run-history`  
 **Project**: `BillDrift.Web`  
@@ -6,7 +6,7 @@
 
 ## Overview
 
-Operator-facing run history pages using **Fluent UI Blazor v5** per `.cursor/skills/fluentui-blazor-usage/SKILL.md`. Web consumes run history API via `RunHistoryApiClient` — **no direct Azure storage access**.
+Operator-facing run history pages using **Fluent UI Blazor v5** per `.cursor/skills/fluentui-blazor-usage/SKILL.md`. Web consumes run history API via `RunHistoryApiClient`  -  **no direct Azure storage access**.
 
 ---
 
@@ -30,7 +30,7 @@ Add nav item under existing Fluent layout main nav: **Run History** (icon: Histo
 **Columns**:
 - Completed date
 - Billing period
-- Mismatch count (badge — red if > 0)
+- Mismatch count (badge  -  red if > 0)
 - Proposal count
 - Input presence indicators (5 icon badges)
 - Archived indicator
@@ -124,7 +124,7 @@ Use consistent terms from 004/005/007:
 
 - Skeleton loaders on grid fetch
 - Toast on comparison failure (`FluentToast`)
-- Integrity error → "Run archive corrupted — contact administrator" (no stack trace)
+- Integrity error → "Run archive corrupted  -  contact administrator" (no stack trace)
 
 ---
 

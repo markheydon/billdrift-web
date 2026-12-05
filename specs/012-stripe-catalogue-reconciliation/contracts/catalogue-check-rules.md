@@ -42,7 +42,7 @@ Missing Stripe product for offer {OfferId} / SKU {SkuId} ({NormalizedName}).
 
 **Description template**:
 ```text
-Missing Stripe price for {OfferId}/{SkuId} — {Term} / {Frequency} (expected RRP {Rrp}).
+Missing Stripe price for {OfferId}/{SkuId}  -  {Term} / {Frequency} (expected RRP {Rrp}).
 ```
 
 **Proposed fix**: `CreatePrice`
@@ -75,7 +75,7 @@ Stripe price {PriceId} amount {Actual} does not match intended RRP {Expected} fo
 | `newUnitAmount` | Intended RRP |
 | `currency` | Must match intended |
 
-**Note**: Stripe prices are immutable — never propose in-place amount edit.
+**Note**: Stripe prices are immutable  -  never propose in-place amount edit.
 
 ---
 
@@ -157,9 +157,9 @@ Duplicate active Stripe prices for product {ProductId} interval {Frequency}: {Pr
 | `CreateProduct` | `CreateOrUpdateCatalogueEntry` | `Eligible` |
 | `CreatePrice` | `CreateOrUpdateCatalogueEntry` | `Eligible` |
 | `CreateReplacementPrice` | `CreateOrUpdateCatalogueEntry` | `Eligible` |
-| `FlagManualCleanup` | — | `CatalogueConflict` |
+| `FlagManualCleanup` |  -  | `CatalogueConflict` |
 
-Execution order index: `10` (catalogue) — same as 004/007.
+Execution order index: `10` (catalogue)  -  same as 004/007.
 
 ---
 

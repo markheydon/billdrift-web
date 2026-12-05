@@ -7,7 +7,7 @@
 
 - .NET 10 SDK
 - Repository built: `dotnet build BillDrift.sln`
-- Aspire AppHost with Azure Storage emulator (Azurite) — see [research.md](./research.md) R6
+- Aspire AppHost with Azure Storage emulator (Azurite)  -  see [research.md](./research.md) R6
 - Features 001–005 implemented (domain, ingestion, reconciliation engine, exception surfacing)
 
 ## Run Tests (primary validation)

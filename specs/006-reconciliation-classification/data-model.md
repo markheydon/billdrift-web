@@ -60,7 +60,7 @@ flowchart LR
 | `EntityId` | `Guid?` | In-run domain entity ID (optional) |
 | `CustomerMexId` | `MexId` | Owning customer |
 
-**Factory methods**: `FromSupplierCostLine`, `FromSubscriptionLine`, `FromStripeBillingItem` — compute `StableKey` per research R2.
+**Factory methods**: `FromSupplierCostLine`, `FromSubscriptionLine`, `FromStripeBillingItem`  -  compute `StableKey` per research R2.
 
 **Validation**: `StableKey` non-empty, max 1024 chars (Table row key limit with encoding).
 
@@ -153,7 +153,7 @@ flowchart LR
 Pure function: `(item signals, config, optional override) → ItemClassification`  
 No I/O. Invoked by `ClassificationService` for each extracted item ref.
 
-### `IItemClassificationStore` (interface — Infrastructure boundary)
+### `IItemClassificationStore` (interface  -  Infrastructure boundary)
 
 | Method | Description |
 |--------|-------------|
@@ -197,7 +197,7 @@ Add optional `ClassificationContext? Classifications` set by `ClassificationEnri
 
 Add `IReadOnlyDictionary<ReconciliationItemKind, ItemClassification>? ItemClassifications` for surfacing evidence, OR surfacing resolves via `ClassificationContext` + attached entity refs.
 
-**Decision**: Prefer `ClassificationContext` on run/surfacing input to avoid mutating domain `EntityMatchGroup` schema — attach classifications in `SurfacingContext` keyed by `MatchGroupId` + item refs.
+**Decision**: Prefer `ClassificationContext` on run/surfacing input to avoid mutating domain `EntityMatchGroup` schema  -  attach classifications in `SurfacingContext` keyed by `MatchGroupId` + item refs.
 
 ### Engine guard summary
 

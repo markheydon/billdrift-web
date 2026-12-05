@@ -100,7 +100,7 @@ Loads from run history when archived; returns summary + exceptions.
 
 ## GET `/runs/{runId}/margin`
 
-Returns `MarginLineViewModel[]` derived from reconciliation run evidence fields. No new margin calculation — maps existing cost/RRP data from run results and exception evidence.
+Returns `MarginLineViewModel[]` derived from reconciliation run evidence fields. No new margin calculation  -  maps existing cost/RRP data from run results and exception evidence.
 
 **Response** `200 OK`: `MarginLineViewModel[]`  
 **Response** `404`: Run not found
@@ -139,9 +139,9 @@ app.MapReconciliationEndpoints();
 | `subscriptionTruthIngestionId` | GetSubscriptionTruthAsync | `MicrosoftSubscriptionLines` |
 | `intendedPricingIngestionId` | GetResolvedPricesAsync | `IntendedPrices` |
 | `stripeBillingIngestionId` | Get Stripe billing items | `StripeBillingItems` |
-| *(inline)* | — | `ProductMappings` |
+| *(inline)* |  -  | `ProductMappings` |
 
-Classification context loaded from classification store when overrides exist (optional enhancement — v1 may pass null).
+Classification context loaded from classification store when overrides exist (optional enhancement  -  v1 may pass null).
 
 ---
 

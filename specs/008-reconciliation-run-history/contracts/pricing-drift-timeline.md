@@ -14,9 +14,9 @@ Track how intended retail pricing (RRP + manual overrides) and Stripe catalogue 
 
 For each run in the requested window (ordered by `CompletedAt` asc):
 
-1. `intended-pricing.json` blob — `IntendedPrice[]`
-2. `stripe-billing.json` blob — `StripeBillingItem[]` (catalogue prices extracted)
-3. `results/mismatches.json` — catalogue-related mismatches (optional validation)
+1. `intended-pricing.json` blob  -  `IntendedPrice[]`
+2. `stripe-billing.json` blob  -  `StripeBillingItem[]` (catalogue prices extracted)
+3. `results/mismatches.json`  -  catalogue-related mismatches (optional validation)
 
 ---
 
@@ -50,7 +50,7 @@ Compare Stripe catalogue unit amount for matching `CommercialKey` + interval to 
 
 No Stripe price found for key in current run but intended pricing exists.
 
-Persist from mismatch snapshot OR computed absence — prefer mismatch when present for consistency.
+Persist from mismatch snapshot OR computed absence  -  prefer mismatch when present for consistency.
 
 ### 5. Catalogue Aligned (`CatalogueAligned`)
 

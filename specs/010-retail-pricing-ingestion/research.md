@@ -61,7 +61,7 @@
 
 **Rationale**:
 - Spec FR-006 explicitly lists Triennial; current `Term` enum lacks it.
-- `CommercialKey` uses normalized `Term` + `BillingFrequency` — both dimensions preserved independently per spec edge case.
+- `CommercialKey` uses normalized `Term` + `BillingFrequency`  -  both dimensions preserved independently per spec edge case.
 
 ## R5: Platform Classification (NCE / Legacy)
 
@@ -127,18 +127,18 @@ Schema matches `RawManualPriceEntry` fields. Validation rejects entries missing 
 **Rationale**:
 - FR-002/FR-003 require combined run in one operator action.
 - JSON companion file supports bulk bespoke pricing without UI (API-first; Blazor deferred).
-- Avoids SQL table for overrides — overrides persisted in blob `manual-overrides.json` alongside catalogue results.
+- Avoids SQL table for overrides  -  overrides persisted in blob `manual-overrides.json` alongside catalogue results.
 
 ## R10: Azure Persistence (Blob + Table, Aspire DI)
 
-**Decision**: **Extend** existing `IIngestionBlobStore` / `IIngestionRunIndexStore` and Infrastructure implementations from 009 — **no new storage technology, no SQL**.
+**Decision**: **Extend** existing `IIngestionBlobStore` / `IIngestionRunIndexStore` and Infrastructure implementations from 009  -  **no new storage technology, no SQL**.
 
 | Store | Extension |
 |-------|-----------|
 | Blob | Add price-list result paths: `intended-prices.json`, `resolved-prices.json`, optional `manual-overrides.json` |
 | Table | PartitionKey `GiacomPriceList`; new `RetailPricingIngestionRun` index record type |
 
-Constructors remain `AzureBlobIngestionArchiveStore(BlobServiceClient, …)` and `AzureTableIngestionRunIndexStore(TableServiceClient, …)` — **Aspire DI only**.
+Constructors remain `AzureBlobIngestionArchiveStore(BlobServiceClient, …)` and `AzureTableIngestionRunIndexStore(TableServiceClient, …)`  -  **Aspire DI only**.
 
 **Rationale**:
 - User constraint: Blob + Table exclusively; DI-injected clients.
@@ -156,7 +156,7 @@ Maps:
 
 **Rationale**:
 - 001 stubbed interface; bounded implementation with fixture tests.
-- Output is `IntendedPrice` — direct input to `ReconciliationInputs.IntendedPrices` and `IntendedPriceIndex`.
+- Output is `IntendedPrice`  -  direct input to `ReconciliationInputs.IntendedPrices` and `IntendedPriceIndex`.
 
 ## R12: Duplicate Commercial Key Handling
 
@@ -164,7 +164,7 @@ Maps:
 
 **Rationale**:
 - Spec edge case and assumptions section.
-- `IntendedPriceIndex.Build` already last-wins for duplicate keys in list order — orchestration orders catalogue then overrides so override appended last.
+- `IntendedPriceIndex.Build` already last-wins for duplicate keys in list order  -  orchestration orders catalogue then overrides so override appended last.
 
 ## R13: Ingestion Store Generalization vs Extension
 

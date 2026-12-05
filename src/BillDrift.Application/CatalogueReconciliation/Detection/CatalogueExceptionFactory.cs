@@ -33,7 +33,7 @@ public sealed class CatalogueExceptionFactory
             mapping.Key,
             mapping.Id,
             "CAT-002",
-            $"Missing Stripe price for {key.OfferId.Value}/{key.SkuId.Value} — {key.Term} / {key.Frequency} (expected RRP {intended.Rrp.Amount} {intended.Rrp.Currency.Value}).",
+            $"Missing Stripe price for {key.OfferId.Value}/{key.SkuId.Value}  -  {key.Term} / {key.Frequency} (expected RRP {intended.Rrp.Amount} {intended.Rrp.Currency.Value}).",
             $"{intended.Rrp.Amount} {intended.Rrp.Currency.Value}",
             "Not found in catalogue");
 

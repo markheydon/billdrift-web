@@ -6,7 +6,7 @@ using BillDrift.Domain.Reconciliation;
 namespace BillDrift.Application.Reconciliation.ExceptionSurfacing.Phases;
 
 /// <summary>
-/// Phase 2 — applies root-cause suppression rules SR-1 through SR-5
+/// Phase 2  -  applies root-cause suppression rules SR-1 through SR-5
 /// per contracts/suppression-and-ordering-rules.md.
 /// </summary>
 public sealed class SuppressPhase

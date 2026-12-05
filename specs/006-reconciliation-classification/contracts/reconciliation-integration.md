@@ -32,7 +32,7 @@ Set by orchestrator before pipeline executes.
 
 ## New Pipeline Stage
 
-**`ClassificationEnrichmentStage`** — optional pre-stage when `Classifications` is null and `IClassificationService` is available:
+**`ClassificationEnrichmentStage`**  -  optional pre-stage when `Classifications` is null and `IClassificationService` is available:
 
 1. Call `ClassificationService.ClassifyAsync(inputs, scope)`
 2. Assign result to `context.Classifications`
@@ -84,7 +84,7 @@ if (IsInternalOrCustomService(subscriptionLine, context.Classifications))
 
 ### `Mismatch` description enrichment (optional)
 
-Append `[Classification: Internal]` to mismatch descriptions for audit — not required for v1.
+Append `[Classification: Internal]` to mismatch descriptions for audit  -  not required for v1.
 
 ## Exception Surfacing Modifications
 

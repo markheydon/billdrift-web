@@ -65,7 +65,7 @@ public sealed class AzureCatalogueReconciliationStore : ICatalogueReconciliation
     private bool _containerEnsured;
     private bool _tableEnsured;
 
-    /// <summary>Creates a store using Aspire-injected blob and table clients — no manual connection strings.</summary>
+    /// <summary>Creates a store using Aspire-injected blob and table clients  -  no manual connection strings.</summary>
     public AzureCatalogueReconciliationStore(
         BlobServiceClient blobServiceClient,
         TableServiceClient tableServiceClient,

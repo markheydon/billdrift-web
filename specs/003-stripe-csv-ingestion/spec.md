@@ -93,15 +93,15 @@ As a billing operator, I need ingestion to tolerate minor column changes in mont
 
 ### Edge Cases
 
-- Subscriptions CSV contains duplicate subscription item IDs — each export row is processed independently; deduplication is deferred to downstream normalization using stable source keys.
-- One subscription spans many items (multi-product bundle) — each item becomes its own output row linked to the same subscription and customer.
-- Product name on subscription row differs from product name in products CSV — both values are preserved; name reconciliation is deferred to canonical product mapping.
-- Metadata present on subscription row but not on linked product — item-level metadata takes precedence for mapping; product-level metadata supplements catalogue context only.
-- Currency or amount formatted with locale-specific separators — amounts are parsed into consistent numeric form or skipped with log entry when unparseable.
-- Empty subscriptions file or file with headers only — import completes with empty collections and informational summary, not treated as hard failure.
-- Prices CSV references product IDs not present in products CSV — price records are still emitted; unresolved product links are logged as warnings.
-- Subscription status is `trialing` or `past_due` — included in default active filter (still billable or recoverable); `canceled` and `incomplete_expired` excluded unless inactive inclusion is enabled.
-- All three CSV files not supplied in one run — subscriptions can be ingested alone; catalogue warnings apply when product/price lookups cannot be resolved until catalogue files are provided.
+- Subscriptions CSV contains duplicate subscription item IDs  -  each export row is processed independently; deduplication is deferred to downstream normalization using stable source keys.
+- One subscription spans many items (multi-product bundle)  -  each item becomes its own output row linked to the same subscription and customer.
+- Product name on subscription row differs from product name in products CSV  -  both values are preserved; name reconciliation is deferred to canonical product mapping.
+- Metadata present on subscription row but not on linked product  -  item-level metadata takes precedence for mapping; product-level metadata supplements catalogue context only.
+- Currency or amount formatted with locale-specific separators  -  amounts are parsed into consistent numeric form or skipped with log entry when unparseable.
+- Empty subscriptions file or file with headers only  -  import completes with empty collections and informational summary, not treated as hard failure.
+- Prices CSV references product IDs not present in products CSV  -  price records are still emitted; unresolved product links are logged as warnings.
+- Subscription status is `trialing` or `past_due`  -  included in default active filter (still billable or recoverable); `canceled` and `incomplete_expired` excluded unless inactive inclusion is enabled.
+- All three CSV files not supplied in one run  -  subscriptions can be ingested alone; catalogue warnings apply when product/price lookups cannot be resolved until catalogue files are provided.
 
 ## Requirements *(mandatory)*
 
@@ -203,7 +203,7 @@ As a billing operator, I need ingestion to tolerate minor column changes in mont
 - Product naming differences between Stripe, Giacom supplier PDFs, and Offer/SKU labels are expected; ingestion preserves Stripe names and metadata without resolving naming variants.
 - Currency is single-currency per export bundle for typical UK reseller operations; multi-currency handling preserves currency code per price row without conversion.
 - Mapping metadata key names follow established Stripe metadata conventions used by the operator (Mex ID, offer ID, SKU ID, supplier reference keys); exact key aliases are discovered during planning from sample exports.
-- Reconciliation, mismatch detection, canonical product mapping, and Stripe write actions are performed by separate pipelines — not during CSV ingestion.
+- Reconciliation, mismatch detection, canonical product mapping, and Stripe write actions are performed by separate pipelines  -  not during CSV ingestion.
 
 ## Dependencies
 

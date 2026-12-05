@@ -109,7 +109,7 @@ Supplier lines not attached during truth-driven pass:
 
 Two active truth lines with identical `(MexId, CommercialKey)`:
 - Merge into one group
-- Use **max** `LicenceCount` for quantity comparison (document in code comment — conservative for revenue protection)
+- Use **max** `LicenceCount` for quantity comparison (document in code comment  -  conservative for revenue protection)
 - Emit Info mismatch if counts differ between duplicate truth rows
 
 ---

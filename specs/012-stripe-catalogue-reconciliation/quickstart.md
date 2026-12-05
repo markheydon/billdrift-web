@@ -21,7 +21,7 @@ cd D:\repos\markheydon\billdrift-web
 dotnet build
 ```
 
-**Storage policy**: BillDrift v1 uses Azure Blob + Azure Table only. API registers `AddAzureBlobServiceClient("blobs")` and `AddAzureTableServiceClient("tables")` — no SQL, no manual `BlobServiceClient` construction.
+**Storage policy**: BillDrift v1 uses Azure Blob + Azure Table only. API registers `AddAzureBlobServiceClient("blobs")` and `AddAzureTableServiceClient("tables")`  -  no SQL, no manual `BlobServiceClient` construction.
 
 ---
 
@@ -139,7 +139,7 @@ dotnet test tests/BillDrift.Application.Tests --filter "FullyQualifiedName~Catal
 | Empty exception set but catalogue wrong | Stripe ingestion missing products/prices files |
 | All `PricingReferenceGap` | Pricing ingestion run ID wrong or resolved-prices blob empty |
 | Azurite connection failures | AppHost storage emulator running; API has `tables` + `blobs` references |
-| Storage client not registered | `Program.cs` must use `AddAzureBlobServiceClient` / `AddAzureTableServiceClient` — no manual client construction |
+| Storage client not registered | `Program.cs` must use `AddAzureBlobServiceClient` / `AddAzureTableServiceClient`  -  no manual client construction |
 | `InvalidOperationException` on store | Verify `AddCatalogueReconciliationStorage()` registered after Aspire client registration |
 
 ---

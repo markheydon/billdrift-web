@@ -99,7 +99,7 @@ flowchart LR
 
 ### `RunResultsSnapshot` (sealed record)
 
-Deserialized from blob payloads — not stored in table.
+Deserialized from blob payloads  -  not stored in table.
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -209,7 +209,7 @@ Factory in Application: `StableMismatchKeyFactory.Create(Mismatch)`.
 
 ### `ProposalStatusLink` (sealed record)
 
-Read model — not persisted in history store.
+Read model  -  not persisted in history store.
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -221,7 +221,7 @@ Read model — not persisted in history store.
 | `RejectionReason` | `string?` | If rejected |
 | `SupersededByRunId` | `RunId?` | Stale/historical link |
 
-### `ExecutionOutcome` (sealed record) — future-ready
+### `ExecutionOutcome` (sealed record)  -  future-ready
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -280,8 +280,8 @@ Read model — not persisted in history store.
 |-------------|--------------|------|
 | `ReconciliationRunRecord` | `run` partition | `manifest.json` |
 | `InputSnapshotMetadata` | `input` partition (per domain) | `inputs/*.json` |
-| Drift index row | `drift` partition | — |
-| Audit event | `audit` partition | — |
+| Drift index row | `drift` partition |  -  |
+| Audit event | `audit` partition |  -  |
 | `RunResultsSnapshot` | summary counts on `run` row | `results/*.json` |
 
 See [contracts/azure-table-schema.md](./contracts/azure-table-schema.md) and [contracts/azure-blob-run-archive.md](./contracts/azure-blob-run-archive.md).

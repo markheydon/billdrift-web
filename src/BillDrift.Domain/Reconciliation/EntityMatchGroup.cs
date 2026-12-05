@@ -5,7 +5,7 @@ namespace BillDrift.Domain.Reconciliation;
 
 /// <summary>
 /// Groups entities from all four data domains that represent the same customer product for cross-domain comparison.
-/// Not all slots are populated — partial groups indicate missing data in one or more domains.
+/// Not all slots are populated  -  partial groups indicate missing data in one or more domains.
 /// </summary>
 /// <param name="Id">Unique identifier for this match group within the run.</param>
 /// <param name="Customer">Customer identity shared by matched entities.</param>

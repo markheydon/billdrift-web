@@ -35,7 +35,7 @@
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: API enablement — thin adapters over frozen Application layer. **CRITICAL**: No user story UI work until this phase completes.
+**Purpose**: API enablement  -  thin adapters over frozen Application layer. **CRITICAL**: No user story UI work until this phase completes.
 
 **⚠️ Application-layer freeze**: New Application code MUST be orchestration-only (ingest → normalize → persist → call existing service). No domain rule changes.
 
@@ -58,7 +58,7 @@
 
 ---
 
-## Phase 3: User Story 1 — Upload and Review Data Sources (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1  -  Upload and Review Data Sources (Priority: P1) 🎯 MVP
 
 **Goal**: Operator uploads all four source types and reviews import history with clear success/error feedback
 
@@ -82,7 +82,7 @@
 
 ---
 
-## Phase 4: User Story 2 — Run Reconciliation and Review Exceptions (Priority: P1)
+## Phase 4: User Story 2  -  Run Reconciliation and Review Exceptions (Priority: P1)
 
 **Goal**: Operator starts reconciliation from ingested snapshots and reviews filterable exceptions with detail
 
@@ -105,7 +105,7 @@
 
 ---
 
-## Phase 5: User Story 7 — View Margin Anomalies (Priority: P2)
+## Phase 5: User Story 7  -  View Margin Anomalies (Priority: P2)
 
 **Goal**: Operator reviews margin (RRP − cost, %) with visual distinction for negative/low margins
 
@@ -121,7 +121,7 @@
 
 ---
 
-## Phase 6: User Story 4 — Review and Approve Proposed Changes (Priority: P1)
+## Phase 6: User Story 4  -  Review and Approve Proposed Changes (Priority: P1)
 
 **Goal**: Operator reviews, approves/rejects proposals individually and in bulk; triggers ingest from reconciliation results
 
@@ -140,7 +140,7 @@
 
 ---
 
-## Phase 7: User Story 5 — Export Approved Changeset (Priority: P2)
+## Phase 7: User Story 5  -  Export Approved Changeset (Priority: P2)
 
 **Goal**: Operator exports approved proposals as downloadable file for manual Stripe application
 
@@ -155,7 +155,7 @@
 
 ---
 
-## Phase 8: User Story 3 — Manage Product Mapping and Classification (Priority: P2)
+## Phase 8: User Story 3  -  Manage Product Mapping and Classification (Priority: P2)
 
 **Goal**: Session mapping editor and classification override/config UI (no persistent mapping store)
 
@@ -174,7 +174,7 @@
 
 ---
 
-## Phase 9: User Story 6 — Run Catalogue Reconciliation (Priority: P2)
+## Phase 9: User Story 6  -  Run Catalogue Reconciliation (Priority: P2)
 
 **Goal**: Operator runs catalogue reconciliation and ingests fix proposals into approval queue
 
@@ -192,7 +192,7 @@
 
 ---
 
-## Phase 10: User Story 8 — Browse Run History and Trends (Priority: P3)
+## Phase 10: User Story 8  -  Browse Run History and Trends (Priority: P3)
 
 **Goal**: Polish run history list/detail, compare with run pickers, trends navigation
 
@@ -211,7 +211,7 @@
 
 ---
 
-## Phase 11: User Story 9 — Workflow Home and Navigation (Priority: P3)
+## Phase 11: User Story 9  -  Workflow Home and Navigation (Priority: P3)
 
 **Goal**: Home page orients operators to workflow; all nav links resolve; no dead routes
 
@@ -246,8 +246,8 @@
 
 ### Phase Dependencies
 
-- **Phase 1 (Setup)**: No dependencies — start immediately
-- **Phase 2 (Foundational)**: Depends on Phase 1 — **BLOCKS all user story phases**
+- **Phase 1 (Setup)**: No dependencies  -  start immediately
+- **Phase 2 (Foundational)**: Depends on Phase 1  -  **BLOCKS all user story phases**
 - **Phases 3–11 (User Stories)**: Depend on Phase 2 completion
 - **Phase 12 (Polish)**: Depends on desired user stories being complete
 
@@ -323,7 +323,7 @@ T017: ApprovalIngestFromRunTests
 
 5. Phase 4: User Story 2 (Reconciliation + exceptions)
 6. Phase 6: User Story 4 (Approval workflow completion)
-7. **VALIDATE**: quickstart D1 — full review cycle SC-002
+7. **VALIDATE**: quickstart D1  -  full review cycle SC-002
 
 ### Incremental Delivery
 
@@ -344,7 +344,7 @@ With multiple developers after Phase 2:
 ## Notes
 
 - [P] tasks = different files, no incomplete-task dependencies
-- Application layer frozen — run plan.md freeze checklist before each PR
-- Product mapping persistence deferred — session/inline only (FR-018)
-- No Stripe write UI — export-only per FR-025
+- Application layer frozen  -  run plan.md freeze checklist before each PR
+- Product mapping persistence deferred  -  session/inline only (FR-018)
+- No Stripe write UI  -  export-only per FR-025
 - Commit after each phase checkpoint or logical task group

@@ -120,7 +120,7 @@ As a product developer, I need a stable, presentation-agnostic view model that e
 - **FR-008**: The system MUST order customer groups by the highest severity exception present in the group (Error before Warning before Info), then by count of exceptions requiring action now (descending), then by Mex ID (ascending) for stable tie-breaking.
 - **FR-009**: The system MUST order exceptions within a customer group by severity (Error, Warning, Info), then by requires-action-now (true before false), then by category priority (Missing Billing Item and Orphaned Billing Item before mapping issues before quantity/frequency/price mismatches before catalogue issues before non-CSP manual review), then by product identifier for stable tie-breaking.
 - **FR-010**: The system MUST compute a boolean requires-action-now flag per exception using: Error severity AND (a linked proposed corrective action exists that is eligible for operator review OR the category is Missing Billing Item, Orphaned Billing Item, Quantity or Licence Mismatch, Billing Frequency Mismatch, or Product Mismatch) AND no unresolved mapping or identity issue blocks the action on the same match group.
-- **FR-011**: The system MUST NOT set requires-action-now to true for mapping-missing, mapping-ambiguous, Mex ID mismatch, non-CSP manual review, or catalogue-only exceptions unless the operator must fix mapping or catalogue before any billing correction can proceed—in those cases requires-action-now reflects blocking setup work, not bill-impacting apply.
+- **FR-011**: The system MUST NOT set requires-action-now to true for mapping-missing, mapping-ambiguous, Mex ID mismatch, non-CSP manual review, or catalogue-only exceptions unless the operator must fix mapping or catalogue before any billing correction can proceed - in those cases requires-action-now reflects blocking setup work, not bill-impacting apply.
 - **FR-012**: The system MUST suppress duplicate or dependent exceptions when a root-cause exception on the same match group makes them redundant: mapping failures suppress quantity, frequency, price, and product mismatch exceptions on that group; Mex ID mismatch suppresses truth-vs-Stripe alignment exceptions for affected items until resolved.
 - **FR-013**: The system MUST NOT surface bill-impacting exceptions (those that would expose an eligible proposed corrective action) when product match confidence is Low or None; mapping review exceptions MAY still be surfaced.
 - **FR-014**: The system MUST consolidate multiple catalogue-missing or catalogue price signals for the same commercial key (offer ID, SKU ID, term, frequency) into a single surfaced exception with merged evidence.
@@ -151,7 +151,7 @@ As a product developer, I need a stable, presentation-agnostic view model that e
 
 - **ReconciliationDomain**: Which comparison produced the exception: Truth vs Stripe, Supplier Cost vs Mapped Products, Pricing vs Stripe Catalogue.
 
-- **ExceptionSeverity**: Info, Warning, Error — aligned with reconciliation mismatch severity but may be adjusted by surfacing rules (e.g., downgrading duplicate-suppressed cascades is not applicable since those are hidden, not downgraded).
+- **ExceptionSeverity**: Info, Warning, Error  -  aligned with reconciliation mismatch severity but may be adjusted by surfacing rules (e.g., downgrading duplicate-suppressed cascades is not applicable since those are hidden, not downgraded).
 
 ## Success Criteria *(mandatory)*
 
@@ -169,7 +169,7 @@ As a product developer, I need a stable, presentation-agnostic view model that e
 ## Assumptions
 
 - Reconciliation engine output (feature 004) and domain model (feature 001) remain the authoritative source for mismatch detection; this feature adds a surfacing and presentation layer without re-implementing detection rules except for gap-filling categories not yet emitted by the engine (orphaned Stripe items, Mex ID mismatch, explicit product mismatch).
-- Stripe remains the billing source of truth; exceptions describe alignment gaps relative to subscription truth, supplier mapping, and intended retail pricing—not instructions to treat non-Stripe sources as authoritative for billing state.
+- Stripe remains the billing source of truth; exceptions describe alignment gaps relative to subscription truth, supplier mapping, and intended retail pricing - not instructions to treat non-Stripe sources as authoritative for billing state.
 - Human approval and application of proposed corrective actions remain outside this feature's scope; the view model only references proposed action identifiers when present.
 - Default run scope excludes inactive or canceled Stripe subscriptions and subscription truth lines unless the reconciliation request opts in; surfacing respects the same scope boundaries.
 - Price tolerance for retail price comparison is inherited from the reconciliation run options; surfacing does not introduce a separate tolerance.

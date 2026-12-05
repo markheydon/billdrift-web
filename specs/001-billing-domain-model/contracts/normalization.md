@@ -75,7 +75,7 @@ public interface IStripeBillingNormalizer
 |-----------|------------------|------|
 | All price fields | `Money` | Parse decimal, GBP |
 | `StatusRaw` | `PriceListStatus` | Map "End of Sale" → `EndOfSale` |
-| — | `PriceSource` | `Catalogue` for CSV; `ManualOverride` for manual entries |
+|  -  | `PriceSource` | `Catalogue` for CSV; `ManualOverride` for manual entries |
 
 ### Stripe → `StripeBillingItem`
 
@@ -133,4 +133,4 @@ Failed records do not partially populate normalized entities.
 
 ## Batch Idempotency
 
-Re-normalizing the same `RawImportId` MUST produce logically equal normalized entities (same business field values; IDs may be stable if normalizer assigns deterministic GUIDs from `RawImportId` — decision for implementation: use `Guid.CreateVersion5` from `RawImportId` for stable entity IDs).
+Re-normalizing the same `RawImportId` MUST produce logically equal normalized entities (same business field values; IDs may be stable if normalizer assigns deterministic GUIDs from `RawImportId`  -  decision for implementation: use `Guid.CreateVersion5` from `RawImportId` for stable entity IDs).

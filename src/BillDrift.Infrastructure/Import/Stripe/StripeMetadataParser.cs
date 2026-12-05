@@ -7,7 +7,7 @@ namespace BillDrift.Infrastructure.Import.Stripe;
 /// </summary>
 /// <remarks>
 /// Canonical keys are lowercased (mex_id, offer_id, sku_id). Supplier reference keys are preserved.
-/// Missing keys are not invented — callers emit warnings instead.
+/// Missing keys are not invented  -  callers emit warnings instead.
 /// </remarks>
 internal static partial class StripeMetadataParser
 {

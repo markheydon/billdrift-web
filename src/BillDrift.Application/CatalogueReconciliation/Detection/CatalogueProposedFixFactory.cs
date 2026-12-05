@@ -55,7 +55,7 @@ public sealed class CatalogueProposedFixFactory
                     ["newUnitAmount"] = exception.ExpectedValue ?? string.Empty,
                     ["incorrectPriceId"] = exception.AffectedStripePriceIds.FirstOrDefault().Value ?? string.Empty
                 },
-                // Stripe prices are immutable by amount — create a replacement price instead of editing in place.
+                // Stripe prices are immutable by amount  -  create a replacement price instead of editing in place.
                 "Propose creating a new Stripe price with correct RRP; retire use of the incorrect price."),
 
             CatalogueExceptionType.DuplicateProduct or CatalogueExceptionType.DuplicatePrice =>
@@ -98,7 +98,7 @@ public sealed class CatalogueProposedFixFactory
             exception.CommercialKey,
             new Dictionary<string, string>(),
             new Dictionary<string, string>(),
-            "Flag duplicate or conflicting catalogue entries for manual cleanup — no automatic merge or delete.",
+            "Flag duplicate or conflicting catalogue entries for manual cleanup  -  no automatic merge or delete.",
             IsActionable: false);
     }
 

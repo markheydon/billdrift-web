@@ -33,7 +33,7 @@ internal static class CustomerBlockSegmenter
                 continue;
             }
 
-            // Standalone Mex ID on a short line — customer name is usually on the preceding row.
+            // Standalone Mex ID on a short line  -  customer name is usually on the preceding row.
             if (MexIdToken.IsMatch(line.Text) && line.Text.Trim().Length <= 20)
             {
                 mexId = MexIdToken.Match(line.Text).Value;

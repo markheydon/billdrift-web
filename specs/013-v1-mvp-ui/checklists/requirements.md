@@ -34,6 +34,6 @@
 - All checklist items pass on validation (updated 2026-07-03).
 - **Scope clarified**: Application layer (domain/business logic) is frozen; API-layer endpoints that expose existing Application capabilities ARE in scope (see API Enablement FR-007–FR-012), as is all Web/UI work.
 - PDF upload, Stripe CSV upload, reconciliation orchestration, and exception exposure are now in-scope API work (previously flagged as out-of-scope backend gaps).
-- Application-Layer Capability Notes section documents only the remaining gaps that would require NEW Application-layer functionality (mapping persistence/CRUD; possible catalogue-blob wiring) — intentionally deferred per user scope constraint.
+- Application-Layer Capability Notes section documents only the remaining gaps that would require NEW Application-layer functionality (mapping persistence/CRUD; possible catalogue-blob wiring)  -  intentionally deferred per user scope constraint.
 - FR-007–FR-012 (API enablement) require thin adapters over existing services only; a plan-phase check should confirm no new domain logic is needed. If any endpoint cannot be built without Application-layer changes, that item moves to the deferred notes.
 - Ready for `/speckit-plan`.

@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Defines the public boundary for Stripe billing CSV ingestion. Callers pass one to three CSV streams (subscriptions required; products and prices optional); the ingester returns structured raw import records plus diagnostic logs. Normalization to `StripeBillingItem` is **out of scope** — handled by `IStripeBillingNormalizer` per [001 normalization contract](../../001-billing-domain-model/contracts/normalization.md).
+Defines the public boundary for Stripe billing CSV ingestion. Callers pass one to three CSV streams (subscriptions required; products and prices optional); the ingester returns structured raw import records plus diagnostic logs. Normalization to `StripeBillingItem` is **out of scope**  -  handled by `IStripeBillingNormalizer` per [001 normalization contract](../../001-billing-domain-model/contracts/normalization.md).
 
 ## Interface (Application Layer)
 
@@ -17,7 +17,7 @@ public interface IStripeBillingCsvIngester
 {
     /// <summary>
     /// Parses Stripe dashboard CSV exports into raw import records.
-    /// Never throws for parse failures — inspect <see cref="StripeCsvIngestionResult.Status"/>.
+    /// Never throws for parse failures  -  inspect <see cref="StripeCsvIngestionResult.Status"/>.
     /// </summary>
     StripeCsvIngestionResult Ingest(
         StripeCsvIngestionRequest request,
@@ -40,14 +40,14 @@ Executed sequentially by `StripeBillingCsvIngester`:
 | 7. **Status Filtering** | Apply active/inactive filter (R6) | Count excluded rows |
 | 8. **Catalogue Cross-Check** | Warn when item references unknown product/price ID in bundle | Warning only |
 | 9. **Validation** | Stripe ID format, quantity bounds | Row skip |
-| 10. **Output Assembly** | Build `StripeCsvIngestionResult` + `RawImportId` keys | — |
-| 11. **Logging** | Append `IngestionLogEntry` for skips/warnings | — |
+| 10. **Output Assembly** | Build `StripeCsvIngestionResult` + `RawImportId` keys |  -  |
+| 11. **Logging** | Append `IngestionLogEntry` for skips/warnings |  -  |
 
 ## Input Guarantees (Caller)
 
 | Requirement | Rule |
 |-------------|------|
-| Subscriptions file | Required unless explicitly testing catalogue-only (not supported in MVP — subscriptions required) |
+| Subscriptions file | Required unless explicitly testing catalogue-only (not supported in MVP  -  subscriptions required) |
 | Products / prices | Optional; warnings when missing and references unresolved |
 | Stream | Readable; ingester buffers each file for hash + parse |
 | Format | Stripe dashboard CSV with header row |
@@ -103,7 +103,7 @@ public static class StripeImportServiceCollectionExtensions
 | `cancellationToken` cancelled | Throw `OperationCanceledException` |
 | Null request or null subscriptions stream | Throw `ArgumentNullException` (programmer error) |
 
-Ingester MUST NOT throw `NormalizationException` — normalization is a separate stage.
+Ingester MUST NOT throw `NormalizationException`  -  normalization is a separate stage.
 
 ## Handoff to Normalization
 
@@ -129,14 +129,14 @@ Ingestion log entries are **not** passed to normalizer; operators review via fut
 - Cap per-file size (default 10 MB).
 - Log snippets capped at 200 characters.
 - No Stripe API keys required for CSV MVP.
-- Do not log full customer email or payment fields unless required for debugging — prefer IDs in log messages.
+- Do not log full customer email or payment fields unless required for debugging  -  prefer IDs in log messages.
 
 ## Catalogue-Only Reference Warnings
 
 When products/prices files are omitted:
 
 - Ingestion succeeds for subscriptions.
-- Each item with `ProductId` / `PriceId` receives `CatalogueReferenceUnresolved` warning if cross-check requested internally — suppressed when catalogue file kind not supplied (FR-005).
+- Each item with `ProductId` / `PriceId` receives `CatalogueReferenceUnresolved` warning if cross-check requested internally  -  suppressed when catalogue file kind not supplied (FR-005).
 
 When products/prices supplied:
 

@@ -15,23 +15,23 @@ Define all operator-facing Blazor pages, routes, navigation, and API client wiri
 
 | Label | Route | Status |
 |-------|-------|--------|
-| Home | `/` | **New** — workflow dashboard |
+| Home | `/` | **New**  -  workflow dashboard |
 | Ingestion | `/ingestion` | **New** |
 | Reconciliation | `/reconciliation` | **New** (replaces dead link) |
-| Approvals | `/approvals` | **Extend** — add run picker |
+| Approvals | `/approvals` | **Extend**  -  add run picker |
 | Catalogue | `/catalogue` | **New** |
 | Mapping | `/mapping` | **New** (session/inline, deferred persistence) |
 | Run History | `/history` | **Extend** polish |
-| *(sub)* Compare | `/history/compare` | **Extend** — run dropdowns |
-| *(sub)* Trends | `/history/trends` | **Extend** — add to nav |
+| *(sub)* Compare | `/history/compare` | **Extend**  -  run dropdowns |
+| *(sub)* Trends | `/history/trends` | **Extend**  -  add to nav |
 
-Use `FluentNav`, `FluentNavItem`, `FluentNavGroup` (v5 — no `FluentNavMenu`).
+Use `FluentNav`, `FluentNavItem`, `FluentNavGroup` (v5  -  no `FluentNavMenu`).
 
 ---
 
 ## Pages
 
-### Home — `Pages/Home/WorkflowHomePage.razor`
+### Home  -  `Pages/Home/WorkflowHomePage.razor`
 
 Route: `/`
 
@@ -40,7 +40,7 @@ Route: `/`
 - Link to latest run / pending approvals count
 - Empty state for first-time operators
 
-### Ingestion — `Pages/Ingestion/IngestionHubPage.razor`
+### Ingestion  -  `Pages/Ingestion/IngestionHubPage.razor`
 
 Route: `/ingestion`
 
@@ -54,20 +54,20 @@ Each tab:
 
 **API clients**: `IIngestionApiClient`
 
-### Reconciliation — `Pages/Reconciliation/ReconciliationPage.razor`
+### Reconciliation  -  `Pages/Reconciliation/ReconciliationPage.razor`
 
 Route: `/reconciliation`
 
 **Sections**:
-1. **Input selection** — pick latest or specific ingestion run ID per source (dropdowns populated from import history)
-2. **Product mappings** — inline edit grid (session state; JSON paste fallback)
-3. **Billing period** — date pickers
-4. **Start run** — `FluentButton Appearance=Primary`
-5. **Results** — summary badges + link to exceptions
+1. **Input selection**  -  pick latest or specific ingestion run ID per source (dropdowns populated from import history)
+2. **Product mappings**  -  inline edit grid (session state; JSON paste fallback)
+3. **Billing period**  -  date pickers
+4. **Start run**  -  `FluentButton Appearance=Primary`
+5. **Results**  -  summary badges + link to exceptions
 
 Sub-routes (optional tabs on same page):
-- `/reconciliation/{runId}/exceptions` — exception dashboard
-- `/reconciliation/{runId}/margin` — margin view
+- `/reconciliation/{runId}/exceptions`  -  exception dashboard
+- `/reconciliation/{runId}/margin`  -  margin view
 
 **Exception dashboard**:
 - `FluentSelect` category filter (FR-014 categories)
@@ -81,16 +81,16 @@ Sub-routes (optional tabs on same page):
 
 **API clients**: `IReconciliationApiClient`, `IIngestionApiClient`
 
-### Mapping — `Pages/Mapping/MappingPage.razor`
+### Mapping  -  `Pages/Mapping/MappingPage.razor`
 
 Route: `/mapping`
 
 - View/edit `ProductMapping[]` in session
 - Load from run-history input blob when `runId` query param present
 - Export/import JSON for operator portability
-- **No persistent save** — banner explains deferred persistence
+- **No persistent save**  -  banner explains deferred persistence
 
-### Classification — `Pages/Classification/ClassificationPage.razor`
+### Classification  -  `Pages/Classification/ClassificationPage.razor`
 
 Route: `/classification` (linked from Mapping nav group)
 
@@ -99,7 +99,7 @@ Route: `/classification` (linked from Mapping nav group)
 
 **API client**: `IClassificationApiClient`
 
-### Catalogue — `Pages/Catalogue/CatalogueReconciliationPage.razor`
+### Catalogue  -  `Pages/Catalogue/CatalogueReconciliationPage.razor`
 
 Route: `/catalogue`
 
@@ -109,18 +109,18 @@ Route: `/catalogue`
 
 **API client**: `ICatalogueReconciliationApiClient`
 
-### Approvals — extend existing
+### Approvals  -  extend existing
 
 Routes:
-- `/approvals` — **New** run picker page listing runs with pending proposals
-- `/approvals/{runId}` — existing `ApprovalQueuePage` (extend)
+- `/approvals`  -  **New** run picker page listing runs with pending proposals
+- `/approvals/{runId}`  -  existing `ApprovalQueuePage` (extend)
 
 **Extensions to existing**:
 - Wire `BulkApproveDialog` (component exists, unused)
 - Add "Ingest proposals" when queue empty but run has results
 - Extend `ApprovalApiClient` with bulk approve + ingest-from-run
 
-### Run History — extend existing
+### Run History  -  extend existing
 
 Polish per 008 contract:
 - Billing period filter, date range, input presence badges

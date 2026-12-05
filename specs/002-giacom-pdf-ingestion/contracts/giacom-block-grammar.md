@@ -8,8 +8,8 @@
 Giacom supplier billing PDFs follow a repeating pattern:
 
 ```text
-[Document header — report type, reseller, billing period summary]
-[Optional column headers — Product | Qty | Type | Period | Cost | Ref ...]
+[Document header  -  report type, reseller, billing period summary]
+[Optional column headers  -  Product | Qty | Type | Period | Cost | Ref ...]
 
 [Customer Block 1]
   Customer: {Customer Name}     Mex ID: {MEX#####}
@@ -93,7 +93,7 @@ Stored in `ChargeTypeRaw` as extracted. Recognized variants:
 | `Pro-rated adjustment` | `Pro-rated adjustment` | |
 | `Pro rated adjustment` | `Pro rated adjustment` | Preserve as written |
 | `Prorated` | `Prorated` | |
-| `Adjustment` | `Adjustment` | Ambiguous — preserved raw |
+| `Adjustment` | `Adjustment` | Ambiguous  -  preserved raw |
 
 Full enum mapping to `ChargeType` happens in normalizer, not ingestion.
 
@@ -136,7 +136,7 @@ The grammar intentionally avoids absolute coordinates. Tolerance mechanisms:
 - Case-insensitive header alias matching
 - Multiple Mex ID label variants
 
-When Giacom introduces a new column alias, add to alias table — no structural parser rewrite required.
+When Giacom introduces a new column alias, add to alias table  -  no structural parser rewrite required.
 
 ## Fixture Calibration
 
@@ -153,6 +153,6 @@ Sidecar overrides are **test-only**; production parser uses header detection. Si
 
 ## Related Artifacts
 
-- [pdf-ingestion-pipeline.md](./pdf-ingestion-pipeline.md) — orchestration contract
-- [research.md](../research.md) — R3–R5 decisions
-- [spec.md](../spec.md) — FR-005–FR-012 requirements
+- [pdf-ingestion-pipeline.md](./pdf-ingestion-pipeline.md)  -  orchestration contract
+- [research.md](../research.md)  -  R3–R5 decisions
+- [spec.md](../spec.md)  -  FR-005–FR-012 requirements

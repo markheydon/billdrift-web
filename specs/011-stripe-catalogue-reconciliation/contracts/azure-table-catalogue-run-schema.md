@@ -14,7 +14,7 @@
 builder.AddAzureTableServiceClient("tables");
 ```
 
-Store constructor: `AzureCatalogueReconciliationStore(TableServiceClient client, ...)` — shared class with blob store, **no manual connection strings**.
+Store constructor: `AzureCatalogueReconciliationStore(TableServiceClient client, ...)`  -  shared class with blob store, **no manual connection strings**.
 
 ---
 

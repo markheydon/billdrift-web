@@ -98,10 +98,10 @@ dotnet test tests/BillDrift.Domain.Tests --configuration Release --verbosity nor
 
 ## Related Artifacts
 
-- [data-model.md](./data-model.md) — full entity reference
-- [contracts/reconciliation-engine.md](./contracts/reconciliation-engine.md) — engine guarantees
-- [contracts/normalization.md](./contracts/normalization.md) — parser → domain rules
-- [spec.md](./spec.md) — business requirements
+- [data-model.md](./data-model.md)  -  full entity reference
+- [contracts/reconciliation-engine.md](./contracts/reconciliation-engine.md)  -  engine guarantees
+- [contracts/normalization.md](./contracts/normalization.md)  -  parser → domain rules
+- [spec.md](./spec.md)  -  business requirements
 
 ## Aspire Host (out of scope for this feature)
 

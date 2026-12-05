@@ -58,7 +58,7 @@ internal static class ColumnDetector
                 ? columnCenters[i].CenterX + GiacomIngestionLimits.OuterColumnExtensionPoints
                 : (columnCenters[i].CenterX + columnCenters[i + 1].CenterX) / 2;
 
-            // Product name column absorbs wrapped text — keep it wide by stopping before the next column center.
+            // Product name column absorbs wrapped text  -  keep it wide by stopping before the next column center.
             if (columnCenters[i].Name == "ProductName" && i + 1 < columnCenters.Count)
             {
                 maxX = columnCenters[i + 1].CenterX - 5;

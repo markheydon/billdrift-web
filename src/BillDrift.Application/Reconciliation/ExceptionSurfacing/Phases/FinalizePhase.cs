@@ -3,7 +3,7 @@ using BillDrift.Domain.Common;
 
 namespace BillDrift.Application.Reconciliation.ExceptionSurfacing.Phases;
 
-/// <summary>Phase 4 — computes triage flags, summaries, grouping, and ordering.</summary>
+/// <summary>Phase 4  -  computes triage flags, summaries, grouping, and ordering.</summary>
 public sealed class FinalizePhase
 {
     private readonly ExceptionOrdering _ordering = new();

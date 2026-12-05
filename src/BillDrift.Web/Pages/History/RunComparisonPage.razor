@@ -14,14 +14,14 @@
         <FluentOption TOption="string" TValue="string" Value="@NoneValue">Select run</FluentOption>
         @foreach (var run in _runs)
         {
-            <FluentOption TOption="string" TValue="string" Value="@run.RunId.Value.ToString()">@run.CompletedAt:g — @run.RunId.Value</FluentOption>
+            <FluentOption TOption="string" TValue="string" Value="@run.RunId.Value.ToString()">@run.CompletedAt:g  -  @run.RunId.Value</FluentOption>
         }
     </FluentSelect>
     <FluentSelect TOption="string" TValue="string" @bind-Value="_laterRunId" Label="Later run">
         <FluentOption TOption="string" TValue="string" Value="@NoneValue">Select run</FluentOption>
         @foreach (var run in _runs)
         {
-            <FluentOption TOption="string" TValue="string" Value="@run.RunId.Value.ToString()">@run.CompletedAt:g — @run.RunId.Value</FluentOption>
+            <FluentOption TOption="string" TValue="string" Value="@run.RunId.Value.ToString()">@run.CompletedAt:g  -  @run.RunId.Value</FluentOption>
         }
     </FluentSelect>
     <FluentButton Appearance="ButtonAppearance.Primary" OnClick="CompareAsync">Compare</FluentButton>

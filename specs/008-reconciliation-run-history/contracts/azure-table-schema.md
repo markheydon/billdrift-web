@@ -1,4 +1,4 @@
-# Contract: Azure Table Schema — Run History
+# Contract: Azure Table Schema  -  Run History
 
 **Feature**: `008-reconciliation-run-history`  
 **Storage**: Azure Table Storage via Aspire-injected `TableServiceClient`  
@@ -16,7 +16,7 @@ Create table idempotently on first store access via `AzureTableRunHistoryStore.E
 builder.AddAzureTableServiceClient("tables");
 ```
 
-Store constructor: `AzureTableRunHistoryStore(TableServiceClient client, IOptions<RunHistoryStorageOptions> options)` — **no manual connection strings**.
+Store constructor: `AzureTableRunHistoryStore(TableServiceClient client, IOptions<RunHistoryStorageOptions> options)`  -  **no manual connection strings**.
 
 ---
 
@@ -25,7 +25,7 @@ Store constructor: `AzureTableRunHistoryStore(TableServiceClient client, IOption
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
 | `PartitionKey` | string | Yes | Constant `"run"` |
-| `RowKey` | string | Yes | `{completedAtUtcTicks:D19}:{runId:N}` — reverse chronological |
+| `RowKey` | string | Yes | `{completedAtUtcTicks:D19}:{runId:N}`  -  reverse chronological |
 | `RunId` | string | Yes | GUID |
 | `Status` | string | Yes | `RunArchiveStatus` |
 | `BillingPeriodStart` | string | Yes | ISO date |

@@ -28,7 +28,7 @@ AzureTableIngestionRunIndexStore(TableServiceClient tableServiceClient, IOptions
 | Field | Value |
 |-------|-------|
 | `PartitionKey` | `GiacomSubscriptionManagement` (source kind) |
-| `RowKey` | `{ingestionId:D}` inverted timestamp optional for sort — use `{DateTime.MaxValue.Ticks - uploadedAt.Ticks:D19}_{ingestionId:D}` for newest-first listing |
+| `RowKey` | `{ingestionId:D}` inverted timestamp optional for sort  -  use `{DateTime.MaxValue.Ticks - uploadedAt.Ticks:D19}_{ingestionId:D}` for newest-first listing |
 
 ### Entity Properties
 
@@ -93,8 +93,8 @@ Use `InMemoryIngestionRunIndexStore` + `InMemoryIngestionBlobStore` for fast uni
 
 ## Constraints
 
-- **No SQL** — table holds index metadata only; payloads in blobs
-- **No Web storage clients** — `BillDrift.Web` calls API only
+- **No SQL**  -  table holds index metadata only; payloads in blobs
+- **No Web storage clients**  -  `BillDrift.Web` calls API only
 - **Aspire DI only** for `BlobServiceClient` / `TableServiceClient` in Infrastructure
 
 ## Options Type

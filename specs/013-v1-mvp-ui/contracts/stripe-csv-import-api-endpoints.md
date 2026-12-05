@@ -55,7 +55,7 @@ Base: `/api/imports/stripe-csv`
 |--------|-----------|
 | 400 | Missing subscriptions file |
 | 413 | File too large |
-| 422 | Parse failed — include diagnostic summary |
+| 422 | Parse failed  -  include diagnostic summary |
 
 ---
 
@@ -109,7 +109,7 @@ app.MapStripeCsvImportEndpoints();
 
 ## Integration with Catalogue Reconciliation (012)
 
-Catalogue reconciliation request may reference `stripeIngestionRunId` — this endpoint populates the blobs that `CatalogueReconciliationService` loads via `IIngestionBlobStore.GetStripeCatalogueProductsAsync` / `GetStripeCataloguePricesAsync`.
+Catalogue reconciliation request may reference `stripeIngestionRunId`  -  this endpoint populates the blobs that `CatalogueReconciliationService` loads via `IIngestionBlobStore.GetStripeCatalogueProductsAsync` / `GetStripeCataloguePricesAsync`.
 
 ---
 

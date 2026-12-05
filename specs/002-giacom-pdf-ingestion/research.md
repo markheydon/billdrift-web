@@ -8,9 +8,9 @@
 **Decision**: Use **UglyToad.PdfPig** for text extraction with word-level bounding boxes.
 
 **Rationale**:
-- MIT license — compatible with open-source BillDrift constitution.
+- MIT license  -  compatible with open-source BillDrift constitution.
 - Exposes `Letter`/`Word` positions (X, Y, width, height) needed for column-aware parsing of semi-structured tables without OCR.
-- Pure .NET, no native dependencies — runs in Aspire containers and CI.
+- Pure .NET, no native dependencies  -  runs in Aspire containers and CI.
 - Active community; standard choice for .NET PDF text extraction.
 
 **Alternatives considered**:
@@ -130,7 +130,7 @@ Period parse failure → emit line with null period + warning (FR-017), not skip
 **Decision**: Classify via **first-page text markers**:
 - Pre-billing: contains `Pre-Billing`, `Pre Billing`, or `Estimate` (case-insensitive)
 - Post-billing: contains `Post-Billing`, `Post Billing`, `Invoice`, or `Tax Invoice`
-- Unknown: `GiacomReportType.Unknown` — still parse lines; flag in result metadata
+- Unknown: `GiacomReportType.Unknown`  -  still parse lines; flag in result metadata
 
 **Rationale**: Pre/post share line structure; classification is metadata for operator filtering (SC-006).
 
@@ -152,6 +152,6 @@ Period parse failure → emit line with null period + warning (FR-017), not skip
 - Domain raw import preserves source fidelity (FR-030, 001 FR-002).
 - `MexId.Create` in normalizer applies validation rules.
 
-## Open Items (resolved — no NEEDS CLARIFICATION)
+## Open Items (resolved  -  no NEEDS CLARIFICATION)
 
 All technical context items resolved above. No blocking unknowns remain for Phase 1 design.

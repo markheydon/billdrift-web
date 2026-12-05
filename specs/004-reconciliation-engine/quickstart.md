@@ -175,16 +175,16 @@ Compares serialized mismatch output to `tests/fixtures/reconciliation/expected/q
 | `mapping-missing.json` | FR-006, FR-012 |
 | `mapping-ambiguous.json` | FR-006, edge duplicate Stripe |
 | `non-csp-supplier-line.json` | FR-009, SC-006, SC-008 |
-| `duplicate-stripe-items.json` | Edge case — ambiguous |
+| `duplicate-stripe-items.json` | Edge case  -  ambiguous |
 
 ## Related Artifacts
 
-- [data-model.md](./data-model.md) — Application layer types and indexes
-- [contracts/reconciliation-pipeline.md](./contracts/reconciliation-pipeline.md) — Stage orchestration
-- [contracts/matching-phases.md](./contracts/matching-phases.md) — Product/customer matching
-- [contracts/mismatch-rules.md](./contracts/mismatch-rules.md) — Detection and proposed actions
-- [001 reconciliation contract](../001-billing-domain-model/contracts/reconciliation-engine.md) — Domain guarantees
-- [spec.md](./spec.md) — Business requirements
+- [data-model.md](./data-model.md)  -  Application layer types and indexes
+- [contracts/reconciliation-pipeline.md](./contracts/reconciliation-pipeline.md)  -  Stage orchestration
+- [contracts/matching-phases.md](./contracts/matching-phases.md)  -  Product/customer matching
+- [contracts/mismatch-rules.md](./contracts/mismatch-rules.md)  -  Detection and proposed actions
+- [001 reconciliation contract](../001-billing-domain-model/contracts/reconciliation-engine.md)  -  Domain guarantees
+- [spec.md](./spec.md)  -  Business requirements
 
 ## Out of Scope
 

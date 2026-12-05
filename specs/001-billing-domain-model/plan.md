@@ -54,11 +54,11 @@ Modular layout supports future accounting/billing platform integrations via `Bil
 |-----------|--------|-------|
 | I | ✅ PASS | Bounded contexts documented; contracts separate normalization from reconciliation |
 | II | ✅ PASS | quickstart.md defines fixture-based validation; contract tests specified |
-| III | ✅ N/A | — |
+| III | ✅ N/A |  -  |
 | IV | ✅ PASS | Normalization failures isolated per record |
 | V | ✅ PASS | Idempotency keys on `ProposedChange`; mapping ambiguity surfaces as mismatch not silent join |
 
-**Gate result**: PASS — proceed to implementation tasks.
+**Gate result**: PASS  -  proceed to implementation tasks.
 
 ## Project Structure
 
@@ -86,7 +86,7 @@ src/
 ├── BillDrift.ServiceDefaults/      # Aspire shared extensions
 ├── BillDrift.Web/                  # Blazor SSR + Fluent UI (scaffold only)
 ├── BillDrift.Api/                  # Web API (scaffold only)
-├── BillDrift.Domain/               # ★ THIS FEATURE — pure domain types
+├── BillDrift.Domain/               # ★ THIS FEATURE  -  pure domain types
 │   ├── Common/
 │   ├── Import/
 │   │   └── Stripe/
@@ -94,10 +94,10 @@ src/
 │   ├── Mapping/
 │   └── Reconciliation/
 ├── BillDrift.Application/          # Normalizers + IReconciliationEngine (interfaces + stubs)
-└── BillDrift.Infrastructure/       # Empty placeholder — parsers/storage in later features
+└── BillDrift.Infrastructure/       # Empty placeholder  -  parsers/storage in later features
 
 tests/
-├── BillDrift.Domain.Tests/         # ★ THIS FEATURE — unit + contract tests
+├── BillDrift.Domain.Tests/         # ★ THIS FEATURE  -  unit + contract tests
 └── BillDrift.Application.Tests/    # Reconciliation engine tests (when implemented)
 ```
 
@@ -109,11 +109,11 @@ tests/
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| — | — | — |
+|  -  |  -  |  -  |
 
 ## Phase 0: Research
 
-**Status**: ✅ Complete — see [research.md](./research.md)
+**Status**: ✅ Complete  -  see [research.md](./research.md)
 
 Key decisions:
 - Pure `BillDrift.Domain` library (R1)
@@ -137,7 +137,7 @@ Key decisions:
 
 ## Phase 2: Implementation Tasks
 
-**Status**: Pending — run `/speckit-tasks` to generate [tasks.md](./tasks.md)
+**Status**: Pending  -  run `/speckit-tasks` to generate [tasks.md](./tasks.md)
 
 Expected task groups:
 1. Scaffold .NET Aspire solution and `BillDrift.Domain` project
@@ -161,6 +161,6 @@ Expected task groups:
 
 ## Next Steps
 
-1. `/speckit-tasks` — generate dependency-ordered implementation tasks
-2. `/speckit-implement` — build domain library and tests
+1. `/speckit-tasks`  -  generate dependency-ordered implementation tasks
+2. `/speckit-implement`  -  build domain library and tests
 3. Future features: ingestion, infrastructure persistence, reconciliation UI

@@ -17,7 +17,7 @@ public interface ISubscriptionManagementCsvIngester
 {
     /// <summary>
     /// Parses SubscriptionManagementReport.csv into raw rows and normalized subscription truth lines.
-    /// Never throws for parse failures — inspect <see cref="SubscriptionManagementCsvIngestionResult.Status"/>.
+    /// Never throws for parse failures  -  inspect <see cref="SubscriptionManagementCsvIngestionResult.Status"/>.
     /// </summary>
     SubscriptionManagementCsvIngestionResult Ingest(
         SubscriptionManagementCsvIngestionRequest request,
@@ -50,8 +50,8 @@ Executed sequentially by `SubscriptionManagementCsvIngester`:
 | 6. **Flag Normalisation** | Parse NCE/trial booleans (R5) | Warning on unrecognised |
 | 7. **Commercial Key Check** | Warn on missing offer/SKU | Warning only |
 | 8. **Normalization** | `SubscriptionManagementNormalizer` → `MicrosoftSubscriptionLine` | Per-row normalization skip |
-| 9. **Output Assembly** | Build result + summary | — |
-| 10. **Logging** | Append `IngestionLogEntry` entries | — |
+| 9. **Output Assembly** | Build result + summary |  -  |
+| 10. **Logging** | Append `IngestionLogEntry` entries |  -  |
 
 ### Persist Orchestration (`IngestAndPersistAsync`)
 
@@ -97,7 +97,7 @@ File-level failure (`MandatoryHeaderMissing`) when **no alias matches** for:
 | `OfferId` | Yes |
 | `SkuId` | Yes |
 
-Optional headers mapped when present — see [subscription-csv-header-map.md](./subscription-csv-header-map.md).
+Optional headers mapped when present  -  see [subscription-csv-header-map.md](./subscription-csv-header-map.md).
 
 ## Normalization Mapping
 

@@ -95,7 +95,7 @@ public interface IStripeBillingCsvIngester
 {
     /// <summary>
     /// Parses Stripe dashboard CSV exports into raw import records.
-    /// Never throws for parse failures — inspect <see cref="StripeCsvIngestionResult.Status"/>.
+    /// Never throws for parse failures  -  inspect <see cref="StripeCsvIngestionResult.Status"/>.
     /// </summary>
     StripeCsvIngestionResult Ingest(
         StripeCsvIngestionRequest request,

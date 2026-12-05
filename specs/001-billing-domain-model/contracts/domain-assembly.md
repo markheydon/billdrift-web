@@ -5,7 +5,7 @@
 
 ## Purpose
 
-`BillDrift.Domain` is the pure billing-reconciliation domain library. It exposes types and validation rules only — no I/O, no framework dependencies, no persistence attributes.
+`BillDrift.Domain` is the pure billing-reconciliation domain library. It exposes types and validation rules only  -  no I/O, no framework dependencies, no persistence attributes.
 
 ## Dependency Rules
 

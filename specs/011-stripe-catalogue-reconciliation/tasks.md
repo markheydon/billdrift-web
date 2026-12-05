@@ -4,9 +4,9 @@
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/, quickstart.md; `001-billing-domain-model` (`ProductMapping`, `IntendedPrice`, `CommercialKey`, `ProposedChange`); `003-stripe-csv-ingestion` (`RawStripeProduct`, `RawStripePrice`, ingestion blob archive); `004-reconciliation-engine` (`ProductMappingIndex`, `IntendedPriceIndex`, `ProposedChangeFactory` patterns); `007-reconciliation-approval-workflow` (`IApprovalStore`, `ApprovalEligibility`); `010-retail-pricing-ingestion` (resolved prices blob)
 
-**UI note**: Blazor catalogue reconciliation UI is **out of scope** — API endpoints only. `BillDrift.Web` deferred; no storage clients in Web project.
+**UI note**: Blazor catalogue reconciliation UI is **out of scope**  -  API endpoints only. `BillDrift.Web` deferred; no storage clients in Web project.
 
-**Storage note**: **Azure Blob + Table only, no SQL**; `BlobServiceClient` and `TableServiceClient` via Aspire DI in API/Infrastructure only — no manual connection string construction.
+**Storage note**: **Azure Blob + Table only, no SQL**; `BlobServiceClient` and `TableServiceClient` via Aspire DI in API/Infrastructure only  -  no manual connection string construction.
 
 **Tests**: Included per constitution Principle II, `quickstart.md` validation scenarios, and `contracts/catalogue-check-rules.md`.
 
@@ -69,11 +69,11 @@
 
 ---
 
-## Phase 3: User Story 1 — Reconcile Stripe Catalogue Against Intended Retail Pricing (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1  -  Reconcile Stripe Catalogue Against Intended Retail Pricing (Priority: P1) 🎯 MVP
 
 **Goal**: For each mapped product with intended pricing, verify Stripe product exists, required prices exist for term/frequency combos, and unit amounts match intended RRP.
 
-**Independent Test**: Given `catalogue-clean-match.json`, zero exceptions; given `catalogue-missing-product.json`, `catalogue-missing-price.json`, `catalogue-incorrect-price.json` — each emits the correct `CatalogueExceptionType` per `quickstart.md` scenarios 2–4.
+**Independent Test**: Given `catalogue-clean-match.json`, zero exceptions; given `catalogue-missing-product.json`, `catalogue-missing-price.json`, `catalogue-incorrect-price.json`  -  each emits the correct `CatalogueExceptionType` per `quickstart.md` scenarios 2–4.
 
 ### Tests for User Story 1
 
@@ -91,13 +91,13 @@
 - [X] T037 [US1] Add required price slot iteration and RRP amount comparison (exact minor units, currency match) in `ReconcileMappedProductsStage.cs` with mandatory comments on Stripe price immutability semantics
 - [X] T038 [US1] Implement `CatalogueReconciliationEngine` orchestrating validate → build indexes → reconcile mapped products → order output in `src/BillDrift.Application/CatalogueReconciliation/CatalogueReconciliationEngine.cs`
 - [X] T039 [US1] Wire `ICatalogueReconciliationEngine` registration in `src/BillDrift.Infrastructure/CatalogueReconciliation/CatalogueReconciliationServiceCollectionExtensions.cs`
-- [X] T040 [US1] Complete US1 engine tests in `CatalogueReconciliationEngineTests.cs` — all scenario 1–4 assertions pass
+- [X] T040 [US1] Complete US1 engine tests in `CatalogueReconciliationEngineTests.cs`  -  all scenario 1–4 assertions pass
 
 **Checkpoint**: MVP engine detects missing products, missing prices, and incorrect RRP without subscriptions or Azure.
 
 ---
 
-## Phase 4: User Story 2 — Detect Duplicate and Conflicting Catalogue Entries (Priority: P1)
+## Phase 4: User Story 2  -  Detect Duplicate and Conflicting Catalogue Entries (Priority: P1)
 
 **Goal**: Flag multiple Stripe products for the same offer/SKU and multiple active prices for the same product interval + currency; proposals limited to manual cleanup.
 
@@ -121,7 +121,7 @@
 
 ---
 
-## Phase 5: User Story 3 — Propose Catalogue Fixes for Human Approval (Priority: P1)
+## Phase 5: User Story 3  -  Propose Catalogue Fixes for Human Approval (Priority: P1)
 
 **Goal**: Attach approval-ready `CatalogueProposedFix` for each actionable exception; duplicate/conflict flags are non-actionable manual cleanup.
 
@@ -145,11 +145,11 @@
 
 ---
 
-## Phase 6: User Story 4 — Scope Reconciliation to Canonical Mapped Products (Priority: P2)
+## Phase 6: User Story 4  -  Scope Reconciliation to Canonical Mapped Products (Priority: P2)
 
 **Goal**: Drive checks from canonical mapping + intended pricing; surface pricing-reference gaps, mapping ambiguity, and unmapped Stripe catalogue entries.
 
-**Independent Test**: Given `catalogue-pricing-gap.json`, `catalogue-unmapped-stripe.json`, and `catalogue-manual-override-rrp.json` — correct gap, unmapped, and override RRP behaviour per `quickstart.md` scenarios 7–9.
+**Independent Test**: Given `catalogue-pricing-gap.json`, `catalogue-unmapped-stripe.json`, and `catalogue-manual-override-rrp.json`  -  correct gap, unmapped, and override RRP behaviour per `quickstart.md` scenarios 7–9.
 
 ### Tests for User Story 4
 
@@ -171,7 +171,7 @@
 
 ---
 
-## Phase 7: User Story 5 — Run Catalogue Reconciliation from Export Snapshots (Priority: P2)
+## Phase 7: User Story 5  -  Run Catalogue Reconciliation from Export Snapshots (Priority: P2)
 
 **Goal**: Orchestrate runs from ingested Stripe + pricing archives, persist to Azure Blob/Table via Aspire DI, expose API trigger and list/detail endpoints.
 
@@ -186,7 +186,7 @@
 ### Implementation for User Story 5
 
 - [X] T070 [US5] Implement `CatalogueReconciliationJsonSerializerContext` in `src/BillDrift.Infrastructure/CatalogueReconciliation/CatalogueReconciliationJsonSerializerContext.cs` for blob payloads
-- [X] T071 [US5] Implement `AzureCatalogueReconciliationStore` with constructor-injected `BlobServiceClient` and `TableServiceClient` in `src/BillDrift.Infrastructure/CatalogueReconciliation/AzureCatalogueReconciliationStore.cs` per `contracts/azure-blob-catalogue-run-archive.md` and `contracts/azure-table-catalogue-run-schema.md` — **no manual connection strings**
+- [X] T071 [US5] Implement `AzureCatalogueReconciliationStore` with constructor-injected `BlobServiceClient` and `TableServiceClient` in `src/BillDrift.Infrastructure/CatalogueReconciliation/AzureCatalogueReconciliationStore.cs` per `contracts/azure-blob-catalogue-run-archive.md` and `contracts/azure-table-catalogue-run-schema.md`  -  **no manual connection strings**
 - [X] T072 [US5] Implement `CatalogueReconciliationService` assembling inputs from `IIngestionBlobStore` (Stripe products/prices + resolved pricing) in `src/BillDrift.Application/CatalogueReconciliation/CatalogueReconciliationService.cs`
 - [X] T073 [US5] Add run persistence (blob archive + table index) to `CatalogueReconciliationService.cs` after engine execution
 - [X] T074 [US5] Implement `CatalogueReconciliationEndpoints.cs` (`POST /runs`, `GET /runs`, `GET /runs/{id}`, `POST /runs/{id}/ingest-approvals`) in `src/BillDrift.Api/CatalogueReconciliation/CatalogueReconciliationEndpoints.cs` per `contracts/catalogue-reconciliation-api-endpoints.md`
@@ -218,9 +218,9 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
-- **US1 (Phase 3)**: Depends on Foundational — **MVP**
+- **Setup (Phase 1)**: No dependencies  -  start immediately
+- **Foundational (Phase 2)**: Depends on Setup  -  **BLOCKS all user stories**
+- **US1 (Phase 3)**: Depends on Foundational  -  **MVP**
 - **US2 (Phase 4)**: Depends on US1 pipeline skeleton (stages wired)
 - **US3 (Phase 5)**: Depends on US1 exceptions (fixes attach to exceptions)
 - **US4 (Phase 6)**: Depends on US1 reconcile stage; parallel with US2/US3 after US1
@@ -269,7 +269,7 @@ T038 CatalogueReconciliationEngine.cs
 1. Complete Phase 1: Setup
 2. Complete Phase 2: Foundational
 3. Complete Phase 3: User Story 1
-4. **STOP and VALIDATE**: Run `CatalogueReconciliationEngineTests` — scenarios 1–4 pass
+4. **STOP and VALIDATE**: Run `CatalogueReconciliationEngineTests`  -  scenarios 1–4 pass
 5. Demo catalogue gap detection without Azure or API
 
 ### Incremental Delivery
@@ -284,14 +284,14 @@ T038 CatalogueReconciliationEngine.cs
 
 ### Suggested MVP Scope
 
-**User Story 1 only** (Phases 1–3): delivers missing product, missing price, and incorrect RRP detection via pure engine + unit tests — highest value for catalogue hygiene before subscription reconciliation.
+**User Story 1 only** (Phases 1–3): delivers missing product, missing price, and incorrect RRP detection via pure engine + unit tests  -  highest value for catalogue hygiene before subscription reconciliation.
 
 ---
 
 ## Notes
 
-- Reuse `ProductMappingIndex`, `IntendedPriceIndex`, and `IntendedPriceResolver` from 004 — do not duplicate pricing precedence logic
+- Reuse `ProductMappingIndex`, `IntendedPriceIndex`, and `IntendedPriceResolver` from 004  -  do not duplicate pricing precedence logic
 - `StripeCatalogueSnapshotIndex` replaces subscription-derived `StripeCatalogueIndex` for this feature only
-- Incorrect Stripe prices always propose **create replacement** — document in code comments (constitution I)
-- No `BlobServiceClient`/`TableServiceClient` in `BillDrift.Web` or `BillDrift.Application` — Infrastructure only
+- Incorrect Stripe prices always propose **create replacement**  -  document in code comments (constitution I)
+- No `BlobServiceClient`/`TableServiceClient` in `BillDrift.Web` or `BillDrift.Application`  -  Infrastructure only
 - Product mappings accepted inline on API v1; dedicated mapping persistence is future work

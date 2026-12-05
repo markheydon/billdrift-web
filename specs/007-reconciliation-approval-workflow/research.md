@@ -10,8 +10,8 @@
 **Rationale**: FR-002–FR-015 require durable decisions, audit immutability, and supersession on re-run. Ephemeral engine output alone cannot satisfy export or audit requirements after the run object is discarded.
 
 **Alternatives considered**:
-- **Re-derive state from latest run only** — Rejected: loses approval decisions when inputs change; violates audit immutability.
-- **SQL relational model** — Rejected: user constraint — Azure Tables only for v1.
+- **Re-derive state from latest run only**  -  Rejected: loses approval decisions when inputs change; violates audit immutability.
+- **SQL relational model**  -  Rejected: user constraint  -  Azure Tables only for v1.
 
 ---
 
@@ -31,8 +31,8 @@ Investigation items **without** a `ProposedChange` (mapping-only exceptions) are
 **Rationale**: Spec FR-007, FR-008, FR-016 require non-approvable investigation and conflict flags while still presenting them in the queue. Reuses exception surfacing eligibility logic (005) rather than adding a new `ProposedActionType`.
 
 **Alternatives considered**:
-- **New `ProposedActionType.FlagForInvestigation`** — Rejected: pollutes Stripe action enum with non-action; engine does not produce Stripe mutations for these cases.
-- **Separate investigation queue table** — Rejected: splits operator UX; spec requires unified queue with distinguishable types.
+- **New `ProposedActionType.FlagForInvestigation`**  -  Rejected: pollutes Stripe action enum with non-action; engine does not produce Stripe mutations for these cases.
+- **Separate investigation queue table**  -  Rejected: splits operator UX; spec requires unified queue with distinguishable types.
 
 ---
 
@@ -40,17 +40,17 @@ Investigation items **without** a `ProposedChange` (mapping-only exceptions) are
 
 **Decision**: Three-layer split mirroring classification (006):
 
-1. **Domain** — `ApprovalProposal`, `ApprovalDecision`, `ApprovalDecisionState`, `ApprovalEligibility`, `ApprovedChangeset`, `ApprovedChangesetEntry`, `ApprovalAuditEvent`
-2. **Application** — `ApprovalService`, `ApprovalIngestionService`, `ApprovalEligibilityEvaluator`, `ApprovedChangesetBuilder`, `IApprovalStore`
-3. **Infrastructure** — `AzureTableApprovalStore`, `AzureBlobChangesetExporter` using DI-injected `TableServiceClient` and `BlobServiceClient`
-4. **API** — Minimal REST endpoints under `BillDrift.Api/Approval`
-5. **Web** — Fluent UI Blazor pages in `BillDrift.Web` consuming API (first UI feature)
+1. **Domain**  -  `ApprovalProposal`, `ApprovalDecision`, `ApprovalDecisionState`, `ApprovalEligibility`, `ApprovedChangeset`, `ApprovedChangesetEntry`, `ApprovalAuditEvent`
+2. **Application**  -  `ApprovalService`, `ApprovalIngestionService`, `ApprovalEligibilityEvaluator`, `ApprovedChangesetBuilder`, `IApprovalStore`
+3. **Infrastructure**  -  `AzureTableApprovalStore`, `AzureBlobChangesetExporter` using DI-injected `TableServiceClient` and `BlobServiceClient`
+4. **API**  -  Minimal REST endpoints under `BillDrift.Api/Approval`
+5. **Web**  -  Fluent UI Blazor pages in `BillDrift.Web` consuming API (first UI feature)
 
 **Rationale**: Billing-critical decision logic testable without Azure; storage isolated; UI separated from domain per existing solution structure.
 
 **Alternatives considered**:
-- **Approval logic inside exception surfacing** — Rejected: surfacing is read-only view model (005 FR-020); approval has write state and export side effects.
-- **UI-only state in Blazor** — Rejected: violates audit persistence and API-first design for future automation.
+- **Approval logic inside exception surfacing**  -  Rejected: surfacing is read-only view model (005 FR-020); approval has write state and export side effects.
+- **UI-only state in Blazor**  -  Rejected: violates audit persistence and API-first design for future automation.
 
 ---
 
@@ -69,8 +69,8 @@ Proposal entity stores JSON snapshots of prior/proposed values, customer/product
 **Rationale**: Matches established 006 table pattern; supports FR-014/FR-015 immutability; point reads by run + key for queue views.
 
 **Alternatives considered**:
-- **Separate tables per entity** — Rejected: unnecessary for v1 scale; increases Aspire wiring complexity without benefit.
-- **Blob-only persistence** — Rejected: poor query pattern for pending queue by customer; tables optimized for keyed lookups.
+- **Separate tables per entity**  -  Rejected: unnecessary for v1 scale; increases Aspire wiring complexity without benefit.
+- **Blob-only persistence**  -  Rejected: poor query pattern for pending queue by customer; tables optimized for keyed lookups.
 
 ---
 
@@ -81,19 +81,19 @@ Proposal entity stores JSON snapshots of prior/proposed values, customer/product
 **Rationale**: FR-011/FR-012 require structured handoff artifact; blobs suit large snapshots and operator download; table stores index/metadata only.
 
 **Alternatives considered**:
-- **Table storage for full changeset** — Rejected: 64KB entity limit; changesets may grow with evidence.
-- **Inline API response only** — Rejected: no durable export record for audit (FR-014 export events).
+- **Table storage for full changeset**  -  Rejected: 64KB entity limit; changesets may grow with evidence.
+- **Inline API response only**  -  Rejected: no durable export record for audit (FR-014 export events).
 
 ---
 
 ## R6: Aspire storage client usage
 
-**Decision**: Register `AddAzureTableServiceClient("tables")` and `AddAzureBlobServiceClient("blobs")` in **BillDrift.Api** only (already wired). Infrastructure store classes accept injected clients via constructor — **no** `Environment.GetEnvironmentVariable` or manual connection string parsing. `BillDrift.Web` has **no** direct storage access; calls API over HTTP service discovery.
+**Decision**: Register `AddAzureTableServiceClient("tables")` and `AddAzureBlobServiceClient("blobs")` in **BillDrift.Api** only (already wired). Infrastructure store classes accept injected clients via constructor  -  **no** `Environment.GetEnvironmentVariable` or manual connection string parsing. `BillDrift.Web` has **no** direct storage access; calls API over HTTP service discovery.
 
 **Rationale**: User constraint; 006 established pattern; WebFetch point for storage credentials via Aspire.
 
 **Alternatives considered**:
-- **Web Blazor direct table access** — Rejected: duplicates auth boundary; bypasses API audit hooks.
+- **Web Blazor direct table access**  -  Rejected: duplicates auth boundary; bypasses API audit hooks.
 
 ---
 
@@ -108,7 +108,7 @@ Proposal entity stores JSON snapshots of prior/proposed values, customer/product
 **Rationale**: Spec edge cases and FR-013; preserves audit immutability while forcing re-review after input change.
 
 **Alternatives considered**:
-- **Auto-carry forward approvals** — Rejected: violates safety when Stripe/truth snapshot changed.
+- **Auto-carry forward approvals**  -  Rejected: violates safety when Stripe/truth snapshot changed.
 
 ---
 
@@ -122,11 +122,11 @@ Proposal entity stores JSON snapshots of prior/proposed values, customer/product
 - Add `default-fuib.css` link; remove Bootstrap dependency from layout (keep wwwroot cleanup as follow-up task)
 - Approval UI: `FluentDataGrid` for queue, `FluentBadge` for state/eligibility, `FluentDialog` for reject reason and bulk confirm, `FluentMessageBar` for errors
 
-**Rationale**: User instruction — first UI work; no prior Fluent setup exists. v5 API differs from v4; skill prevents deprecated components (`FluentNavMenu`, `FluentDesignTheme`).
+**Rationale**: User instruction  -  first UI work; no prior Fluent setup exists. v5 API differs from v4; skill prevents deprecated components (`FluentNavMenu`, `FluentDesignTheme`).
 
 **Alternatives considered**:
-- **Keep Bootstrap for v1** — Rejected: explicit user request to adopt Fluent UI now.
-- **Separate SPA frontend** — Rejected: existing Aspire `BillDrift.Web` Blazor host; Principle VI favors extending current skeleton.
+- **Keep Bootstrap for v1**  -  Rejected: explicit user request to adopt Fluent UI now.
+- **Separate SPA frontend**  -  Rejected: existing Aspire `BillDrift.Web` Blazor host; Principle VI favors extending current skeleton.
 
 ---
 
@@ -137,7 +137,7 @@ Proposal entity stores JSON snapshots of prior/proposed values, customer/product
 **Rationale**: Web project currently has no API client wiring; Aspire already connects web → api in AppHost. Keeps storage and audit writes server-side.
 
 **Alternatives considered**:
-- **Blazor WASM calling API** — Rejected: current template uses Interactive Server; no WASM setup.
+- **Blazor WASM calling API**  -  Rejected: current template uses Interactive Server; no WASM setup.
 
 ---
 
@@ -154,7 +154,7 @@ Rules mirror 005 FR-010–FR-013: low/none confidence → `InvestigationOnly`; n
 **Rationale**: Avoid duplicating suppression logic; single eligibility gate before approve endpoint accepts request.
 
 **Alternatives considered**:
-- **Re-implement rules in approval only** — Rejected: drift risk vs exception surfacing.
+- **Re-implement rules in approval only**  -  Rejected: drift risk vs exception surfacing.
 
 ---
 
@@ -162,7 +162,7 @@ Rules mirror 005 FR-010–FR-013: low/none confidence → `InvestigationOnly`; n
 
 **Decision**:
 
-- **Unit**: `ApprovalEligibilityEvaluator`, `ApprovedChangesetBuilder`, state transitions, supersession — `InMemoryApprovalStore`
+- **Unit**: `ApprovalEligibilityEvaluator`, `ApprovedChangesetBuilder`, state transitions, supersession  -  `InMemoryApprovalStore`
 - **Integration**: ingest → approve → export → audit with fixtures under `tests/fixtures/approval/`
 - **Infrastructure**: Azurite table/blob round-trip tests
 - **Web**: bUnit smoke tests for Fluent layout + grid render (optional, minimal)
@@ -172,7 +172,7 @@ Red-green-refactor for billing-critical paths: no auto-approve, export excludes 
 **Rationale**: Constitution II; mirrors 006 testing split.
 
 **Alternatives considered**:
-- **E2E Playwright only** — Rejected: heavy for v1; unit + API integration sufficient for approval safety proofs.
+- **E2E Playwright only**  -  Rejected: heavy for v1; unit + API integration sufficient for approval safety proofs.
 
 ---
 
@@ -183,4 +183,4 @@ Red-green-refactor for billing-critical paths: no auto-approve, export excludes 
 **Rationale**: FR-017 explicit confirmation; avoids silent mass approval.
 
 **Alternatives considered**:
-- **Single-request bulk without token** — Rejected: fails FR-017 safety intent.
+- **Single-request bulk without token**  -  Rejected: fails FR-017 safety intent.

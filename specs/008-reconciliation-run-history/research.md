@@ -3,15 +3,15 @@
 **Feature**: `008-reconciliation-run-history`  
 **Date**: 2026-07-02
 
-## R1: Storage Topology — Table + Blob Hybrid
+## R1: Storage Topology  -  Table + Blob Hybrid
 
 **Decision**: Azure Table Storage for queryable metadata and indexes; Azure Blob Storage for large JSON snapshots.
 
-**Rationale**: A single reconciliation run may contain thousands of normalized lines plus full match groups, mismatches, and proposals — easily exceeding Table Storage's 64 KB entity limit. Tables excel at listing runs by billing period, filtering by date, and indexing drift fingerprints for trend queries. This mirrors the proven 007 approval pattern (table state + blob exports).
+**Rationale**: A single reconciliation run may contain thousands of normalized lines plus full match groups, mismatches, and proposals  -  easily exceeding Table Storage's 64 KB entity limit. Tables excel at listing runs by billing period, filtering by date, and indexing drift fingerprints for trend queries. This mirrors the proven 007 approval pattern (table state + blob exports).
 
 **Alternatives considered**:
-- **Table-only**: Rejected — entity size limits require chunking logic with no query benefit.
-- **Blob-only**: Rejected — listing/filtering runs requires full blob scans; unacceptable for operator UX.
+- **Table-only**: Rejected  -  entity size limits require chunking logic with no query benefit.
+- **Blob-only**: Rejected  -  listing/filtering runs requires full blob scans; unacceptable for operator UX.
 - **SQL database**: Rejected per user guardrail and constitution VI; no validated requirement yet.
 
 ---
@@ -42,14 +42,14 @@
 
 ## R3: Cross-Run Mismatch Identity
 
-**Decision**: Introduce `StableMismatchKey` — deterministic string derived from `MexId` + `CommercialKeyRoot` (or product label fallback) + `MismatchType` + normalized distinguishing token (quantity/price interval/amount bucket).
+**Decision**: Introduce `StableMismatchKey`  -  deterministic string derived from `MexId` + `CommercialKeyRoot` (or product label fallback) + `MismatchType` + normalized distinguishing token (quantity/price interval/amount bucket).
 
 **Rationale**: `MismatchId` and `IdempotencyKey` are run-scoped (include `RunId`). Drift trends and month-to-month comparison require a key stable across runs for the same underlying business condition.
 
 **Alternatives considered**:
-- **Reuse `IdempotencyKey`**: Rejected — includes `RunId`, not stable across runs.
-- **Reuse `MismatchId` GUID**: Rejected — new GUID each run.
-- **Fuzzy description matching**: Rejected — non-deterministic, breaks SC-004.
+- **Reuse `IdempotencyKey`**: Rejected  -  includes `RunId`, not stable across runs.
+- **Reuse `MismatchId` GUID**: Rejected  -  new GUID each run.
+- **Fuzzy description matching**: Rejected  -  non-deterministic, breaks SC-004.
 
 See [mismatch-comparison-rules.md](./contracts/mismatch-comparison-rules.md) for algorithm.
 
@@ -118,7 +118,7 @@ See [mismatch-comparison-rules.md](./contracts/mismatch-comparison-rules.md) for
 
 **Decision**: `RunComparisonService`, `DriftTrendAnalyzer`, and `PricingDriftAnalyzer` in Application layer; deserialize blobs in Infrastructure store, pass domain snapshots to analyzers.
 
-**Rationale**: Pure functions over immutable data — highly testable without Azure. No SQL analytics engine needed.
+**Rationale**: Pure functions over immutable data  -  highly testable without Azure. No SQL analytics engine needed.
 
 **Alternatives considered**:
 - **Pre-compute comparison reports on persist**: Only two-run compare needed on demand; storing all pairs wasteful.
@@ -133,7 +133,7 @@ See [mismatch-comparison-rules.md](./contracts/mismatch-comparison-rules.md) for
 **Rationale**: Satisfies FR-017/FR-018 without SQL. Default 24-month online availability configurable via `RunHistoryStorageOptions`.
 
 **Alternatives considered**:
-- **Hard delete after retention**: Rejected — audit requirement favors discoverability with archived status.
+- **Hard delete after retention**: Rejected  -  audit requirement favors discoverability with archived status.
 - **Separate archive storage account**: Deferred until scale requires it.
 
 ---
@@ -157,7 +157,7 @@ See [mismatch-comparison-rules.md](./contracts/mismatch-comparison-rules.md) for
 - Multi-run JSON fixtures under `tests/fixtures/run-history/` for compare/trend algorithms
 - API integration tests for list/detail/compare/trends endpoints
 
-**Rationale**: Constitution II; mirrors 007 testing pyramid. Algorithm tests use concrete deserialized snapshots — no interface mocking for comparison logic.
+**Rationale**: Constitution II; mirrors 007 testing pyramid. Algorithm tests use concrete deserialized snapshots  -  no interface mocking for comparison logic.
 
 **Alternatives considered**:
-- **Table-only integration tests**: Insufficient — blob round-trip must be verified.
+- **Table-only integration tests**: Insufficient  -  blob round-trip must be verified.

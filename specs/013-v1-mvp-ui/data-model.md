@@ -3,7 +3,7 @@
 **Feature**: `013-v1-mvp-ui`  
 **Date**: 2026-07-03
 
-This feature introduces **no new domain entities**. It exposes existing domain types through HTTP and Blazor view models. Below documents the operator-facing data shapes and UI state — not new Application-layer models.
+This feature introduces **no new domain entities**. It exposes existing domain types through HTTP and Blazor view models. Below documents the operator-facing data shapes and UI state  -  not new Application-layer models.
 
 ---
 
@@ -26,7 +26,7 @@ This feature introduces **no new domain entities**. It exposes existing domain t
 
 ---
 
-## New API DTOs (BillDrift.Api — transport only)
+## New API DTOs (BillDrift.Api  -  transport only)
 
 ### `GiacomPdfIngestionRun`
 
@@ -67,7 +67,7 @@ Mirrors `SubscriptionManagementIngestionRun` fields:
 | `StripeBillingIngestionId` | `Guid?` | No | Stripe CSV run |
 | `ProductMappings` | `ProductMapping[]` | No | Inline mappings (required for meaningful results) |
 | `Options` | `ReconciliationOptions` | No | Engine tuning |
-| `PersistRun` | `bool` | No | Default `true` — archive to run history |
+| `PersistRun` | `bool` | No | Default `true`  -  archive to run history |
 | `InitiatorId` | `string?` | No | Operator identifier for audit |
 
 ### `ReconciliationRunResponse`
@@ -100,7 +100,7 @@ UI-only filter state (not persisted):
 
 ---
 
-## UI View Models (BillDrift.Web — presentation only)
+## UI View Models (BillDrift.Web  -  presentation only)
 
 ### `WorkflowStatusViewModel` (Home page)
 
@@ -191,4 +191,4 @@ Catalogue Reconciliation Run (parallel path)
 Approval Queue (Catalogue tab)
 ```
 
-Product mappings: supplied inline on reconciliation/catalogue requests; optionally viewed from run-history `product-mappings` input domain — **no persistent mapping entity in this feature**.
+Product mappings: supplied inline on reconciliation/catalogue requests; optionally viewed from run-history `product-mappings` input domain  -  **no persistent mapping entity in this feature**.

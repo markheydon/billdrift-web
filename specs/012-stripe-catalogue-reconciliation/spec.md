@@ -94,15 +94,15 @@ As a billing operator, I need to run catalogue reconciliation from uploaded Stri
 
 ### Edge Cases
 
-- Canonical mapping references a Stripe product ID that no longer exists in the catalogue snapshot — treated as missing product with mapping stale reference noted.
-- Intended pricing marks a product End of Sale but Stripe catalogue still has active prices — RRP comparison still runs; end-of-sale status is visible on the exception or summary for operator context.
-- Manual price override takes precedence over catalogue RRP for the same commercial key — reconciliation uses the effective intended retail price from the pricing reference resolution rules (manual override wins).
-- Stripe price is archived or inactive but still referenced by subscriptions — flagged as catalogue hygiene issue; proposed fix distinguishes inactive incorrect prices from active ones.
-- Currency mismatch between intended pricing and Stripe price — incorrect-price or unsupported-currency exception; no silent currency conversion.
-- Zero-decimal currencies or minor-unit rounding differences — comparison uses currency-appropriate rules; immaterial rounding differences below configured tolerance are not flagged (see Assumptions).
-- Product mapping has low confidence or ambiguous mapping — reconciliation flags mapping-ambiguous before asserting missing or incorrect catalogue entries.
-- Multiple term lengths share the same billing frequency label in Stripe metadata — term and frequency dimensions from intended pricing and canonical mapping are both required to select the correct expected price slot.
-- Stripe catalogue contains draft or test-mode products mixed with live catalogue — reconciliation scope assumes a single environment snapshot; cross-environment mixing is out of scope for one run.
+- Canonical mapping references a Stripe product ID that no longer exists in the catalogue snapshot  -  treated as missing product with mapping stale reference noted.
+- Intended pricing marks a product End of Sale but Stripe catalogue still has active prices  -  RRP comparison still runs; end-of-sale status is visible on the exception or summary for operator context.
+- Manual price override takes precedence over catalogue RRP for the same commercial key  -  reconciliation uses the effective intended retail price from the pricing reference resolution rules (manual override wins).
+- Stripe price is archived or inactive but still referenced by subscriptions  -  flagged as catalogue hygiene issue; proposed fix distinguishes inactive incorrect prices from active ones.
+- Currency mismatch between intended pricing and Stripe price  -  incorrect-price or unsupported-currency exception; no silent currency conversion.
+- Zero-decimal currencies or minor-unit rounding differences  -  comparison uses currency-appropriate rules; immaterial rounding differences below configured tolerance are not flagged (see Assumptions).
+- Product mapping has low confidence or ambiguous mapping  -  reconciliation flags mapping-ambiguous before asserting missing or incorrect catalogue entries.
+- Multiple term lengths share the same billing frequency label in Stripe metadata  -  term and frequency dimensions from intended pricing and canonical mapping are both required to select the correct expected price slot.
+- Stripe catalogue contains draft or test-mode products mixed with live catalogue  -  reconciliation scope assumes a single environment snapshot; cross-environment mixing is out of scope for one run.
 
 ## Requirements *(mandatory)*
 
@@ -174,10 +174,10 @@ As a billing operator, I need to run catalogue reconciliation from uploaded Stri
 
 - **Pricing reference source**: "SPECIFY 16" in the feature request refers to the retail pricing and pricing strategy ingestion capability (feature `010-retail-pricing-ingestion`), which supplies intended pricing records and effective RRP resolution rules.
 - **Canonical mapping source**: "SPECIFY 1" refers to the billing domain model (feature `001-billing-domain-model`), specifically the ProductMapping entity and commercial key conventions (offer ID + SKU ID + term + frequency).
-- **Stripe billing authority**: Stripe remains the source of truth for what customers are actually billed; catalogue reconciliation validates that Stripe's catalogue setup aligns with intended RRP strategy—it does not override live subscription prices directly.
+- **Stripe billing authority**: Stripe remains the source of truth for what customers are actually billed; catalogue reconciliation validates that Stripe's catalogue setup aligns with intended RRP strategy - it does not override live subscription prices directly.
 - **MVP input path**: CSV export ingestion for Stripe products and prices is the primary input for v1; live API catalogue retrieval is a later enhancement using the same normalized snapshot shape.
 - **Default currency**: Intended pricing and Stripe catalogue comparison assume GBP unless a different currency is explicitly present on both sides of the comparison.
 - **Amount tolerance**: Unit amounts are compared exactly in minor currency units; immaterial one-minor-unit differences may be ignored only when documented per currency in reconciliation configuration (default: no tolerance, exact match).
-- **Approval integration**: Proposed catalogue fixes follow the same human approval discipline as feature `007-reconciliation-approval-workflow`—no automatic Stripe catalogue writes.
+- **Approval integration**: Proposed catalogue fixes follow the same human approval discipline as feature `007-reconciliation-approval-workflow` - no automatic Stripe catalogue writes.
 - **Active prices**: "Required" prices refer to active catalogue prices; archived prices satisfy presence checks only when no active price exists for the interval, and are flagged for hygiene review.
 - **Out of scope**: Customer subscription reconciliation, supplier cost comparison, and automated application of catalogue changes without approval are handled by other features or explicitly excluded from this feature's scope.

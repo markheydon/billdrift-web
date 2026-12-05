@@ -17,7 +17,7 @@
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-**Purpose**: Fluent UI package, folder structure, fixture layout, and API test project per plan.md. Azure Storage Aspire wiring already exists from feature 006 — verify only.
+**Purpose**: Fluent UI package, folder structure, fixture layout, and API test project per plan.md. Azure Storage Aspire wiring already exists from feature 006  -  verify only.
 
 - [X] T001 Add `Microsoft.FluentUI.AspNetCore.Components` v5 package to `src/BillDrift.Web/BillDrift.Web.csproj` per `contracts/fluent-ui-integration.md`
 - [X] T002 [P] Create `src/BillDrift.Domain/Approval/` folder structure per plan.md
@@ -60,7 +60,7 @@
 
 ---
 
-## Phase 3: User Story 1 — Review Proposed Subscription Corrections (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1  -  Review Proposed Subscription Corrections (Priority: P1) 🎯 MVP
 
 **Goal**: Operators can ingest and review subscription proposals (create item, update quantity, switch price) and investigation flags with prior vs proposed values in the approval queue.
 
@@ -96,7 +96,7 @@
 
 ---
 
-## Phase 4: User Story 2 — Approve, Reject, and Track Decision State (Priority: P1)
+## Phase 4: User Story 2  -  Approve, Reject, and Track Decision State (Priority: P1)
 
 **Goal**: Operators approve or reject proposals with mandatory rejection reason; decisions persist with actor and timestamp; supersession on re-run marks stale/historical items.
 
@@ -134,7 +134,7 @@
 
 ---
 
-## Phase 5: User Story 4 — Export Approved Changeset (Priority: P1)
+## Phase 5: User Story 4  -  Export Approved Changeset (Priority: P1)
 
 **Goal**: Export deterministic JSON changeset containing only approved items to Azure Blob Storage with download via API.
 
@@ -165,7 +165,7 @@
 
 ---
 
-## Phase 6: User Story 3 — Catalogue Fixes with Conflict Safeguards (Priority: P2)
+## Phase 6: User Story 3  -  Catalogue Fixes with Conflict Safeguards (Priority: P2)
 
 **Goal**: Catalogue proposals shown separately from subscription items; duplicate/conflict flags non-approvable; partial catalogue approve exports only catalogue entries.
 
@@ -192,7 +192,7 @@
 
 ---
 
-## Phase 7: User Story 5 — Inspect Audit History (Priority: P2)
+## Phase 7: User Story 5  -  Inspect Audit History (Priority: P2)
 
 **Goal**: Operators and reviewers query immutable audit trail showing who decided, when, prior vs proposed values, and rejection reasons.
 
@@ -225,10 +225,10 @@
 
 - [X] T095 Register `AddApproval()` and call `AddApprovalStorage()` from `src/BillDrift.Api/Program.cs` after Aspire client registration
 - [X] T096 [P] Verify `BillDrift.Web` has **no** `TableServiceClient` or `BlobServiceClient` registration (API-only storage access)
-- [X] T097 [P] Grep approval codebase for Stripe mutation/API write calls — confirm none exist per FR-010
+- [X] T097 [P] Grep approval codebase for Stripe mutation/API write calls  -  confirm none exist per FR-010
 - [X] T098 Run full `quickstart.md` validation scenarios V1–V10; document pass/fail in `specs/007-reconciliation-approval-workflow/quickstart.md` checklist section
 - [X] T099 Run `dotnet build` and `dotnet test` on full solution with zero errors/warnings per workspace rules
-- [X] T100 [P] Principle VI simplicity review — confirm `IApprovalStore` is sole new persistence abstraction; no SQL introduced
+- [X] T100 [P] Principle VI simplicity review  -  confirm `IApprovalStore` is sole new persistence abstraction; no SQL introduced
 
 **Checkpoint**: Full test suite passes; quickstart scenarios verified; storage and safety constraints confirmed.
 
@@ -238,11 +238,11 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
-- **User Story 1 (Phase 3)**: Depends on Foundational — **MVP (review queue)**
-- **User Story 2 (Phase 4)**: Depends on US1 ingest/queue — **MVP (decisions)**
-- **User Story 4 (Phase 5)**: Depends on US2 approve — export requires approved items
+- **Setup (Phase 1)**: No dependencies  -  start immediately
+- **Foundational (Phase 2)**: Depends on Setup  -  **BLOCKS all user stories**
+- **User Story 1 (Phase 3)**: Depends on Foundational  -  **MVP (review queue)**
+- **User Story 2 (Phase 4)**: Depends on US1 ingest/queue  -  **MVP (decisions)**
+- **User Story 4 (Phase 5)**: Depends on US2 approve  -  export requires approved items
 - **User Story 3 (Phase 6)**: Depends on US1 ingest; can parallel with US4 after US2
 - **User Story 5 (Phase 7)**: Depends on US2 store; can parallel with US3/US4
 - **Polish (Phase 8)**: Depends on all desired user stories
@@ -288,7 +288,7 @@ T028 mixed-subscription-proposals.json
 T010 ApprovalEnums.cs
 T012 ApprovalProposal.cs
 
-# After ingest service started — UI in parallel with API:
+# After ingest service started  -  UI in parallel with API:
 T034 ApprovalEndpoints.cs (ingest/GET)
 T036 App.razor FluentProviders
 T037 MainLayout.razor FluentLayout
@@ -302,9 +302,9 @@ T037 MainLayout.razor FluentLayout
 
 1. Complete Phase 1: Setup
 2. Complete Phase 2: Foundational
-3. Complete Phase 3: US1 — ingest and review queue (Fluent UI shell)
-4. Complete Phase 4: US2 — approve/reject with audit persistence
-5. Complete Phase 5: US4 — export approved changeset
+3. Complete Phase 3: US1  -  ingest and review queue (Fluent UI shell)
+4. Complete Phase 4: US2  -  approve/reject with audit persistence
+5. Complete Phase 5: US4  -  export approved changeset
 6. **STOP and VALIDATE**: Run quickstart V1–V6, V10; demo operator approve → export flow
 
 ### Incremental Delivery
@@ -342,16 +342,16 @@ With multiple developers after Phase 2:
 
 | Phase | Story | Task count |
 |-------|-------|------------|
-| 1 Setup | — | 9 |
-| 2 Foundational | — | 16 |
+| 1 Setup |  -  | 9 |
+| 2 Foundational |  -  | 16 |
 | 3 US1 | Review subscription corrections | 18 |
 | 4 US2 | Approve/reject/state | 20 |
 | 5 US4 | Export changeset | 13 |
 | 6 US3 | Catalogue fixes | 9 |
 | 7 US5 | Audit history | 9 |
-| 8 Polish | — | 6 |
+| 8 Polish |  -  | 6 |
 | **Total** | | **100** |
 
-**Suggested MVP scope**: Phase 1 + Phase 2 + US1 + US2 + US4 (T001–T076) — ingest, review, decide, export without catalogue tabs polish or full audit UI.
+**Suggested MVP scope**: Phase 1 + Phase 2 + US1 + US2 + US4 (T001–T076)  -  ingest, review, decide, export without catalogue tabs polish or full audit UI.
 
 **Format validation**: All 100 tasks use `- [ ] [TaskID] [P?] [Story?] Description with file path` format.

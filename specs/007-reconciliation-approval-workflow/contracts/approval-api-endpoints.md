@@ -26,7 +26,7 @@ Ingest proposals from a completed reconciliation run.
 }
 ```
 
-**Behaviour**: Loads run from caller-provided pipeline or accepts embedded run reference (implementation: call engine + surfacing + classification then ingest — or ingest from persisted run snapshot when available).
+**Behaviour**: Loads run from caller-provided pipeline or accepts embedded run reference (implementation: call engine + surfacing + classification then ingest  -  or ingest from persisted run snapshot when available).
 
 **Response** `200`:
 

@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Defines the public boundary for Giacom billing PDF ingestion. Callers pass a PDF stream; the ingester returns structured raw import lines plus diagnostic logs. Normalization to `SupplierCostLine` is **out of scope** — handled by `IGiacomBillingNormalizer` per [001 normalization contract](../../001-billing-domain-model/contracts/normalization.md).
+Defines the public boundary for Giacom billing PDF ingestion. Callers pass a PDF stream; the ingester returns structured raw import lines plus diagnostic logs. Normalization to `SupplierCostLine` is **out of scope**  -  handled by `IGiacomBillingNormalizer` per [001 normalization contract](../../001-billing-domain-model/contracts/normalization.md).
 
 ## Interface (Application Layer)
 
@@ -17,7 +17,7 @@ public interface IGiacomBillingPdfIngester
 {
     /// <summary>
     /// Parses a Giacom pre-billing or post-billing PDF and returns raw import lines.
-    /// Never throws for parse failures — inspect <see cref="GiacomPdfIngestionResult.Status"/>.
+    /// Never throws for parse failures  -  inspect <see cref="GiacomPdfIngestionResult.Status"/>.
     /// </summary>
     GiacomPdfIngestionResult Ingest(Stream pdfStream, CancellationToken cancellationToken = default);
 }
@@ -36,10 +36,10 @@ Executed sequentially by `GiacomBillingPdfIngester`:
 | 5. **Column Detection** | Derive column X-ranges from header labels | Warning if headers weak; best-effort |
 | 6. **Block Segmentation** | Split into `CustomerBlock` by Mex ID header pattern | Document fail if zero blocks |
 | 7. **Line Parsing** | Map rows to `ParsedProductLine` fields by column | Line/block skip |
-| 8. **Name Merge** | Merge continuation rows into product names | — |
+| 8. **Name Merge** | Merge continuation rows into product names |  -  |
 | 9. **Transformation** | Map to `RawGiacomBillingLine` + `RawImportId` | Line skip |
-| 10. **Output Assembly** | Build `GiacomPdfIngestionResult` with summary | — |
-| 11. **Logging** | Append `IngestionLogEntry` for all skips/warnings | — |
+| 10. **Output Assembly** | Build `GiacomPdfIngestionResult` with summary |  -  |
+| 11. **Logging** | Append `IngestionLogEntry` for all skips/warnings |  -  |
 
 ## Input Guarantees (Caller)
 
@@ -57,7 +57,7 @@ Executed sequentially by `GiacomBillingPdfIngester`:
 | `RawImportId` | `ImportSourceKind.GiacomBillingPdf` + document ID + line key |
 | `SourceDocumentId` on each line | Non-empty; matches result document ID |
 | Product names | Character-preserving copy from PDF (SC-005) |
-| Offer/SKU | MUST NOT be populated — not on PDF |
+| Offer/SKU | MUST NOT be populated  -  not on PDF |
 | Determinism | Same bytes → identical lines and IDs (SC-004) |
 | Partial failure | Valid lines emitted even when siblings skipped (SC-003) |
 
@@ -93,7 +93,7 @@ public static class GiacomImportServiceCollectionExtensions
 | `cancellationToken` cancelled | Throw `OperationCanceledException` |
 | Null stream | Throw `ArgumentNullException` (programmer error) |
 
-Ingester MUST NOT throw `NormalizationException` — normalization is a separate stage.
+Ingester MUST NOT throw `NormalizationException`  -  normalization is a separate stage.
 
 ## Handoff to Normalization
 
@@ -131,6 +131,6 @@ Integration tests MUST verify:
 
 ## Related Artifacts
 
-- [giacom-block-grammar.md](./giacom-block-grammar.md) — segmentation and column rules
-- [data-model.md](../data-model.md) — type definitions
-- [../001-billing-domain-model/contracts/normalization.md](../001-billing-domain-model/contracts/normalization.md) — downstream normalizer
+- [giacom-block-grammar.md](./giacom-block-grammar.md)  -  segmentation and column rules
+- [data-model.md](../data-model.md)  -  type definitions
+- [../001-billing-domain-model/contracts/normalization.md](../001-billing-domain-model/contracts/normalization.md)  -  downstream normalizer
