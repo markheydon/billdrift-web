@@ -6,6 +6,7 @@ Repository-specific operating rules for AI coding agents.
 
 Read before non-trivial changes:
 
+- `docs/README.md` (contributor doc index)
 - `GOALS.md`
 - `SCOPE.md`
 - `CONVENTIONS.md`

@@ -1,61 +1,54 @@
-# BillDrift - Web App
+# BillDrift
 
 > Stripe subscriptions drift. Supplier billing changes. BillDrift keeps them in sync.
 
-BillDrift is an open-source tool designed to detect and resolve billing drift between supplier billing data and Stripe subscriptions.
+BillDrift is an open-source tool that detects and resolves billing drift between supplier billing data (starting with Giacom PDFs) and Stripe subscriptions.
 
-It is particularly useful for Microsoft 365 resellers using Giacom, where subscription quantities, products, and pricing can frequently change over time.
+Microsoft 365 resellers and MSPs who bill via Stripe can ingest both sides, reconcile them deterministically, review discrepancies, and approve corrective actions before any Stripe write.
 
-BillDrift ingests Giacom billing PDFs and Stripe subscription data, reconciles them, highlights discrepancies, and allows you to approve corrective actions before applying updates.
-
-The goal is simple: eliminate missed revenue, prevent overbilling, and remove the manual headache.
-
-**Disclaimer**: BillDrift is an independent, unofficial tool and is not affiliated with, endorsed by, or sponsored by Giacom or Stripe.
-
-## For contributors and agents
-
-Product context: [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), [AGENTS.md](AGENTS.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
-
-```bash
-dotnet build BillDrift.slnx
-dotnet test BillDrift.slnx --no-build
-```
-
-Use the [Dev Container](.devcontainer/devcontainer.json) for Aspire, Spec Kit, Azure CLI, and Solo Dev Vault tooling.
+**Disclaimer:** BillDrift is an independent, unofficial tool. It is not affiliated with, endorsed by, or sponsored by Giacom or Stripe.
 
 ## Who this is for
 
 - Microsoft 365 resellers using Giacom
 - MSPs billing subscriptions via Stripe
-- Anyone manually reconciling supplier billing vs customer subscriptions
+- Contributors improving reconciliation, ingestion, and operator workflows
 
-## Who this is NOT for (yet)
+## Who this is not for (v1)
 
-- Full PSA / billing automation platforms
+- Full PSA or billing automation platforms
+- Unattended pipelines that apply Stripe changes without human review
 - Non-subscription billing systems
-- Fully automated “set and forget” billing pipelines
 
----
+Scope detail: [SCOPE.md](SCOPE.md). Product goals: [GOALS.md](GOALS.md).
 
-# Development / Coming Soon
+## Documentation
 
-## Current Scope (v0.1)
+| Reader | Start here |
+| --- | --- |
+| Run or explore the app | [docs/how-to/run-the-application.md](docs/how-to/run-the-application.md) |
+| Contribute code | [docs/how-to/local-development.md](docs/how-to/local-development.md), [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Understand the workflow | [docs/explanation/reconciliation-workflow.md](docs/explanation/reconciliation-workflow.md) |
+| Full index | [docs/README.md](docs/README.md) |
 
-- Giacom billing PDFs (pre/post billing reports).
-- Stripe subscriptions (CSV now, API later).
-- Manual reconciliation workflow (human approval step).
+## Quick start (contributors)
 
-Future versions will expand automation and provider integrations.
+Requires [.NET 10](global.json). Prefer the [Dev Container](.devcontainer/devcontainer.json) for Aspire, Spec Kit, and Azure tooling.
 
-## Roadmap
+```bash
+dotnet restore BillDrift.slnx
+dotnet build BillDrift.slnx
+dotnet test BillDrift.slnx --no-build
+```
 
-See the live roadmap here:
-👉 [BillDrift Roadmap](https://github.com/users/markheydon/projects/11/views/1)
+Run the distributed app:
 
-- [ ] Core domain model & reconciliation engine
-- [ ] PDF ingestion (Giacom)
-- [ ] Stripe CSV ingestion
-- [ ] Reconciliation + mismatch detection
-- [ ] Approval workflow (manual)
-- [ ] Stripe API integration (read)
-- [ ] Stripe API updates (with approval + dry run mode)
+```bash
+dotnet run --project src/BillDrift.AppHost
+```
+
+Agents and maintainers: [AGENTS.md](AGENTS.md), [CONVENTIONS.md](CONVENTIONS.md).
+
+## Status and roadmap
+
+BillDrift is **pre-release** (see [VERSIONING.md](VERSIONING.md)). Core ingestion, reconciliation, approval, run history, and operator UI work is tracked in [`specs/`](specs/) and on the [GitHub roadmap](https://github.com/users/markheydon/projects/11/views/1).

@@ -31,6 +31,17 @@ Stripe subscriptions drift from supplier billing. Microsoft 365 resellers using 
 
 ---
 
+## Documentation audience
+
+Published guides under [`docs/`](docs/README.md) serve:
+
+- **Contributors** - local build, test, Aspire run, and navigation of `specs/` and `src/`.
+- **Operators** (pre-release) - how to run the UI and what reconciliation and approval mean; detailed validation lives in feature quickstarts (for example `specs/013-v1-mvp-ui/quickstart.md`).
+
+Product governance stays in this file, [SCOPE.md](SCOPE.md), and [CONVENTIONS.md](CONVENTIONS.md). GitHub Pages is not configured yet; `docs/` is the canonical doc tree in git.
+
+---
+
 ## Kill Criteria
 
 - If reconciliation cannot be made deterministic and testable for supported Giacom and Stripe inputs, pause feature work until rules and fixtures are documented.
@@ -53,3 +64,4 @@ Stripe subscriptions drift from supplier billing. Microsoft 365 resellers using 
 | Date | Change | Reason |
 |---|---|---|
 | 5 December 2026 | Initial product goals | Align repo with OSS template governance |
+| 5 December 2026 | Documentation audience | First `docs/` tree and README alignment |

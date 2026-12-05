@@ -66,4 +66,4 @@ adr/            # Architectural decision records
 
 - UK English in docs and comments.
 - Do not use the em dash (Unicode U+2014) in governance, contributor, product source, and spec docs in this repo. Use spaced ASCII hyphen ` - ` in prose; use a single `-` for empty UI placeholders. Run [`scripts/verify-no-em-dash.sh`](scripts/verify-no-em-dash.sh) before large doc edits and when preparing a PR.
-- User-facing docs may grow under `docs/`; see `.agents/skills/project-documentation/`.
+- Contributor and operator guides live under [`docs/`](docs/README.md); index and Diátaxis map on that page. Author or extend docs with `.agents/skills/project-documentation/`.

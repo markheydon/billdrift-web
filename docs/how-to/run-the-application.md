@@ -1,0 +1,54 @@
+# How to run the application locally
+
+## When to use this guide
+
+You want to start the distributed BillDrift stack (API, Blazor operator UI, Azurite-backed storage) for manual validation or operator workflows.
+
+## Prerequisites
+
+- Completed [local development setup](local-development.md) (build succeeds).
+- Ports available for the Aspire dashboard, API, Web, and storage emulator.
+
+## Steps
+
+### 1. Start the AppHost
+
+From the repository root:
+
+```bash
+dotnet run --project src/BillDrift.AppHost
+```
+
+Alternatively, use the Aspire CLI from the AppHost directory if you prefer (`aspire run`); both launch the same distributed application model.
+
+### 2. Open the dashboard and web frontend
+
+When the host starts, note the Aspire dashboard URL in the console. Open the **webfrontend** resource URL (HTTPS, port assigned at runtime).
+
+Health endpoints exist on API and Web at `/health`.
+
+### 3. Typical operator flow (high level)
+
+1. Import source files (Giacom billing PDF, Stripe CSV bundle, subscription management CSV, retail pricing CSV) through the UI or API.
+2. Start a reconciliation run for a billing period with the ingestion IDs from those imports.
+3. Review exceptions, classification, and catalogue checks as applicable.
+4. Create approval proposals, review them, and export approved changesets (no unattended Stripe writes; see [reconciliation workflow](../explanation/reconciliation-workflow.md)).
+
+Detailed UI validation scenarios: [specs/013-v1-mvp-ui/quickstart.md](../../specs/013-v1-mvp-ui/quickstart.md). Test fixtures live under `tests/fixtures/`.
+
+### 4. Operator identity in development
+
+Approval APIs use an operator context; development often sends `X-Operator-Id` on requests. Follow the approval feature quickstart for the current header convention: [specs/007-reconciliation-approval-workflow/quickstart.md](../../specs/007-reconciliation-approval-workflow/quickstart.md).
+
+## Troubleshooting
+
+| Issue | What to try |
+| --- | --- |
+| Web cannot reach API | Confirm both resources are healthy in the Aspire dashboard; Web references the API via service discovery. |
+| Upload or persistence errors | Confirm the storage emulator started with the AppHost (`RunAsEmulator()` on Azure Storage). |
+| Certificate warnings | In the Dev Container, `aspire certs trust` runs on start; on other hosts run `dotnet dev-certs https --trust`. |
+
+## Next steps
+
+- [Reconciliation workflow](../explanation/reconciliation-workflow.md)
+- [Solution architecture](../explanation/solution-architecture.md)
