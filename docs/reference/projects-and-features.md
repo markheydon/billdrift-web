@@ -10,6 +10,7 @@
 | `src/BillDrift.Web/` | Blazor operator UI |
 | `tests/` | xUnit v3 test projects |
 | `tests/fixtures/` | Sample PDFs, CSVs, and JSON for ingestion and reconciliation tests |
+| `tests/BillDrift.Infrastructure.Tests/Storage/` | AppHost-backed Azure storage integration harness (`AspireStorageTestHost`, `AzureStorageTestSupport`) |
 
 ## Implemented capability map
 

@@ -34,13 +34,15 @@ dotnet build BillDrift.slnx
 
 ### 4. Run tests
 
-Most tests do not need Azure. Storage-focused integration tests start the BillDrift AppHost emulator and need Docker (see [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)).
+Most tests do not need Azure. Storage-focused integration tests (Category `Integration` in `BillDrift.Infrastructure.Tests`) start the BillDrift AppHost emulator through `Aspire.Hosting.Testing` and need a working Docker daemon.
 
 From the repository root:
 
 ```bash
 dotnet test BillDrift.slnx --no-build
 ```
+
+Without Docker, those tests **skip** locally. In CI (`CI=true` on the GitHub-hosted `ubuntu-latest` runner, which provides Docker), they **fail** if the test host cannot start. The workflow is [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml); harness details are in [solution architecture](../explanation/solution-architecture.md).
 
 When developing with Aspire, running the AppHost also models Azure Storage via the emulator configured in [AppHost.cs](../../src/BillDrift.AppHost/AppHost.cs). That path is sufficient for manual UI work; storage integration tests use the same AppHost model automatically.
 

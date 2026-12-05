@@ -21,7 +21,7 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 ## Tech Stack
 
 - .NET 10.0 (SDK pinned in `global.json`).
-- .NET Aspire AppHost with Azure Storage (Azurite locally).
+- .NET Aspire 17 AppHost ([aspire.config.json](aspire.config.json)) with Azure Storage (`RunAsEmulator()` locally).
 - xUnit v3 with Microsoft.Testing.Platform; NSubstitute when mocks are required; built-in asserts only.
 - Blazor operator UI: Microsoft Fluent UI for Blazor; use [`.cursor/skills/fluentui-blazor-usage`](.cursor/skills/fluentui-blazor-usage).
 
