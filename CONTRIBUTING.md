@@ -1,0 +1,26 @@
+# Contributing
+
+Thanks for your interest in BillDrift.
+
+Read [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), [VERSIONING.md](VERSIONING.md), and [AGENTS.md](AGENTS.md).
+
+## Build and test
+
+From the repository root (Azurite required for integration tests, as in [`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
+
+```bash
+dotnet restore BillDrift.slnx
+dotnet format BillDrift.slnx --verify-no-changes
+dotnet build BillDrift.slnx --no-restore
+dotnet test BillDrift.slnx --no-build
+```
+
+Before large documentation edits, run `bash scripts/verify-no-em-dash.sh` when you are preparing a PR.
+
+## Pull requests
+
+Follow [plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md) and complete [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
+
+## Spec Kit
+
+Feature specs live under `specs/`. Use the Spec Kit skills and commands in [AGENTS.md](AGENTS.md). Do not edit `.specify/` templates unless you are intentionally changing the workflow.

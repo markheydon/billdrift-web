@@ -12,6 +12,17 @@ The goal is simple: eliminate missed revenue, prevent overbilling, and remove th
 
 **Disclaimer**: BillDrift is an independent, unofficial tool and is not affiliated with, endorsed by, or sponsored by Giacom or Stripe.
 
+## For contributors and agents
+
+Product context: [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), [AGENTS.md](AGENTS.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+```bash
+dotnet build BillDrift.slnx
+dotnet test BillDrift.slnx --no-build
+```
+
+Use the [Dev Container](.devcontainer/devcontainer.json) for Aspire, Spec Kit, Azure CLI, and Solo Dev Vault tooling.
+
 ## Who this is for
 
 - Microsoft 365 resellers using Giacom
