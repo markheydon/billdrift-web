@@ -13,10 +13,9 @@ public sealed class AzureTableApprovalStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Decision_round_trip_against_azurite_when_available()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
-
         var cancellationToken = TestContext.Current.CancellationToken;
-        var client = AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetConnectionString());
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(cancellationToken);
+        var client = AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetTablesConnectionString());
         var store = new AzureTableApprovalStore(
             client,
             Options.Create(new ApprovalStorageOptions { TableName = $"approvaltest{Guid.NewGuid():N}" }));

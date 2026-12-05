@@ -18,7 +18,7 @@ Describe what changed and why.
 - [ ] I preserved label strategy alignment with [plan/LABEL_STRATEGY.md](plan/LABEL_STRATEGY.md)
 - [ ] `bash scripts/verify-no-em-dash.sh` passes
 - [ ] `dotnet format BillDrift.slnx --verify-no-changes` passes (or I ran `dotnet format` and committed the result)
-- [ ] `dotnet restore` → `build` → `test --no-build` passes for `BillDrift.slnx` (Azurite as in CI if you run storage integration tests)
+- [ ] `dotnet restore` → `build` → `test --no-build` passes for `BillDrift.slnx` (Docker available if you run storage integration tests)
 - [ ] I did not commit API keys or live account identifiers
 - [ ] PR title and labels follow [plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md)
 

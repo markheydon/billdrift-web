@@ -11,9 +11,14 @@ updates:
     assignees:
       - markheydon
     labels:
-      - dependencies
+      - type/chore
+      - status/todo
+      - priority/medium
     ignore:
       - dependency-name: "Microsoft.Extensions.*"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "Microsoft.AspNetCore.*"
         update-types:
           - version-update:semver-major
       - dependency-name: "Aspire.*"
@@ -79,7 +84,9 @@ updates:
     assignees:
       - markheydon
     labels:
-      - dependencies
+      - type/chore
+      - status/todo
+      - priority/medium
     groups:
       github-actions:
         patterns:
@@ -100,7 +107,9 @@ updates:
     assignees:
       - markheydon
     labels:
-      - dependencies
+      - type/chore
+      - status/todo
+      - priority/medium
     groups:
       devcontainers:
         patterns:

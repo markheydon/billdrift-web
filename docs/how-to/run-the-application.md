@@ -19,7 +19,7 @@ From the repository root:
 dotnet run --project src/BillDrift.AppHost
 ```
 
-Alternatively, use the Aspire CLI from the AppHost directory if you prefer (`aspire run`); both launch the same distributed application model.
+Alternatively, use the Aspire CLI from the repository root if you prefer (`aspire start --non-interactive`); both launch the same distributed application model.
 
 ### 2. Open the dashboard and web frontend
 

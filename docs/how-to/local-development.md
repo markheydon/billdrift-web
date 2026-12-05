@@ -8,7 +8,7 @@ You want to clone BillDrift, compile the solution, and run tests before changing
 
 - [.NET SDK](https://dotnet.microsoft.com/download) matching [global.json](../../global.json) (currently .NET 10).
 - Optional but recommended: [Dev Container](../../.devcontainer/devcontainer.json) with Docker (Aspire CLI, Specify CLI from the `spec-kit` feature, Azure CLI, Solo Dev Vault). The Specify CLI is available in the container for a future Spec Kit re-init; repository assets (`.specify/`, `specs/`, `.cursor/skills/speckit-*`) are not checked in yet. Until then, use [GOALS.md](../../GOALS.md), [SCOPE.md](../../SCOPE.md), and [adr/](../../adr/README.md) ([AGENTS.md](../../AGENTS.md)).
-- For storage integration tests: Azurite (see below).
+- For storage integration tests: Docker (AppHost emulator via `Aspire.Hosting.Testing`; see below).
 
 ## Steps
 
@@ -34,7 +34,7 @@ dotnet build BillDrift.slnx
 
 ### 4. Run tests
 
-Most tests do not need Azure. CI and storage-focused tests expect Azurite on ports 10000-10002 (see [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)).
+Most tests do not need Azure. Storage-focused integration tests (Category `Integration` in `BillDrift.Infrastructure.Tests`) start the BillDrift AppHost emulator through `Aspire.Hosting.Testing` and need a working Docker daemon.
 
 From the repository root:
 
@@ -42,7 +42,9 @@ From the repository root:
 dotnet test BillDrift.slnx --no-build
 ```
 
-When developing with Aspire, running the AppHost also models Azure Storage via the emulator configured in [AppHost.cs](../../src/BillDrift.AppHost/AppHost.cs). That path is sufficient for manual UI work; use the same Azurite container as CI when you need parity with the integration test job.
+Without Docker, those tests **skip** locally. In CI (`CI=true` on the GitHub-hosted `ubuntu-latest` runner, which provides Docker), they **fail** if the test host cannot start. The workflow is [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml); harness details are in [solution architecture](../explanation/solution-architecture.md).
+
+When developing with Aspire, running the AppHost also models Azure Storage via the emulator configured in [AppHost.cs](../../src/BillDrift.AppHost/AppHost.cs). That path is sufficient for manual UI work; storage integration tests use the same AppHost model automatically.
 
 ### 5. Formatting and doc checks before a PR
 
@@ -61,7 +63,7 @@ Do not commit Stripe keys, connection strings, or customer identifiers. Use envi
 
 | Issue | What to try |
 | --- | --- |
-| Storage integration tests fail locally | Ensure Docker is running and Azurite matches CI, or run tests only after starting AppHost with the storage emulator. |
+| Storage integration tests fail locally | Ensure Docker is running so the test host can start the AppHost storage emulator. |
 | HTTPS errors from a Windows host against the Dev Container | Run `bash scripts/export-dev-cert-for-windows-host.sh` (public cert under `.local/`, gitignored). |
 | SDK version mismatch | Install the SDK version from `global.json`. |
 

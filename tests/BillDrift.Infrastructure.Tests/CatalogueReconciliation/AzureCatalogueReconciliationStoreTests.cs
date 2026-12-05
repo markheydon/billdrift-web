@@ -11,7 +11,7 @@ public sealed class AzureCatalogueReconciliationStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Catalogue_run_round_trips_through_blob_and_table()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var options = Options.Create(new CatalogueReconciliationStorageOptions
         {
@@ -19,10 +19,9 @@ public sealed class AzureCatalogueReconciliationStoreTests
             TableName = $"catalogueruns{Guid.NewGuid():N}"
         });
 
-        var connectionString = AzureStorageTestSupport.GetConnectionString();
         var store = new AzureCatalogueReconciliationStore(
-            AzureStorageTestSupport.CreateBlobServiceClient(connectionString),
-            AzureStorageTestSupport.CreateTableServiceClient(connectionString),
+            AzureStorageTestSupport.CreateBlobServiceClient(AzureStorageTestSupport.GetBlobsConnectionString()),
+            AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetTablesConnectionString()),
             options);
 
         var run = new CatalogueReconciliationRun(

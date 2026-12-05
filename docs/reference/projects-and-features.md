@@ -10,6 +10,7 @@
 | `src/BillDrift.Web/` | Blazor operator UI |
 | `tests/` | xUnit v3 test projects |
 | `tests/fixtures/` | Sample PDFs, CSVs, and JSON for ingestion and reconciliation tests |
+| `tests/BillDrift.Infrastructure.Tests/Storage/` | AppHost-backed Azure storage integration harness (`AspireStorageTestHost`, `AzureStorageTestSupport`) |
 
 ## Implemented capability map
 
@@ -37,7 +38,7 @@ Manual validation uses fixtures under `tests/fixtures/` and the steps in [run th
 | `plan/LABEL_STRATEGY.md` | GitHub label conventions |
 | `plan/RELEASE.md` | Release mechanics when tagging begins |
 | `adr/` | Binding architectural decisions |
-| `.github/workflows/ci.yml` | CI build, format, test (Azurite for storage tests) |
+| `.github/workflows/ci.yml` | CI build, format, test (Docker for AppHost storage integration tests) |
 
 ## Scripts
 

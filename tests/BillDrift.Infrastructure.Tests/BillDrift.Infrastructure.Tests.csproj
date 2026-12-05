@@ -9,6 +9,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Aspire.Azure.Data.Tables" />
+    <PackageReference Include="Aspire.Azure.Storage.Blobs" />
+    <PackageReference Include="Aspire.Hosting.Testing" />
     <PackageReference Include="coverlet.collector" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="PdfPig" />
@@ -18,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\BillDrift.Infrastructure\BillDrift.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\BillDrift.AppHost\BillDrift.AppHost.csproj" />
   </ItemGroup>
 
   <ItemGroup>

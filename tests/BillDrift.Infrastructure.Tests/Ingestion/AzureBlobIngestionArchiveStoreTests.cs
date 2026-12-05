@@ -15,7 +15,7 @@ public sealed class AzureBlobIngestionArchiveStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Blob_round_trip_persists_manifest_last()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var store = CreateStore($"ingestionblob{Guid.NewGuid():N}");
         var ingestionId = Guid.NewGuid();
@@ -53,7 +53,7 @@ public sealed class AzureBlobIngestionArchiveStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Retail_pricing_blob_round_trip_persists_and_reloads_all_payloads()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var store = CreateStore($"retailblob{Guid.NewGuid():N}");
         var ingestionId = Guid.NewGuid();
@@ -102,7 +102,7 @@ public sealed class AzureBlobIngestionArchiveStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task Retail_pricing_manifest_source_path_matches_uploaded_blob_when_filename_absent()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var containerName = $"retailblob{Guid.NewGuid():N}";
         var store = CreateStore(containerName);

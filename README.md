@@ -43,6 +43,8 @@ dotnet build BillDrift.slnx
 dotnet test BillDrift.slnx --no-build
 ```
 
+Storage integration tests need Docker; without it they skip locally but must pass in CI (see [local development](docs/how-to/local-development.md)).
+
 Run the distributed app:
 
 ```bash

@@ -12,10 +12,10 @@ public sealed class AzureTableItemClassificationStoreTests
     [Trait("Category", AzureStorageTestSupport.IntegrationTrait)]
     public async Task SaveOverrideAsync_RoundTripsOverride()
     {
-        AzureStorageTestSupport.EnsureAvailableOrSkip();
+        await AzureStorageTestSupport.EnsureAvailableOrSkipAsync(TestContext.Current.CancellationToken);
 
         var cancellationToken = TestContext.Current.CancellationToken;
-        var tableServiceClient = AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetConnectionString());
+        var tableServiceClient = AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetTablesConnectionString());
         var options = Options.Create(new ClassificationStorageOptions { TableName = $"itemclassifications{Guid.NewGuid():N}" });
         var store = new AzureTableItemClassificationStore(tableServiceClient, options);
 
