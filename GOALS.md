@@ -150,10 +150,8 @@ not commitments for v1.0.
 ### Advanced Catalogue Management
 
 - Multiple price lists and pricing strategies.
-- Multiple currencies.
-- Supplier-specific product mappings.
+- Multiple currencies, currency conversion, and scheduled pricing workflows. C1 may still store currency, unit of measure, billing frequency, commitment term, and an effective interval on a price; see [ROADMAP.md](ROADMAP.md).
 - Product variants, bundles and related products.
-- Effective dates and scheduled pricing changes.
 - Catalogue change history and audit trails.
 - More sophisticated approval workflows.
 
@@ -266,3 +264,4 @@ Product governance stays in this file, [SCOPE.md](SCOPE.md), [ROADMAP.md](ROADMA
 | 5 December 2026 | G4 and kill criteria | Align with export-only approval boundary (ADR-0005) for retained BillDrift workflows |
 | 5 December 2026 | Product direction (interim) | Spec Kit unlinked; ADRs as architecture index |
 | 5 December 2026 | Repositioned as CatalogCore | Establish centralised product catalogue management as the primary purpose, with integrations and reconciliation as supporting capabilities |
+| 5 December 2026 | Pricing future list | Supplier-specific mappings are v1 (G4). Multiple currencies and scheduled pricing workflows stay future; C1 may still store currency, unit, term, and an effective interval |
