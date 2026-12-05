@@ -58,7 +58,7 @@ If there is no diff, say so in one sentence and stop.
 4. When unsure whether something is a real issue, investigate (read callers, run targeted tests) before reporting.
 5. Report only issues you would expect a senior engineer to raise during a real pull request review.
 
-Meaningful changes should pass the build/test commands in [AGENTS.md](../../../AGENTS.md) against `BillDrift.slnx`. Use that when judging whether a finding blocks approval.
+Meaningful changes should pass the build/test commands in [AGENTS.md](../../../AGENTS.md) against `CatalogCore.slnx`. Use that when judging whether a finding blocks approval.
 
 ## Output
 

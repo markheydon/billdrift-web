@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in BillDrift.
+Thanks for your interest in CatalogCore.
 
 Read [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), [VERSIONING.md](VERSIONING.md), and [AGENTS.md](AGENTS.md).
 
@@ -8,13 +8,13 @@ Extended contributor guides: [docs/README.md](docs/README.md) (local development
 
 ## Build and test
 
-From the repository root. Most tests run without Azure; storage integration tests need Docker so `Aspire.Hosting.Testing` can start the AppHost emulator modelled in `AppHost.cs`. For manual UI validation, run BillDrift AppHost directly:
+From the repository root. Most tests run without Azure; storage integration tests need Docker so `Aspire.Hosting.Testing` can start the AppHost emulator modelled in `AppHost.cs`. For manual UI validation, run CatalogCore AppHost directly:
 
 ```bash
-dotnet restore BillDrift.slnx
-dotnet format BillDrift.slnx --verify-no-changes
-dotnet build BillDrift.slnx --no-restore
-dotnet test BillDrift.slnx --no-build
+dotnet restore CatalogCore.slnx
+dotnet format CatalogCore.slnx --verify-no-changes
+dotnet build CatalogCore.slnx --no-restore
+dotnet test CatalogCore.slnx --no-build
 ```
 
 Before large documentation edits, run `bash scripts/verify-no-em-dash.sh` when you are preparing a PR.

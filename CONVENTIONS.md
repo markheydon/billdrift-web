@@ -2,7 +2,7 @@
 
 # Conventions
 
-**Project:** BillDrift
+**Project:** CatalogCore
 **Last updated:** 5 December 2026
 
 When in doubt, follow this file. Significant architecture changes need an ADR ([adr/README.md](adr/README.md)).
@@ -13,19 +13,19 @@ When in doubt, follow this file. Significant architecture changes need an ADR ([
 
 ```
 src/
-├── BillDrift.Domain/
-├── BillDrift.Application/
-├── BillDrift.Infrastructure/
-├── BillDrift.Api/
-├── BillDrift.Web/
-├── BillDrift.ServiceDefaults/
-└── BillDrift.AppHost/
+├── CatalogCore.Domain/
+├── CatalogCore.Application/
+├── CatalogCore.Infrastructure/
+├── CatalogCore.Api/
+├── CatalogCore.Web/
+├── CatalogCore.ServiceDefaults/
+└── CatalogCore.AppHost/
 
 tests/
-├── BillDrift.Domain.Tests/
-├── BillDrift.Application.Tests/
-├── BillDrift.Infrastructure.Tests/
-└── BillDrift.Api.Tests/
+├── CatalogCore.Domain.Tests/
+├── CatalogCore.Application.Tests/
+├── CatalogCore.Infrastructure.Tests/
+└── CatalogCore.Api.Tests/
 
 adr/            # Architectural decision records
 ```
@@ -54,7 +54,7 @@ adr/            # Architectural decision records
 - **xUnit v3** with Microsoft.Testing.Platform.
 - **NSubstitute** when mocks are required.
 - **Built-in `Assert` only** - no FluentAssertions, Shouldly, Moq, NUnit, or MSTest.
-- Prove billing behaviour with unit tests and fixture integration tests. Storage integration tests start the BillDrift AppHost emulator via `Aspire.Hosting.Testing` (Docker required); local manual work uses the same model through `RunAsEmulator()` when you run the distributed app.
+- Prove billing behaviour with unit tests and fixture integration tests. Storage integration tests start the CatalogCore AppHost emulator via `Aspire.Hosting.Testing` (Docker required); local manual work uses the same model through `RunAsEmulator()` when you run the distributed app.
 - Do **not** add Playwright, browser E2E projects, or the `playwright-cli` skill.
 - Do not unit-test Aspire AppHost resource modelling or orchestration.
 - Test methods: describe business outcomes; `Method_State_Expected` or narrative names are acceptable.

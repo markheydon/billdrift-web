@@ -14,7 +14,7 @@ Follow the **Testing** section in `CONVENTIONS.md`. Repository assert, mock, and
 - Do not use the `writing-mstest-tests` plugin skill (MSTest is not used here).
 - Do not add Playwright, a `playwright-cli` skill, or browser E2E projects; prove behaviour with unit and fixture integration tests. Manual or in-editor browser checks only when needed.
 - Do not unit-test Aspire AppHost resource modelling or orchestration.
-- Azure storage integration tests in `BillDrift.Infrastructure.Tests` use `Aspire.Hosting.Testing` and Category `Integration`; see `CONVENTIONS.md` (Testing) and [solution-architecture.md](../../docs/explanation/solution-architecture.md).
+- Azure storage integration tests in `CatalogCore.Infrastructure.Tests` use `Aspire.Hosting.Testing` and Category `Integration`; see `CONVENTIONS.md` (Testing) and [solution-architecture.md](../../docs/explanation/solution-architecture.md).
 
 ## Skills
 

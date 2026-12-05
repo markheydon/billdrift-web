@@ -43,8 +43,8 @@ Repeat this cycle until converge reports **converged** (no new tasks appended) o
 3. **Verify**  -  From the repo root, run per [AGENTS.md](../../AGENTS.md):
 
    ```shell
-   dotnet build BillDrift.slnx -c Release --no-restore
-   dotnet test BillDrift.slnx -c Release --no-build
+   dotnet build CatalogCore.slnx -c Release --no-restore
+   dotnet test CatalogCore.slnx -c Release --no-build
    ```
 
    Fix failures before the next converge loop.

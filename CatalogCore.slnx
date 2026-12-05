@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="src/CatalogCore.Api/CatalogCore.Api.csproj" />
+  <Project Path="src/CatalogCore.AppHost/CatalogCore.AppHost.csproj" />
+  <Project Path="src/CatalogCore.Application/CatalogCore.Application.csproj" />
+  <Project Path="src/CatalogCore.Domain/CatalogCore.Domain.csproj" />
+  <Project Path="src/CatalogCore.Infrastructure/CatalogCore.Infrastructure.csproj" />
+  <Project Path="src/CatalogCore.ServiceDefaults/CatalogCore.ServiceDefaults.csproj" />
+  <Project Path="src/CatalogCore.Web/CatalogCore.Web.csproj" />
+  <Project Path="tests/CatalogCore.Application.Tests/CatalogCore.Application.Tests.csproj" />
+  <Project Path="tests/CatalogCore.Domain.Tests/CatalogCore.Domain.Tests.csproj" />
+  <Project Path="tests/CatalogCore.Infrastructure.Tests/CatalogCore.Infrastructure.Tests.csproj" />
+  <Project Path="tests/CatalogCore.Api.Tests/CatalogCore.Api.Tests.csproj" />
+</Solution>

@@ -50,8 +50,8 @@ Read and follow [.cursor/skills/speckit-implement/SKILL.md](../skills/speckit-im
 3. After meaningful batches of work (and before declaring done), from the repo root run per [AGENTS.md](../../AGENTS.md):
 
    ```shell
-   dotnet build BillDrift.slnx -c Release --no-restore
-   dotnet test BillDrift.slnx -c Release --no-build
+   dotnet build CatalogCore.slnx -c Release --no-restore
+   dotnet test CatalogCore.slnx -c Release --no-build
    ```
 
    Fix failures before continuing or opening/updating a PR.

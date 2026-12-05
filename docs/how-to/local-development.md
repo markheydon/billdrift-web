@@ -2,7 +2,7 @@
 
 ## When to use this guide
 
-You want to clone BillDrift, compile the solution, and run tests before changing code or opening a pull request.
+You want to clone CatalogCore, compile the solution, and run tests before changing code or opening a pull request.
 
 ## Prerequisites
 
@@ -15,9 +15,9 @@ You want to clone BillDrift, compile the solution, and run tests before changing
 ### 1. Clone and restore
 
 ```bash
-git clone https://github.com/markheydon/billdrift-web.git
-cd billdrift-web
-dotnet restore BillDrift.slnx
+git clone https://github.com/markheydon/catalog-core.git
+cd catalog-core
+dotnet restore CatalogCore.slnx
 ```
 
 ### 2. Dev Container (recommended)
@@ -29,28 +29,28 @@ Contributors and agents should read [GOALS.md](../../GOALS.md), [SCOPE.md](../..
 ### 3. Build
 
 ```bash
-dotnet build BillDrift.slnx
+dotnet build CatalogCore.slnx
 ```
 
 ### 4. Run tests
 
-Most tests do not need Azure. Storage-focused integration tests (Category `Integration` in `BillDrift.Infrastructure.Tests`) start the BillDrift AppHost emulator through `Aspire.Hosting.Testing` and need a working Docker daemon.
+Most tests do not need Azure. Storage-focused integration tests (Category `Integration` in `CatalogCore.Infrastructure.Tests`) start the CatalogCore AppHost emulator through `Aspire.Hosting.Testing` and need a working Docker daemon.
 
 From the repository root:
 
 ```bash
-dotnet test BillDrift.slnx --no-build
+dotnet test CatalogCore.slnx --no-build
 ```
 
 Without Docker, those tests **skip** locally. In CI (`CI=true` on the GitHub-hosted `ubuntu-latest` runner, which provides Docker), they **fail** if the test host cannot start. The workflow is [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml); harness details are in [solution architecture](../explanation/solution-architecture.md).
 
-When developing with Aspire, running the AppHost also models Azure Storage via the emulator configured in [AppHost.cs](../../src/BillDrift.AppHost/AppHost.cs). That path is sufficient for manual UI work; storage integration tests use the same AppHost model automatically.
+When developing with Aspire, running the AppHost also models Azure Storage via the emulator configured in [AppHost.cs](../../src/CatalogCore.AppHost/AppHost.cs). That path is sufficient for manual UI work; storage integration tests use the same AppHost model automatically.
 
 ### 5. Formatting and doc checks before a PR
 
 ```bash
 bash scripts/verify-no-em-dash.sh
-dotnet format BillDrift.slnx --verify-no-changes
+dotnet format CatalogCore.slnx --verify-no-changes
 ```
 
 Full merge checklist: [CONTRIBUTING.md](../../CONTRIBUTING.md) and [plan/PULL_REQUEST_POLICY.md](../../plan/PULL_REQUEST_POLICY.md).

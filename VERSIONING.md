@@ -1,9 +1,9 @@
 # Versioning
 
-**Project:** BillDrift
+**Project:** CatalogCore
 **Last updated:** 5 December 2026
 
-BillDrift is pre-release. Version numbers will follow [Semantic Versioning](https://semver.org/) once tagged releases begin.
+CatalogCore is pre-release. Version numbers will follow [Semantic Versioning](https://semver.org/) once tagged releases begin.
 
 Until then:
 

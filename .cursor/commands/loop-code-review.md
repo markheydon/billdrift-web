@@ -10,9 +10,9 @@ Repeat this cycle until the review is clear of actionable findings:
 
    ```bash
    bash scripts/verify-no-em-dash.sh
-   dotnet format BillDrift.slnx --verify-no-changes
-   dotnet build BillDrift.slnx -c Release --no-restore
-   dotnet test BillDrift.slnx -c Release --no-build
+   dotnet format CatalogCore.slnx --verify-no-changes
+   dotnet build CatalogCore.slnx -c Release --no-restore
+   dotnet test CatalogCore.slnx -c Release --no-build
    ```
 
    Fix any failures before the next loop.

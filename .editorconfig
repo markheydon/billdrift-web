@@ -280,13 +280,13 @@ dotnet_diagnostic.CA1848.severity = suggestion
 #         Enforced as error on Domain, Application, and Infrastructure (see CONVENTIONS.md)
 dotnet_diagnostic.CS1591.severity = none
 
-[src/BillDrift.Domain/**/*.cs]
+[src/CatalogCore.Domain/**/*.cs]
 dotnet_diagnostic.CS1591.severity = error
 
-[src/BillDrift.Application/**/*.cs]
+[src/CatalogCore.Application/**/*.cs]
 dotnet_diagnostic.CS1591.severity = error
 
-[src/BillDrift.Infrastructure/**/*.cs]
+[src/CatalogCore.Infrastructure/**/*.cs]
 dotnet_diagnostic.CS1591.severity = error
 
 # ──────────────────────────────────────
