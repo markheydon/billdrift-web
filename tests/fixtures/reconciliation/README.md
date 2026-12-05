@@ -5,7 +5,7 @@ Sanitized test data for the billing reconciliation engine (`004-reconciliation-e
 ## Policy
 
 - All customer IDs, Stripe IDs, and product names are synthetic  -  no production data.
-- Fixtures map to validation scenarios in `specs/004-reconciliation-engine/quickstart.md`.
+- Fixtures back engine and determinism tests; behaviour is defined in [ADR-0003](../../../adr/adr-0003-reconciliation-engine-pipeline.md).
 
 ## Fixture Files
 

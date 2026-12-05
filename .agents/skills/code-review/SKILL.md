@@ -39,8 +39,6 @@ If there is no diff, say so in one sentence and stop.
 5. Code that is unnecessarily complex.
 6. Areas where maintainability or testability will suffer - including missing or inadequate tests when **behaviour** changed (not for unimplemented features).
 
-When the repo uses Spec Kit, also ground security and scope in `.specify/memory/constitution.md` when present.
-
 ## Do not comment on
 
 - Formatting issues (CI and `dotnet format` own formatting).

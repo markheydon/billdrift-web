@@ -35,8 +35,8 @@ Stripe subscriptions drift from supplier billing. Microsoft 365 resellers using 
 
 Published guides under [`docs/`](docs/README.md) serve:
 
-- **Contributors** - local build, test, Aspire run, and navigation of `specs/` and `src/`.
-- **Operators** (pre-release) - how to run the UI and what reconciliation and approval mean; detailed validation lives in feature quickstarts (for example `specs/013-v1-mvp-ui/quickstart.md`).
+- **Contributors** - local build, test, Aspire run, and navigation of `src/`, `tests/`, and `adr/`.
+- **Operators** (pre-release) - how to run the UI and what reconciliation and approval mean; see [docs/how-to/run-the-application.md](docs/how-to/run-the-application.md) and [ADR-0005](adr/adr-0005-approval-exports-changesets-only.md).
 
 Product governance stays in this file, [SCOPE.md](SCOPE.md), and [CONVENTIONS.md](CONVENTIONS.md). GitHub Pages is not configured yet; `docs/` is the canonical doc tree in git.
 

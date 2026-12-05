@@ -1,6 +1,6 @@
 # Approval Workflow Fixtures
 
-Maps fixture files to `quickstart.md` validation scenarios.
+Maps fixture files to approval tests in `tests/BillDrift.Application.Tests/Approval/` ([ADR-0005](../../../adr/adr-0005-approval-exports-changesets-only.md)).
 
 | Fixture | Scenario |
 |---------|----------|

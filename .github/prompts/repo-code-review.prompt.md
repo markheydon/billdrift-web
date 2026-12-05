@@ -14,8 +14,7 @@ Review the codebase as if you are reviewing a pull request from another experien
 Focus only on issues that would influence your decision to approve or reject the pull request.
 
 Context:
-- This project is being developed using Spec Kit.
-- The current task list provides useful context for understanding the intent of the changes being reviewed.
+- Ground scope and safety in `GOALS.md`, `SCOPE.md`, `CONVENTIONS.md`, and accepted ADRs under `adr/`.
 - The solution is based on .NET 10, C# 14, ASP.NET Core, .NET Aspire and server-side Blazor using Fluent UI.
 
 Focus on finding:

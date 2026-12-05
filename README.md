@@ -22,6 +22,8 @@ Microsoft 365 resellers and MSPs who bill via Stripe can ingest both sides, reco
 
 Scope detail: [SCOPE.md](SCOPE.md). Product goals: [GOALS.md](GOALS.md).
 
+A broader product direction change and rename to **CatalogCore** are planned; this repository still reflects the BillDrift implementation until that work lands.
+
 ## Documentation
 
 | Reader | Start here |
@@ -51,4 +53,4 @@ Agents and maintainers: [AGENTS.md](AGENTS.md), [CONVENTIONS.md](CONVENTIONS.md)
 
 ## Status and roadmap
 
-BillDrift is **pre-release** (see [VERSIONING.md](VERSIONING.md)). Core ingestion, reconciliation, approval, run history, and operator UI work is tracked in [`specs/`](specs/) and on the [GitHub roadmap](https://github.com/users/markheydon/projects/11/views/1).
+BillDrift is **pre-release** (see [VERSIONING.md](VERSIONING.md)). Architectural decisions are in [`adr/`](adr/README.md). Delivery tracking: [GitHub roadmap](https://github.com/users/markheydon/projects/11/views/1).

@@ -1,6 +1,6 @@
 # Classification Test Fixtures
 
-Maps JSON fixtures under this directory to `quickstart.md` validation scenarios.
+Maps JSON fixtures under this directory to `ClassificationRuleEngine` tests in `tests/BillDrift.Application.Tests/Classification/`.
 
 | Fixture | Scenario | Expected |
 |---------|----------|----------|

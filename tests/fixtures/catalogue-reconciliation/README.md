@@ -1,6 +1,6 @@
 # Catalogue Reconciliation Fixtures
 
-JSON scenario descriptors for `CatalogueReconciliationEngineTests` per `specs/011-stripe-catalogue-reconciliation/quickstart.md`.
+JSON scenario descriptors for `CatalogueReconciliationEngineTests` per [ADR-0007](../../../adr/adr-0007-catalogue-reconciliation-price-replacement.md).
 
 Each `catalogue-*.json` file names a scenario resolved by `CatalogueInputsFixtureLoader` in `tests/BillDrift.Application.Tests/CatalogueReconciliation/`. Input data is built programmatically via `CatalogueReconciliationTestDataBuilder` (same pattern as reconciliation engine fixtures).
 

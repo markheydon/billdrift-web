@@ -1,6 +1,6 @@
 # BillDrift documentation
 
-**Audience:** People who run, integrate with, or contribute to BillDrift in this repository. Operator UI copy and validation scenarios also live under [`specs/`](../specs/) (Spec Kit features).
+**Audience:** People who run, integrate with, or contribute to BillDrift in this repository. Validation scenarios are exercised through the operator UI (see [run the application](how-to/run-the-application.md)) and tests under `tests/fixtures/`.
 
 **Status:** Pre-release. Behaviour and scope follow [GOALS.md](../GOALS.md) and [SCOPE.md](../SCOPE.md). The product is an independent, unofficial tool and is not affiliated with Giacom or Stripe.
 
@@ -12,7 +12,7 @@
 | How-to | [Run the application locally](how-to/run-the-application.md) | Start the Aspire app and open the operator UI |
 | Explanation | [Reconciliation workflow](explanation/reconciliation-workflow.md) | Understand ingestion, matching, approval, and safety gates |
 | Explanation | [Solution architecture](explanation/solution-architecture.md) | See how projects and Azure storage fit together |
-| Reference | [Projects and features](reference/projects-and-features.md) | Navigate `src/`, `tests/`, and Spec Kit folders |
+| Reference | [Projects and features](reference/projects-and-features.md) | Navigate `src/`, `tests/`, and ADRs |
 
 ## Governance and contribution
 

@@ -11,27 +11,23 @@
 | `tests/` | xUnit v3 test projects |
 | `tests/fixtures/` | Sample PDFs, CSVs, and JSON for ingestion and reconciliation tests |
 
-## Spec Kit features (numbered)
+## Implemented capability map
 
-Each folder under `specs/` holds `spec.md`, `plan.md`, `tasks.md`, and `contracts/` for that capability.
-
-| ID | Folder | Topic |
+| Area | Primary locations | ADR |
 | --- | --- | --- |
-| 001 | `specs/001-billing-domain-model/` | Shared billing domain model |
-| 002 | `specs/002-giacom-pdf-ingestion/` | Giacom billing PDF ingestion |
-| 003 | `specs/003-stripe-csv-ingestion/` | Stripe subscription CSV ingestion |
-| 004 | `specs/004-reconciliation-engine/` | Deterministic reconciliation engine |
-| 005 | `specs/005-reconciliation-exceptions/` | Exception surfacing and suppression |
-| 006 | `specs/006-reconciliation-classification/` | Item classification pipeline |
-| 007 | `specs/007-reconciliation-approval-workflow/` | Human approval and changeset export |
-| 008 | `specs/008-reconciliation-run-history/` | Run history and comparison |
-| 009 | `specs/009-giacom-subscription-csv/` | Giacom subscription management CSV |
-| 010 | `specs/010-retail-pricing-ingestion/` | Retail pricing CSV ingestion |
-| 011 | `specs/011-stripe-catalogue-reconciliation/` | Earlier catalogue reconciliation pass (see 012 for authoritative contracts) |
-| 012 | `specs/012-stripe-catalogue-reconciliation/` | Stripe catalogue reconciliation (authoritative spec track) |
-| 013 | `specs/013-v1-mvp-ui/` | V1 operator UI and API enablement |
+| Domain model | `src/BillDrift.Domain/` | [ADR-0001](../../adr/adr-0001-pure-domain-library.md) |
+| Ingestion parsers and archives | `src/BillDrift.Infrastructure/Import/`, `.../Ingestion/` | [ADR-0002](../../adr/adr-0002-azure-blob-and-table-persistence.md) |
+| Reconciliation engine | `src/BillDrift.Application/Reconciliation/` | [ADR-0003](../../adr/adr-0003-reconciliation-engine-pipeline.md) |
+| Exception surfacing | `src/BillDrift.Application/Reconciliation/ExceptionSurfacing/` | [ADR-0004](../../adr/adr-0004-exception-surfacing-separate-from-mismatches.md) |
+| Classification | `src/BillDrift.Application/Classification/` | (see tests and API endpoints) |
+| Approval and export | `src/BillDrift.Application/Approval/`, `.../Infrastructure/Approval/` | [ADR-0005](../../adr/adr-0005-approval-exports-changesets-only.md) |
+| Run history | `src/BillDrift.Application/History/`, `.../Infrastructure/History/` | [ADR-0006](../../adr/adr-0006-immutable-run-archives.md) |
+| Catalogue reconciliation | `src/BillDrift.Application/CatalogueReconciliation/` | [ADR-0007](../../adr/adr-0007-catalogue-reconciliation-price-replacement.md) |
+| Orchestration | `src/BillDrift.Application/Reconciliation/ReconciliationOrchestrationService.cs` | ADR-0003, ADR-0004 |
+| HTTP surface | `src/BillDrift.Api/` | [run the application](../how-to/run-the-application.md) |
+| Operator UI | `src/BillDrift.Web/Pages/`, `Services/*ApiClient.cs` | [Fluent UI skill](../../.cursor/skills/fluentui-blazor-usage/) |
 
-Operator UI validation: `specs/013-v1-mvp-ui/quickstart.md`.
+Manual validation uses fixtures under `tests/fixtures/` and the steps in [run the application](../how-to/run-the-application.md).
 
 ## Planning and process
 
@@ -40,6 +36,7 @@ Operator UI validation: `specs/013-v1-mvp-ui/quickstart.md`.
 | `plan/PULL_REQUEST_POLICY.md` | PR requirements |
 | `plan/LABEL_STRATEGY.md` | GitHub label conventions |
 | `plan/RELEASE.md` | Release mechanics when tagging begins |
+| `adr/` | Binding architectural decisions |
 | `.github/workflows/ci.yml` | CI build, format, test (Azurite for storage tests) |
 
 ## Scripts

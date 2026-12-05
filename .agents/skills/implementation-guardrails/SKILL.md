@@ -16,7 +16,7 @@ Complements [code-review](../code-review/SKILL.md) (pre-merge review).
 
 ## Instructions
 
-1. **Read constraints** - `AGENTS.md`, `CONVENTIONS.md`, `GOALS.md`, `SCOPE.md`, `adr/`, `global.json`, `Directory.Build.props`, `Directory.Packages.props`, `.editorconfig`, CI workflows; Spec Kit `specs/` or constitution when present.
+1. **Read constraints** - `AGENTS.md`, `CONVENTIONS.md`, `GOALS.md`, `SCOPE.md`, `adr/`, `global.json`, `Directory.Build.props`, `Directory.Packages.props`, `.editorconfig`, CI workflows.
 2. **Place work correctly** - confirm ownership, dependency direction, and the smallest home for the change before adding surface area.
 3. **Proportionality gate** - before new projects, layers, or interfaces, answer the seven questions in [references/implementation-depth.md](references/implementation-depth.md). See red flags in [references/checklists.md](references/checklists.md).
 4. **Root cause** - no forbidden suppressions or test weakening; see [references/implementation-depth.md](references/implementation-depth.md) and [references/checklists.md#diagnostic-integrity](references/checklists.md#diagnostic-integrity).

@@ -277,7 +277,7 @@ dotnet_diagnostic.CA1062.severity = none
 dotnet_diagnostic.CA1848.severity = suggestion
 
 # CS1591: Missing XML comment for publicly visible type or member
-#         Enforced as error on Domain, Application, and Infrastructure (constitution Principle I)
+#         Enforced as error on Domain, Application, and Infrastructure (see CONVENTIONS.md)
 dotnet_diagnostic.CS1591.severity = none
 
 [src/BillDrift.Domain/**/*.cs]

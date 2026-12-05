@@ -1,6 +1,6 @@
 # Run History Test Fixtures
 
-Maps fixture files to `specs/008-reconciliation-run-history/quickstart.md` validation scenarios.
+Maps fixture files to run history and archive tests per [ADR-0006](../../../adr/adr-0006-immutable-run-archives.md) (`RunArchiveService` tests under `tests/BillDrift.Application.Tests/History/`).
 
 | Fixture | Scenario |
 |---------|----------|

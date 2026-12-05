@@ -1,10 +1,10 @@
 # Exception Surfacing Fixtures
 
-Metadata stubs for exception surfacing integration tests. Actual input data is built programmatically via `ExceptionSurfacingTestDataBuilder` and chained through `ExceptionSurfacingTestBuilder` (engine execute → surfacing).
+Metadata stubs for exception surfacing integration tests ([ADR-0004](../../../adr/adr-0004-exception-surfacing-separate-from-mismatches.md)). Actual input data is built programmatically via `ExceptionSurfacingTestDataBuilder` and chained through `ExceptionSurfacingTestBuilder` (engine execute → surfacing).
 
 ## Scenarios
 
-| Fixture | quickstart.md | Builder method | Validates |
+| Fixture | Scenario | Builder method | Validates |
 |---------|---------------|----------------|-----------|
 | `mixed-three-customers.json` | Scenario 1 | `MixedThreeCustomers` | Customer group ordering, summary counts |
 | `suppression-mapping-root-cause.json` | Scenario 3 | `SuppressionMappingRootCause` | SR-1 mapping suppression |
@@ -23,7 +23,7 @@ var builder = new ExceptionSurfacingTestBuilder();
 var vm = builder.SurfaceScenario("mixed-three-customers");
 ```
 
-## Coverage map (quickstart.md)
+## Coverage map (test projects)
 
 - Scenario 1: `OrderingTests`, `ExceptionSurfacingServiceTests`
 - Scenario 2: `EvidenceBuilderTests` (quantity-mismatch)
