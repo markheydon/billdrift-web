@@ -28,9 +28,12 @@ internal static class AspireStorageTestHost
             throw new InvalidOperationException("Aspire storage test host failed to start.", _startupFailure);
         }
 
-        await Gate.WaitAsync(cancellationToken).ConfigureAwait(false);
+        var gateEntered = false;
         try
         {
+            await Gate.WaitAsync(cancellationToken).ConfigureAwait(false);
+            gateEntered = true;
+
             if (_blobsConnectionString is not null && _tablesConnectionString is not null)
             {
                 return;
@@ -60,12 +63,12 @@ internal static class AspireStorageTestHost
                     .WaitForResourceHealthyAsync("tables", timeoutSource.Token)
                     .ConfigureAwait(false);
 
-                _blobsConnectionString = await app
-                    .GetConnectionStringAsync("blobs", timeoutSource.Token)
-                    .ConfigureAwait(false);
-                _tablesConnectionString = await app
-                    .GetConnectionStringAsync("tables", timeoutSource.Token)
-                    .ConfigureAwait(false);
+                _blobsConnectionString = RequireConnectionString(
+                    await app.GetConnectionStringAsync("blobs", timeoutSource.Token).ConfigureAwait(false),
+                    "blobs");
+                _tablesConnectionString = RequireConnectionString(
+                    await app.GetConnectionStringAsync("tables", timeoutSource.Token).ConfigureAwait(false),
+                    "tables");
                 _app = app;
                 app = null;
             }
@@ -84,9 +87,18 @@ internal static class AspireStorageTestHost
         }
         finally
         {
-            Gate.Release();
+            if (gateEntered)
+            {
+                Gate.Release();
+            }
         }
     }
+
+    private static string RequireConnectionString(string? connectionString, string resourceName) =>
+        string.IsNullOrEmpty(connectionString)
+            ? throw new InvalidOperationException(
+                $"Aspire test host did not return a connection string for resource '{resourceName}'.")
+            : connectionString;
 
     public static string GetBlobsConnectionString() =>
         _blobsConnectionString
