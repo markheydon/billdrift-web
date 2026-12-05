@@ -45,7 +45,9 @@ internal static class AspireStorageTestHost
             }
 
             var appHost = await DistributedApplicationTestingBuilder
-                .CreateAsync<Projects.BillDrift_AppHost>(["UseVolumes=false"], cancellationToken)
+                .CreateAsync<Projects.BillDrift_AppHost>(
+                    ["UseVolumes=false", "IncludeCompute=false"],
+                    cancellationToken)
                 .ConfigureAwait(false);
 
             DistributedApplication? app = await appHost.BuildAsync(cancellationToken).ConfigureAwait(false);

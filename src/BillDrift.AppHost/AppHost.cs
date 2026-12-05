@@ -22,20 +22,29 @@ storage.AddBlobContainer("ingestion-uploads");
 storage.AddBlobContainer("reconciliation-runs");
 storage.AddBlobContainer("approved-changesets");
 storage.AddBlobContainer("catalogue-reconciliation-runs");
+storage.AddBlobContainer("classification-config");
 
+if (!bool.TryParse(builder.Configuration["IncludeCompute"], out var includeCompute))
+{
+    includeCompute = true;
+}
+
+if (includeCompute)
+{
 #pragma warning disable ASPIREDOTNETPROJECT001
-var api = builder.AddDotnetProject("api", "../BillDrift.Api/BillDrift.Api.csproj")
-    .WithHttpHealthCheck("/health")
-    .WithReference(tables)
-    .WithReference(blobs)
-    .WaitFor(tables)
-    .WaitFor(blobs);
+    var api = builder.AddDotnetProject("api", "../BillDrift.Api/BillDrift.Api.csproj")
+        .WithHttpHealthCheck("/health")
+        .WithReference(tables)
+        .WithReference(blobs)
+        .WaitFor(tables)
+        .WaitFor(blobs);
 
-builder.AddDotnetProject("webfrontend", "../BillDrift.Web/BillDrift.Web.csproj")
-    .WithExternalHttpEndpoints()
-    .WithHttpHealthCheck("/health")
-    .WithReference(api)
-    .WaitFor(api);
+    builder.AddDotnetProject("webfrontend", "../BillDrift.Web/BillDrift.Web.csproj")
+        .WithExternalHttpEndpoints()
+        .WithHttpHealthCheck("/health")
+        .WithReference(api)
+        .WaitFor(api);
 #pragma warning restore ASPIREDOTNETPROJECT001
+}
 
 builder.Build().Run();

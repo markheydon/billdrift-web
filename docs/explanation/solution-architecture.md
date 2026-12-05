@@ -24,9 +24,11 @@ Tests mirror production projects under `tests/` (`Domain`, `Application`, `Infra
 
 [AppHost.cs](../../src/BillDrift.AppHost/AppHost.cs) registers:
 
-- Azure Storage with `RunAsEmulator()` (tables and blobs resources).
+- Azure Storage with `RunAsEmulator()` (tables and blobs resources), plus named blob containers matching infrastructure defaults.
 - **api** project with health check, table and blob references.
 - **webfrontend** with external HTTP, API reference, and `WaitFor(api)`.
+
+Storage integration tests start the same AppHost through `Aspire.Hosting.Testing` with `IncludeCompute=false` so only the emulator resources run.
 
 The Web app resolves the API via Aspire service discovery (for example `https+http://api`), not hard-coded URLs in source.
 
