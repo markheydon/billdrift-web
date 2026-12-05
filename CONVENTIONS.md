@@ -54,7 +54,7 @@ adr/            # Architectural decision records
 - **xUnit v3** with Microsoft.Testing.Platform.
 - **NSubstitute** when mocks are required.
 - **Built-in `Assert` only** - no FluentAssertions, Shouldly, Moq, NUnit, or MSTest.
-- Prove billing behaviour with unit tests and fixture integration tests. Storage integration tests use Azurite (modelled in BillDrift AppHost via `RunAsEmulator()` when running the distributed app; CI starts Azurite via [`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+- Prove billing behaviour with unit tests and fixture integration tests. Storage integration tests start the BillDrift AppHost emulator via `Aspire.Hosting.Testing` (Docker required); local manual work uses the same model through `RunAsEmulator()` when you run the distributed app.
 - Do **not** add Playwright, browser E2E projects, or the `playwright-cli` skill.
 - Do not unit-test Aspire AppHost resource modelling or orchestration.
 - Test methods: describe business outcomes; `Method_State_Expected` or narrative names are acceptable.

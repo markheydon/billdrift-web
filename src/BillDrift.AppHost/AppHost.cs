@@ -1,18 +1,41 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-var storage = builder.AddAzureStorage("storage").RunAsEmulator();
-var tables = storage.AddTables("tables");
-var blobs = storage.AddBlobs("blobs");
+var storage = builder.AddAzureStorage("storage")
+    .RunAsEmulator(azurite =>
+    {
+        if (!bool.TryParse(builder.Configuration["UseVolumes"], out var useVolumes))
+        {
+            useVolumes = true;
+        }
 
-var api = builder.AddProject<Projects.BillDrift_Api>("api")
+        if (useVolumes)
+        {
+            azurite.WithLifetime(ContainerLifetime.Persistent);
+            azurite.WithDataVolume();
+        }
+    });
+
+var blobs = storage.AddBlobs("blobs");
+var tables = storage.AddTables("tables");
+
+storage.AddBlobContainer("ingestion-uploads");
+storage.AddBlobContainer("reconciliation-runs");
+storage.AddBlobContainer("approved-changesets");
+storage.AddBlobContainer("catalogue-reconciliation-runs");
+
+#pragma warning disable ASPIREDOTNETPROJECT001
+var api = builder.AddDotnetProject("api", "../BillDrift.Api/BillDrift.Api.csproj")
     .WithHttpHealthCheck("/health")
     .WithReference(tables)
-    .WithReference(blobs);
+    .WithReference(blobs)
+    .WaitFor(tables)
+    .WaitFor(blobs);
 
-builder.AddProject<Projects.BillDrift_Web>("webfrontend")
+builder.AddDotnetProject("webfrontend", "../BillDrift.Web/BillDrift.Web.csproj")
     .WithExternalHttpEndpoints()
     .WithHttpHealthCheck("/health")
     .WithReference(api)
     .WaitFor(api);
+#pragma warning restore ASPIREDOTNETPROJECT001
 
 builder.Build().Run();

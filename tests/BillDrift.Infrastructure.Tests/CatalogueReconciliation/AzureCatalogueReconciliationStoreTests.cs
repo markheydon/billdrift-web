@@ -19,10 +19,9 @@ public sealed class AzureCatalogueReconciliationStoreTests
             TableName = $"catalogueruns{Guid.NewGuid():N}"
         });
 
-        var connectionString = AzureStorageTestSupport.GetConnectionString();
         var store = new AzureCatalogueReconciliationStore(
-            AzureStorageTestSupport.CreateBlobServiceClient(connectionString),
-            AzureStorageTestSupport.CreateTableServiceClient(connectionString),
+            AzureStorageTestSupport.CreateBlobServiceClient(AzureStorageTestSupport.GetBlobsConnectionString()),
+            AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetTablesConnectionString()),
             options);
 
         var run = new CatalogueReconciliationRun(

@@ -32,7 +32,7 @@ The Web app resolves the API via Aspire service discovery (for example `https+ht
 
 ## Data storage
 
-v1 uses **Azure Blob and Table** storage for ingestion archives, run history, approval workflow, and related indices. There is **no SQL** database in the current architecture. Integration tests may use in-memory stores or Azurite depending on the test project.
+v1 uses **Azure Blob and Table** storage for ingestion archives, run history, approval workflow, and related indices. There is **no SQL** database in the current architecture. Integration tests may use in-memory stores or the AppHost-modelled storage emulator depending on the test project.
 
 Consume storage only through DI-registered clients from Aspire integration packages when running under AppHost (see [AGENTS.md](../../AGENTS.md)).
 

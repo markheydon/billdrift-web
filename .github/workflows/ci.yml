@@ -55,13 +55,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Start Azurite
-        run: |
-          docker run -d --name azurite \
-            -p 10000:10000 -p 10001:10001 -p 10002:10002 \
-            mcr.microsoft.com/azure-storage/azurite:latest \
-            azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --skipApiVersionCheck
-
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v6
         with:

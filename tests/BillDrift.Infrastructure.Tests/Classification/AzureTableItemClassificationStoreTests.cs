@@ -15,7 +15,7 @@ public sealed class AzureTableItemClassificationStoreTests
         AzureStorageTestSupport.EnsureAvailableOrSkip();
 
         var cancellationToken = TestContext.Current.CancellationToken;
-        var tableServiceClient = AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetConnectionString());
+        var tableServiceClient = AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetTablesConnectionString());
         var options = Options.Create(new ClassificationStorageOptions { TableName = $"itemclassifications{Guid.NewGuid():N}" });
         var store = new AzureTableItemClassificationStore(tableServiceClient, options);
 

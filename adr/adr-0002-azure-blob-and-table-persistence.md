@@ -28,6 +28,7 @@ Default resource names (configurable via options types in Infrastructure):
 | Reconciliation run archives | `reconciliation-runs` | `reconciliationrunhistory` |
 | Approval proposals, decisions, export metadata | `approved-changesets` (JSON exports) | `reconciliationapprovals` |
 | Catalogue reconciliation runs | `catalogue-reconciliation-runs` | `cataloguereconciliationruns` |
+| Item classification rows |  | `itemclassifications` |
 
 Run history defaults to a **24-month** retention period (`RunHistoryStorageOptions.DefaultRetentionMonths`). The blob holds the authoritative archive body; the table row indexes the run for query and audit.
 
@@ -61,7 +62,7 @@ Run history defaults to a **24-month** retention period (`RunHistoryStorageOptio
 ## Implementation Notes
 
 - **IMP-001**: See `IngestionStorageOptions`, `RunHistoryStorageOptions`, `ApprovalStorageOptions`, and `CatalogueReconciliationStorageOptions` under `BillDrift.Infrastructure`.
-- **IMP-002**: Integration tests use in-memory stores or Azurite depending on the test project.
+- **IMP-002**: Integration tests use in-memory stores, or start the AppHost emulator via `Aspire.Hosting.Testing`, depending on the test project.
 - **IMP-003**: Any new persisted artefact type should follow the same blob archive plus table index pattern unless an ADR amends this layout.
 
 ## References

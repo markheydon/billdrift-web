@@ -54,7 +54,7 @@ public sealed class AzureTableRunHistoryStoreTests
 
     private static AzureTableRunHistoryStore CreateStore(string tableName)
     {
-        var client = AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetConnectionString());
+        var client = AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetTablesConnectionString());
         return new AzureTableRunHistoryStore(client, Options.Create(new RunHistoryStorageOptions { TableName = tableName }));
     }
 
@@ -147,7 +147,7 @@ public sealed class AzureBlobRunArchiveStoreTests
 
     private static AzureBlobRunArchiveStore CreateStore(string containerName)
     {
-        var client = AzureStorageTestSupport.CreateBlobServiceClient(AzureStorageTestSupport.GetConnectionString());
+        var client = AzureStorageTestSupport.CreateBlobServiceClient(AzureStorageTestSupport.GetBlobsConnectionString());
         return new AzureBlobRunArchiveStore(client, Options.Create(new RunHistoryStorageOptions { BlobContainerName = containerName }));
     }
 }

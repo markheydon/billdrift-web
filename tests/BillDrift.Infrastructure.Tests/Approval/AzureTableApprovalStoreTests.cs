@@ -16,7 +16,7 @@ public sealed class AzureTableApprovalStoreTests
         AzureStorageTestSupport.EnsureAvailableOrSkip();
 
         var cancellationToken = TestContext.Current.CancellationToken;
-        var client = AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetConnectionString());
+        var client = AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetTablesConnectionString());
         var store = new AzureTableApprovalStore(
             client,
             Options.Create(new ApprovalStorageOptions { TableName = $"approvaltest{Guid.NewGuid():N}" }));

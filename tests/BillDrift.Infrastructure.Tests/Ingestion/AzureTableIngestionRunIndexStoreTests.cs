@@ -90,7 +90,7 @@ public sealed class AzureTableIngestionRunIndexStoreTests
 
     private static AzureTableIngestionRunIndexStore CreateStore(string tableName)
     {
-        var tableServiceClient = AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetConnectionString());
+        var tableServiceClient = AzureStorageTestSupport.CreateTableServiceClient(AzureStorageTestSupport.GetTablesConnectionString());
         return new AzureTableIngestionRunIndexStore(
             tableServiceClient,
             Options.Create(new IngestionStorageOptions { TableName = tableName }));

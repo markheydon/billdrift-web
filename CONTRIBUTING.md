@@ -8,7 +8,7 @@ Extended contributor guides: [docs/README.md](docs/README.md) (local development
 
 ## Build and test
 
-From the repository root. Most tests run without Azure; storage integration tests need Azurite (CI starts it in [`.github/workflows/ci.yml`](.github/workflows/ci.yml)). Locally, run BillDrift AppHost for the storage emulator modelled in `AppHost.cs`, or mirror CI's Azurite container when executing those tests explicitly:
+From the repository root. Most tests run without Azure; storage integration tests need Docker so `Aspire.Hosting.Testing` can start the AppHost emulator modelled in `AppHost.cs`. For manual UI validation, run BillDrift AppHost directly:
 
 ```bash
 dotnet restore BillDrift.slnx
