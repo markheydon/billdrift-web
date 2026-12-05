@@ -1,5 +1,7 @@
 # Spec Kit converge loop (after implement)
 
+**Availability:** Runnable only after Spec Kit is re-initialised in this repository (`.specify/`, `specs/<feature>/`, and `.cursor/skills/speckit-*` present). Until then, follow [AGENTS.md](../../AGENTS.md) and use `GOALS.md`, `SCOPE.md`, and `adr/` for product work.
+
 Automate the optional **converge** pass after implementation: compare the codebase to the feature’s `spec.md`, `plan.md`, and `tasks.md`, append any remaining work to `tasks.md`, then implement that work until converge reports clean - or you hit the loop cap.
 
 Honor any extra user message in this chat as `$ARGUMENTS` to the converge skill (scope or focus areas).
@@ -54,7 +56,7 @@ Start the next loop only after steps 2–3 are done (or step 1 reported `converg
 
 ## Stop condition
 
-- **All clear**  -  `/speckit-converge` reports **converged** (no append to `tasks.md`). Summarise what was checked. When all tasks in `tasks.md` are complete, suggest [close-spec-kit-feature.md](./close-spec-kit-feature.md) to mark the increment delivered in `spec.md`, then [loop-code-review.md](./loop-code-review.md) or PR polish if the branch is not merge-ready yet.
+- **All clear**  -  `/speckit-converge` reports **converged** (no append to `tasks.md`). Summarise what was checked. When all tasks in `tasks.md` are complete, mark the increment delivered in `spec.md` per your Spec Kit workflow, then run [loop-code-review.md](./loop-code-review.md) or PR polish if the branch is not merge-ready yet.
 - **Cap**  -  After **6** complete converge cycles (converge → implement when needed → verify), stop. Summarise remaining gaps, what you implemented, and whether another loop is worthwhile or accepting the current state is reasonable.
 
 ## Isolation

@@ -1,5 +1,7 @@
 # Spec Kit implement
 
+**Availability:** Runnable only after Spec Kit is re-initialised in this repository (`.specify/`, `specs/<feature>/`, and `.cursor/skills/speckit-*` present). Until then, follow [AGENTS.md](../../AGENTS.md) and use `GOALS.md`, `SCOPE.md`, and `adr/` for product work.
+
 Run `/speckit-implement` for the active feature with repo-specific branch, parallelism, verification, and PR conventions - so you do not have to repeat the same instructions each time.
 
 Honor any extra user message in this chat as `$ARGUMENTS` to the implement skill (scope, priorities, or constraints).

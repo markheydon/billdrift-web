@@ -4,6 +4,8 @@
 
 **Status:** Pre-release. Behaviour and scope follow [GOALS.md](../GOALS.md) and [SCOPE.md](../SCOPE.md). The product is an independent, unofficial tool and is not affiliated with Giacom or Stripe.
 
+A broader product rename to **CatalogCore** is planned; this tree still documents the BillDrift implementation until that pivot lands ([README.md](../README.md)). Legacy Spec Kit feature folders under `specs/` are not checked in; treat [`adr/`](../adr/README.md) and [projects and features](reference/projects-and-features.md) as the architecture and capability index. Spec Kit may be re-initialised later ([AGENTS.md](../AGENTS.md)).
+
 ## Document map (Diátaxis)
 
 | Type | Document | Reader goal |

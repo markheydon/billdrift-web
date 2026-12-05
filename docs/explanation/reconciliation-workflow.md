@@ -49,7 +49,7 @@ Aligned with [GOALS.md](../../GOALS.md):
 
 - **Determinism:** Reconciliation rules are unit-tested with fixtures; non-deterministic behaviour is a stop-work issue.
 - **Traceability:** Proposed changes should map to rules and field-level diffs.
-- **Human gate:** Approval is required before Stripe write paths; export-only corrective actions are acceptable where API writes are not yet enabled.
+- **Human gate:** Operators must approve proposals before an approved changeset is exported ([ADR-0005](../../adr/adr-0005-approval-exports-changesets-only.md)). This repository does not call payment-provider mutation APIs; applying exports to Stripe stays outside the codebase until scope and an ADR say otherwise.
 - **No implied partnership:** Documentation and UI must not suggest official Giacom or Stripe endorsement.
 
 ## Where behaviour is specified

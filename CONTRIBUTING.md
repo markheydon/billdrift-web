@@ -4,7 +4,7 @@ Thanks for your interest in BillDrift.
 
 Read [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), [VERSIONING.md](VERSIONING.md), and [AGENTS.md](AGENTS.md).
 
-Extended contributor guides: [docs/README.md](docs/README.md) (local development, architecture, feature index).
+Extended contributor guides: [docs/README.md](docs/README.md) (local development, architecture, and the [capability map](docs/reference/projects-and-features.md)).
 
 ## Build and test
 

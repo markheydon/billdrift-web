@@ -35,7 +35,7 @@ A broader product direction change and rename to **CatalogCore** are planned; th
 
 ## Quick start (contributors)
 
-Requires [.NET 10](global.json). Prefer the [Dev Container](.devcontainer/devcontainer.json) for Aspire, Spec Kit, and Azure tooling.
+Requires [.NET 10](global.json). Prefer the [Dev Container](.devcontainer/devcontainer.json) for Aspire, Azure tooling, and the Specify CLI (Spec Kit assets are re-init pending; see [AGENTS.md](AGENTS.md)).
 
 ```bash
 dotnet restore BillDrift.slnx

@@ -31,6 +31,10 @@ Stripe subscriptions drift from supplier billing. Microsoft 365 resellers using 
 
 ---
 
+## Product direction (interim)
+
+A broader rename and pivot toward **CatalogCore** is planned. Until that work lands, goals and code in this repository remain **BillDrift**. Spec Kit feature folders (`specs/`) and constitution assets are not checked in during the pivot; binding product and architecture constraints live in this file, [SCOPE.md](SCOPE.md), and accepted ADRs under [`adr/`](adr/README.md).
+
 ## Documentation audience
 
 Published guides under [`docs/`](docs/README.md) serve:
@@ -67,3 +71,4 @@ Product governance stays in this file, [SCOPE.md](SCOPE.md), and [CONVENTIONS.md
 | 5 December 2026 | Initial product goals | Align repo with OSS template governance |
 | 5 December 2026 | Documentation audience | First `docs/` tree and README alignment |
 | 5 December 2026 | G4 and kill criteria | Align with export-only approval boundary (ADR-0005) |
+| 5 December 2026 | Product direction (interim) | Spec Kit unlinked; ADRs as architecture index |
