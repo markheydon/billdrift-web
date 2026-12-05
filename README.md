@@ -53,4 +53,4 @@ Agents and maintainers: [AGENTS.md](AGENTS.md), [CONVENTIONS.md](CONVENTIONS.md)
 
 ## Status and roadmap
 
-CatalogCore is **pre-release** (see [VERSIONING.md](VERSIONING.md)). Architectural decisions are in [`adr/`](adr/README.md). Feature decomposition for Spec Kit is in [`specs/`](ROADMAP.md).
+CatalogCore is **pre-release** (see [VERSIONING.md](VERSIONING.md)). Architectural decisions are in [`adr/`](adr/README.md). Catalogue v1 decomposition is in [ROADMAP.md](ROADMAP.md) and [`specs/`](specs/).

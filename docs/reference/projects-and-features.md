@@ -1,5 +1,7 @@
 # Projects and features (reference)
 
+Maps **implemented** assemblies and tests. Capability rows below are retained billing and reconciliation unless noted; authoritative catalogue projects will appear as [ROADMAP.md](../../ROADMAP.md) epic C1 lands ([ADR-0009](../../adr/adr-0009-catalogue-first-product-boundary.md)).
+
 ## Solution entry points
 
 | Path | Purpose |

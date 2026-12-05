@@ -1,10 +1,10 @@
 # CatalogCore documentation
 
-**Audience:** People who run, integrate with, or contribute to CatalogCore in this repository. Validation scenarios are exercised through the operator UI (see [run the application](how-to/run-the-application.md)) and tests under `tests/fixtures/`.
+**Audience:** People who run, integrate with, or contribute to CatalogCore in this repository.
 
-**Status:** Pre-release. Behaviour and scope follow [GOALS.md](../GOALS.md) and [SCOPE.md](../SCOPE.md). The product is independent and unofficial; it is not affiliated with Giacom, Stripe, or other platforms.
+**Status:** Pre-release. [GOALS.md](../GOALS.md) and [SCOPE.md](../SCOPE.md) define the catalogue-first v1 direction. The operator UI and fixtures today mainly exercise **retained** Giacom and Stripe reconciliation (see [reconciliation workflow](explanation/reconciliation-workflow.md)); that is not the v1 product boundary ([ADR-0009](../adr/adr-0009-catalogue-first-product-boundary.md)). CatalogCore is independent and unofficial; it is not affiliated with Giacom, Stripe, or other platforms.
 
-Planned v1 work is decomposed in [ROADMAP.md](../ROADMAP.md) and `specs/**/roadmap.md` for Spec Kit. Binding architecture for code that exists today is in [`adr/`](../adr/README.md) and [projects and features](reference/projects-and-features.md). A Spec Kit constitution is not checked in yet; see [AGENTS.md](../AGENTS.md).
+Planned catalogue v1 work is decomposed in [ROADMAP.md](../ROADMAP.md) and `specs/**/roadmap.md` for Spec Kit. Binding architecture for shipped code is in [`adr/`](../adr/README.md) and [projects and features](reference/projects-and-features.md). A Spec Kit constitution is not checked in yet; see [AGENTS.md](../AGENTS.md).
 
 ## Document map (Diátaxis)
 
@@ -12,8 +12,8 @@ Planned v1 work is decomposed in [ROADMAP.md](../ROADMAP.md) and `specs/**/roadm
 | --- | --- | --- |
 | How-to | [Set up local development](how-to/local-development.md) | Build and test on your machine or in the Dev Container |
 | How-to | [Run the application locally](how-to/run-the-application.md) | Start the Aspire app and open the operator UI |
-| Explanation | [Reconciliation workflow](explanation/reconciliation-workflow.md) | Understand retained ingestion, matching, approval, and safety gates |
 | Explanation | [Solution architecture](explanation/solution-architecture.md) | See how projects and Azure storage fit together |
+| Explanation | [Reconciliation workflow](explanation/reconciliation-workflow.md) | Understand **retained** ingestion, matching, approval, and safety gates (not CatalogCore v1 scope) |
 | Reference | [Projects and features](reference/projects-and-features.md) | Navigate `src/`, `tests/`, and ADRs |
 
 ## Governance and contribution

@@ -4,6 +4,8 @@
 
 You want to start the distributed CatalogCore stack (API, Blazor operator UI, Azurite-backed storage) for manual validation or operator workflows.
 
+**What you will see today:** The UI implements **retained** billing ingestion and reconciliation, not the catalogue-first v1 product ([ADR-0009](../../adr/adr-0009-catalogue-first-product-boundary.md), [ROADMAP.md](../../ROADMAP.md)). Use it to validate existing capabilities until authoritative catalogue features land.
+
 ## Prerequisites
 
 - Completed [local development setup](local-development.md) (build succeeds).

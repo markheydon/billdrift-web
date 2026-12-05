@@ -4,6 +4,8 @@
 
 Contributors orienting to the .NET solution layout and runtime topology.
 
+Catalogue-first v1 direction: [ADR-0009](../../adr/adr-0009-catalogue-first-product-boundary.md) and [ROADMAP.md](../../ROADMAP.md). The layout below reflects code that exists today (mostly retained reconciliation and ingestion).
+
 ## Logical layers
 
 CatalogCore follows a modular monolith split across class libraries and deployable projects:
@@ -35,7 +37,7 @@ The Web app resolves the API via Aspire service discovery (for example `https+ht
 
 ## Data storage
 
-v1 uses **Azure Blob and Table** storage for ingestion archives, run history, approval workflow, and related indices. There is **no SQL** database in the current architecture. Integration tests may use in-memory stores or the AppHost-modelled storage emulator depending on the test project.
+The **current** persistence layout uses **Azure Blob and Table** storage for ingestion archives, run history, approval workflow, and related indices. There is **no SQL** database in the architecture today. Authoritative catalogue storage will need its own ADR when implemented ([ADR-0009](../../adr/adr-0009-catalogue-first-product-boundary.md)). Integration tests may use in-memory stores or the AppHost-modelled storage emulator depending on the test project.
 
 Consume storage only through DI-registered clients from Aspire integration packages when running under AppHost (see [AGENTS.md](../../AGENTS.md)).
 
