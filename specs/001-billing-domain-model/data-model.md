@@ -63,7 +63,7 @@ public readonly record struct Money(decimal Amount, CurrencyCode Currency)
 public readonly record struct CurrencyCode(string Value); // ISO 4217, e.g. "GBP"
 ```
 
-**Validation**: `Amount >= 0` for prices; supplier cost lines may allow negative for credits (pro-rated adjustments) — validated at `SupplierCostLine` level.
+**Validation**: `Amount >= 0` for prices; supplier cost lines may allow negative for credits (pro-rated adjustments)  -  validated at `SupplierCostLine` level.
 
 ### `BillingPeriod`
 
@@ -101,7 +101,7 @@ public readonly record struct CommercialKey(
 
 ### `CommercialKeyRoot`
 
-Product identity without term/frequency — used by `ProductMapping`:
+Product identity without term/frequency  -  used by `ProductMapping`:
 
 ```csharp
 public readonly record struct CommercialKeyRoot(OfferId OfferId, SkuId SkuId);

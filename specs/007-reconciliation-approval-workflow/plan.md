@@ -6,16 +6,16 @@
 
 ## Summary
 
-Implement a human-in-the-loop approval workflow that ingests `ProposedChange` items from reconciliation runs, persists proposal state and immutable audit decisions to **Azure Table Storage**, exports approved changesets to **Azure Blob Storage**, and exposes operator review through **Fluent UI Blazor v5** pages in `BillDrift.Web` (first UI feature — refactors Bootstrap skeleton). Domain types in `BillDrift.Domain.Approval`; orchestration in `BillDrift.Application.Approval`; Azure persistence via Aspire-injected `TableServiceClient` and `BlobServiceClient` only; REST API in `BillDrift.Api`; no Stripe auto-apply; no SQL.
+Implement a human-in-the-loop approval workflow that ingests `ProposedChange` items from reconciliation runs, persists proposal state and immutable audit decisions to **Azure Table Storage**, exports approved changesets to **Azure Blob Storage**, and exposes operator review through **Fluent UI Blazor v5** pages in `BillDrift.Web` (first UI feature  -  refactors Bootstrap skeleton). Domain types in `BillDrift.Domain.Approval`; orchestration in `BillDrift.Application.Approval`; Azure persistence via Aspire-injected `TableServiceClient` and `BlobServiceClient` only; REST API in `BillDrift.Api`; no Stripe auto-apply; no SQL.
 
 ## Technical Context
 
 **Language/Version**: C# 14 / .NET 10  
 **Primary Dependencies**: `Azure.Data.Tables`, `Azure.Storage.Blobs` (Infrastructure); `Microsoft.FluentUI.AspNetCore.Components` v5 (Web); BCL in Application  
-**Storage**: Azure Table Storage — `reconciliationapprovals` table (proposals, decisions, audit, export metadata). Azure Blob Storage — `approved-changesets` container for JSON exports. **No SQL.** Clients via Aspire DI (`TableServiceClient`, `BlobServiceClient`) in API/Infrastructure only — no manual connection string construction  
+**Storage**: Azure Table Storage  -  `reconciliationapprovals` table (proposals, decisions, audit, export metadata). Azure Blob Storage  -  `approved-changesets` container for JSON exports. **No SQL.** Clients via Aspire DI (`TableServiceClient`, `BlobServiceClient`) in API/Infrastructure only  -  no manual connection string construction  
 **Testing**: xUnit + FluentAssertions; `InMemoryApprovalStore` for unit tests; Azurite integration tests for table/blob stores; API integration tests; optional bUnit for Fluent layout smoke  
 **Target Platform**: Azure (Aspire AppHost + storage emulator locally)  
-**Project Type**: Modular .NET Aspire solution — Domain + Application + Infrastructure + API + Web (Blazor Interactive Server)  
+**Project Type**: Modular .NET Aspire solution  -  Domain + Application + Infrastructure + API + Web (Blazor Interactive Server)  
 **Performance Goals**: Load approval queue for 200 proposals in <2s; export changeset <1s for typical runs  
 **Constraints**: No automatic Stripe mutations; immutable audit; deterministic export order; Fluent UI v5 patterns per skill; Web calls API only (no direct storage from Blazor)  
 **Scale/Scope**: Single-tenant reseller; first operator UI; manual apply via export JSON; automated Stripe apply deferred
@@ -69,7 +69,7 @@ Implement a human-in-the-loop approval workflow that ingests `ProposedChange` it
 | V | ✅ PASS | Investigation items non-exportable; stale acknowledgment required |
 | VI | ✅ PASS | In-memory store for tests; Web via HTTP not direct storage |
 
-**Gate result**: PASS — proceed to `/speckit-tasks`.
+**Gate result**: PASS  -  proceed to `/speckit-tasks`.
 
 ## Project Structure
 
@@ -159,7 +159,7 @@ tests/
         └── mapping-ambiguous-investigation.json
 ```
 
-**Structure Decision**: Approval spans Domain, Application, Infrastructure, API, and Web. First feature to deliver operator UI — Fluent UI refactor is scoped to shared layout + approval pages, not full product chrome. Reconciliation engine unchanged except optional helper to bundle run + surfacing for ingest endpoint.
+**Structure Decision**: Approval spans Domain, Application, Infrastructure, API, and Web. First feature to deliver operator UI  -  Fluent UI refactor is scoped to shared layout + approval pages, not full product chrome. Reconciliation engine unchanged except optional helper to bundle run + surfacing for ingest endpoint.
 
 ## Complexity Tracking
 
@@ -167,11 +167,11 @@ tests/
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| — | — | — |
+|  -  |  -  |  -  |
 
 ## Phase 0 Output
 
-See [research.md](./research.md) — all technical context items resolved:
+See [research.md](./research.md)  -  all technical context items resolved:
 
 - R1: Durable approval proposals keyed by `IdempotencyKey` + `RunId`
 - R2: `ApprovalEligibility` for investigation/conflict/blocked items
@@ -202,30 +202,30 @@ See [research.md](./research.md) — all technical context items resolved:
 
 1. **Storage first**: Implement `ApprovalStorageExtensions` following `ClassificationStorageExtensions` pattern; register in API `Program.cs` with existing `AddAzureTableServiceClient` / `AddAzureBlobServiceClient`.
 2. **Ingest before UI**: API ingest + approve + export endpoints with integration tests before Blazor pages.
-3. **Fluent UI skeleton refactor**: Complete layout/providers before approval grid — prevents duplicate Bootstrap/Fluent styling.
+3. **Fluent UI skeleton refactor**: Complete layout/providers before approval grid  -  prevents duplicate Bootstrap/Fluent styling.
 4. **Eligibility parity**: `ApprovalEligibilityEvaluator` unit tests must mirror 005 suppression fixtures to prevent approvable mapping-ambiguous items.
 5. **No Stripe writes**: Export JSON is the only bill-impacting output artifact; grep CI for Stripe mutation clients in Approval namespace.
 6. **Operator context**: `IOperatorContext` dev header → future auth middleware hook without changing service signatures.
-7. **Web storage boundary**: Do not add `TableServiceClient` to `BillDrift.Web` — constitution IV + user constraint.
+7. **Web storage boundary**: Do not add `TableServiceClient` to `BillDrift.Web`  -  constitution IV + user constraint.
 8. **Idempotent ingest**: Re-running ingest for same `RunId` replaces proposal snapshots without duplicating rows.
 
 ## Storage Constraints (user-provided)
 
-- Azure Blob + Table Storage exclusively for v1 — **no SQL**
+- Azure Blob + Table Storage exclusively for v1  -  **no SQL**
 - Use Aspire DI-injected `BlobServiceClient` and `TableServiceClient` only
 - Tables: proposal state, decisions, audit, export index
 - Blobs: approved changeset JSON exports
 
 ## UI Constraints (user-provided)
 
-- First UI feature — refactor `BillDrift.Web` skeleton to **Fluent UI Blazor v5** per `.cursor/skills/fluentui-blazor-usage/SKILL.md`
+- First UI feature  -  refactor `BillDrift.Web` skeleton to **Fluent UI Blazor v5** per `.cursor/skills/fluentui-blazor-usage/SKILL.md`
 - Replace Bootstrap layout with `FluentLayout` / `FluentNav` (v5 names)
 - Approval queue as primary operator workflow page
 - Web consumes API over HTTP; no direct Azure storage from Blazor
 
 ## Phase 2 Status
 
-**Status**: Complete — see [tasks.md](./tasks.md)
+**Status**: Complete  -  see [tasks.md](./tasks.md)
 
 ## Deferred (explicitly out of scope)
 

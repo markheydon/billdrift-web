@@ -38,7 +38,7 @@ builder.Services.AddHttpClient<IApprovalApiClient, ApprovalApiClient>(client =>
 @* Routes / Router *@
 ```
 
-**index / host HTML** — add:
+**index / host HTML**  -  add:
 
 ```html
 <link href="_content/Microsoft.FluentUI.AspNetCore.Components/css/default-fuib.css" rel="stylesheet" />
@@ -56,7 +56,7 @@ Replace `Components/Layout/MainLayout.razor` + `NavMenu.razor`:
 |-----------------------|-----------------|
 | `.sidebar` div + NavMenu | `FluentLayout` + `FluentLayoutItem Area=Menu` |
 | Bootstrap nav links | `FluentNav`, `FluentNavItem`, `FluentNavCategory` |
-| `FluentNavMenu` / `FluentNavLink` | **Do not use** — v4 removed |
+| `FluentNavMenu` / `FluentNavLink` | **Do not use**  -  v4 removed |
 
 **Navigation items (v1)**:
 
@@ -76,12 +76,12 @@ Use `FluentLayoutHamburger` for responsive menu.
 Route: `/approvals/{RunId:guid}`
 
 **Components**:
-- `FluentTabs` — "Subscription" | "Catalogue" | "Investigation" (FR-022 filter)
-- `FluentDataGrid<ApprovalProposalViewModel>` — customer grouping with expandable rows OR per-customer sections
-- `FluentBadge` — state (`Pending`, `Approved`, `Rejected`, `Stale`) and eligibility
-- `FluentButton Appearance=Primary` — Approve (disabled when `!CanApprove`)
-- `FluentButton` — Reject → opens dialog
-- `FluentMessageBar Intent=Error` — API errors (constitution III)
+- `FluentTabs`  -  "Subscription" | "Catalogue" | "Investigation" (FR-022 filter)
+- `FluentDataGrid<ApprovalProposalViewModel>`  -  customer grouping with expandable rows OR per-customer sections
+- `FluentBadge`  -  state (`Pending`, `Approved`, `Rejected`, `Stale`) and eligibility
+- `FluentButton Appearance=Primary`  -  Approve (disabled when `!CanApprove`)
+- `FluentButton`  -  Reject → opens dialog
+- `FluentMessageBar Intent=Error`  -  API errors (constitution III)
 
 **Prior vs proposed**: Two-column `FluentStack` with labelled values from `PriorValues` / `ProposedValues` dictionaries.
 
@@ -104,7 +104,7 @@ Route: `/approvals/{RunId:guid}`
 
 ## Theming
 
-v5 uses CSS custom properties — **no** `<FluentDesignTheme>`.
+v5 uses CSS custom properties  -  **no** `<FluentDesignTheme>`.
 
 Optional theme toggle via `Blazor.theme.switchTheme` JS interop per skill.
 
@@ -133,7 +133,7 @@ Default: system/light acceptable for v1.
 
 ## Out of Scope (UI)
 
-- Full reconciliation exception browser (005 UI — future)
+- Full reconciliation exception browser (005 UI  -  future)
 - Stripe apply UI (future feature)
 - Authentication UI (placeholder header operator id)
 

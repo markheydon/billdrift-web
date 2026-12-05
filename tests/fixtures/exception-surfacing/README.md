@@ -10,7 +10,7 @@ Metadata stubs for exception surfacing integration tests. Actual input data is b
 | `suppression-mapping-root-cause.json` | Scenario 3 | `SuppressionMappingRootCause` | SR-1 mapping suppression |
 | `catalogue-consolidation.json` | Scenario 5 | `CatalogueConsolidation` | CR-1 catalogue merge |
 | `orphaned-stripe-item.json` | Scenario 4 | `OrphanedStripeItem` | Orphaned billing derived detection |
-| `mex-id-mismatch.json` | — | `MexIdMismatch` | Mex ID derived detection |
+| `mex-id-mismatch.json` |  -  | `MexIdMismatch` | Mex ID derived detection |
 | `low-confidence-no-action.json` | Scenario 6 | `LowConfidenceNoAction` | SR-3 proposed action strip |
 | `clean-run-empty.json` | Scenario 7 | `CleanMatchAllDomains` | Empty state |
 

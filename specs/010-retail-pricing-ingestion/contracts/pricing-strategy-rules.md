@@ -41,14 +41,14 @@ Products present only in `ResellerPricingVsRRP.csv`:
 
 Products **absent** from catalogue but with manual override:
 - Emit resolved `IntendedPrice` with `PriceSource.ManualOverride`.
-- `ProductClassification.NonCsp` — signals downstream classification (`NonCspManualReview` path in 006).
+- `ProductClassification.NonCsp`  -  signals downstream classification (`NonCspManualReview` path in 006).
 - No catalogue gap invented.
 
 ## Keys With Neither Source
 
 Commercial keys referenced by subscription truth or Stripe but lacking both catalogue and override:
 - **Absent** from `ResolvedPrices`.
-- Reconciliation reports `CatalogueMissing` / pricing gaps (004) — out of scope for ingestion to invent values.
+- Reconciliation reports `CatalogueMissing` / pricing gaps (004)  -  out of scope for ingestion to invent values.
 
 ## End-of-Sale Catalogue Rows
 

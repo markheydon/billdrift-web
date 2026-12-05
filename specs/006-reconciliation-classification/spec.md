@@ -12,7 +12,7 @@
 
 ### User Story 1 - Automatically Classify Reconciliation Items by Origin (Priority: P1)
 
-As a billing operator, I need every reconciliation item automatically assigned one of four origin classifications—Microsoft CSP, Non-CSP supplier, Internal, or Custom/service—so that downstream reconciliation and exception surfacing apply the correct rules without me manually tagging every line.
+As a billing operator, I need every reconciliation item automatically assigned one of four origin classifications - Microsoft CSP, Non-CSP supplier, Internal, or Custom/service - so that downstream reconciliation and exception surfacing apply the correct rules without me manually tagging every line.
 
 **Why this priority**: Classification is the gate for all reconciliation behaviour. Without consistent automatic classification, internal and non-CSP lines produce false missing-billing alerts and erode operator trust.
 
@@ -47,7 +47,7 @@ As a billing operator, I need to override an automatic classification when busin
 
 ### User Story 3 - Suppress False Missing-Billing Alerts for Internal Items (Priority: P1)
 
-As a billing operator, I need internal items—licences or costs not billed to external customers—to be excluded from missing-billing exception generation so that my exception queue reflects only revenue-impacting gaps.
+As a billing operator, I need internal items - licences or costs not billed to external customers - to be excluded from missing-billing exception generation so that my exception queue reflects only revenue-impacting gaps.
 
 **Why this priority**: Internal usage is a primary source of false positives in truth-vs-Stripe reconciliation. Suppression must be classification-driven and explicit.
 
@@ -98,13 +98,13 @@ As a billing administrator, I need to configure internal customer identifiers, p
 
 ### Edge Cases
 
-- A line appears in both supplier PDF and subscription truth but offer/SKU is missing or partial — classify as low-confidence Microsoft CSP candidate or Non-CSP based on product category and subscription truth presence; surface for review rather than high-confidence CSP auto-match.
-- A customer Mex ID is removed from the internal list after items were classified Internal — items without manual override reclassify on next run; items with override notes retain Internal until override cleared.
-- A Non-CSP supplier line later appears in subscription management truth for a future period — classification re-evaluates per run scope; operator may add override if timing lag is expected.
-- Custom/service items exist only in Stripe with no supplier or truth counterpart — no missing-billing-in-Stripe alert from truth side; orphaned Stripe billing review may still apply per reconciliation scope rules.
-- Pro-rated supplier adjustment lines share a product name with recurring CSP lines — classification applies at the reconciliation item grain (line or normalized item identity), not solely by product name string.
-- Multiple classification rule signals tie — deterministic precedence order applies and confidence is downgraded with explicit multi-signal evidence recorded.
-- Operator overrides classification to a type that contradicts visible source data — override is honoured with audit trail; reconciliation applies impact rules for the chosen classification.
+- A line appears in both supplier PDF and subscription truth but offer/SKU is missing or partial  -  classify as low-confidence Microsoft CSP candidate or Non-CSP based on product category and subscription truth presence; surface for review rather than high-confidence CSP auto-match.
+- A customer Mex ID is removed from the internal list after items were classified Internal  -  items without manual override reclassify on next run; items with override notes retain Internal until override cleared.
+- A Non-CSP supplier line later appears in subscription management truth for a future period  -  classification re-evaluates per run scope; operator may add override if timing lag is expected.
+- Custom/service items exist only in Stripe with no supplier or truth counterpart  -  no missing-billing-in-Stripe alert from truth side; orphaned Stripe billing review may still apply per reconciliation scope rules.
+- Pro-rated supplier adjustment lines share a product name with recurring CSP lines  -  classification applies at the reconciliation item grain (line or normalized item identity), not solely by product name string.
+- Multiple classification rule signals tie  -  deterministic precedence order applies and confidence is downgraded with explicit multi-signal evidence recorded.
+- Operator overrides classification to a type that contradicts visible source data  -  override is honoured with audit trail; reconciliation applies impact rules for the chosen classification.
 
 ## Requirements *(mandatory)*
 
@@ -127,7 +127,7 @@ As a billing administrator, I need to configure internal customer identifiers, p
 - **FR-015**: The system MUST treat items classified as Custom/service as outside standard CSP catalogue reconciliation; missing supplier truth MUST NOT alone trigger missing-billing alerts for Custom/service items.
 - **FR-016**: The system MUST support configurable internal customer identifiers (Mex ID list) and product category rules (at minimum distinguishing Microsoft 365 from Other) without per-item code changes.
 - **FR-017**: The system MUST produce deterministic classification output for identical input snapshots, configuration, and override state.
-- **FR-018**: The system MUST default to conservative classification when confidence is low—preferring Non-CSP manual review or explicit review-required state over high-confidence Microsoft CSP— to minimise false positives.
+- **FR-018**: The system MUST default to conservative classification when confidence is low - preferring Non-CSP manual review or explicit review-required state over high-confidence Microsoft CSP -  to minimise false positives.
 - **FR-019**: The system MUST allow operators to view classification, rule basis, confidence, and override notes alongside reconciliation results and exceptions without opening raw source files.
 - **FR-020**: The system MUST re-evaluate automatic classification on each reconciliation run for items without active manual overrides when inputs or configuration change.
 
@@ -159,7 +159,7 @@ As a billing administrator, I need to configure internal customer identifiers, p
 - Reconciliation items are identified using existing normalised entity keys (Mex ID, commercial key, supplier references, Stripe IDs) from the billing domain model (feature 001).
 - Subscription management truth and intended retail price list ingestion are available as inputs; classification consumes normalised data, not raw files.
 - Internal customer identifiers are maintained by the reseller administrator; a small configurable list (typically one to five Mex IDs) is sufficient for v1.
-- Product category Microsoft 365 vs Other is derived from mapping configuration, supplier product metadata, or subscription truth product family—not solely from product name substring matching.
+- Product category Microsoft 365 vs Other is derived from mapping configuration, supplier product metadata, or subscription truth product family - not solely from product name substring matching.
 - Manual overrides persist until explicitly cleared; there is no automatic expiry in v1 unless added in configuration later.
 - UI for classification review and override may be delivered in a subsequent feature; this feature defines classification behaviour, persistence, and reconciliation integration. Operator-facing surfaces will use established project UI patterns when built.
 - Classification integrates with the existing reconciliation engine (feature 004) and exception surfacing (feature 005) rather than replacing them.

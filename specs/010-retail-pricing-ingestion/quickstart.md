@@ -9,7 +9,7 @@
 dotnet --version   # Expect 10.x
 ```
 
-Place sanitized CSV fixtures under `tests/fixtures/reseller-pricing/` (obtain from production export before header map lock-in — see [research.md](./research.md) R15).
+Place sanitized CSV fixtures under `tests/fixtures/reseller-pricing/` (obtain from production export before header map lock-in  -  see [research.md](./research.md) R15).
 
 Start Aspire AppHost (Azurite tables + blobs):
 
@@ -53,7 +53,7 @@ dotnet test tests/BillDrift.Infrastructure.Tests --configuration Release --filte
 - Full catalogue golden-file extraction
 - Deterministic re-parse (identical output twice)
 - Column-order variant fixture
-- Partial-success fixture (5% bad rows — SC-006)
+- Partial-success fixture (5% bad rows  -  SC-006)
 - Duplicate commercial key last-wins warning
 - End-of-sale status preserved with RRP
 - Platform NCE/Legacy mapping

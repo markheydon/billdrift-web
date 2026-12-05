@@ -31,6 +31,6 @@
 
 ## Notes
 
-- **Content Quality exception (intentional)**: This feature defines a domain model deliverable. FR-027 and Assumptions document C# naming and immutability as agreed project conventions — not persistence, API, or UI implementation. Validated as in-scope for a domain-modeling specification.
+- **Content Quality exception (intentional)**: This feature defines a domain model deliverable. FR-027 and Assumptions document C# naming and immutability as agreed project conventions  -  not persistence, API, or UI implementation. Validated as in-scope for a domain-modeling specification.
 - **Validation iteration 1**: All items pass. No spec updates required.
 - Ready for `/speckit-plan`.

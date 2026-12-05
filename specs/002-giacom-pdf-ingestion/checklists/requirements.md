@@ -34,6 +34,6 @@
 ## Notes
 
 - All checklist items pass on initial validation (2026-07-01).
-- Spec references domain contracts from `001-billing-domain-model` as dependencies only — no implementation types or stack choices in requirements.
+- Spec references domain contracts from `001-billing-domain-model` as dependencies only  -  no implementation types or stack choices in requirements.
 - Data flow described in FR-028 as conceptual pipeline stages, not code modules.
 - Ready for `/speckit-plan`.

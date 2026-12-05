@@ -6,16 +6,16 @@
 
 ## Summary
 
-Implement a Giacom `ResellerPricingVsRRP.csv` ingestion pipeline that extracts intended retail pricing (wholesale, RRP, margin, status, platform), accepts manual RRP overrides for bespoke/non-catalogue products, applies the **default charge-RRP pricing strategy** (manual override wins on conflict), and emits resolved `IntendedPrice` records for Stripe catalogue validation and margin analysis. Parsing uses CsvHelper with a header alias map; normalization via `PriceListNormalizer`; merge via existing `IntendedPriceResolver`. Persist uploads and results using **Azure Blob Storage** (source CSV, raw rows, catalogue/manual/resolved price JSON, manifest) and **Azure Table Storage** (ingestion run index) via Aspire-injected `BlobServiceClient` and `TableServiceClient` only — **no SQL**.
+Implement a Giacom `ResellerPricingVsRRP.csv` ingestion pipeline that extracts intended retail pricing (wholesale, RRP, margin, status, platform), accepts manual RRP overrides for bespoke/non-catalogue products, applies the **default charge-RRP pricing strategy** (manual override wins on conflict), and emits resolved `IntendedPrice` records for Stripe catalogue validation and margin analysis. Parsing uses CsvHelper with a header alias map; normalization via `PriceListNormalizer`; merge via existing `IntendedPriceResolver`. Persist uploads and results using **Azure Blob Storage** (source CSV, raw rows, catalogue/manual/resolved price JSON, manifest) and **Azure Table Storage** (ingestion run index) via Aspire-injected `BlobServiceClient` and `TableServiceClient` only  -  **no SQL**.
 
 ## Technical Context
 
 **Language/Version**: C# 14 / .NET 10  
 **Primary Dependencies**: CsvHelper (existing); `Azure.Data.Tables`, `Azure.Storage.Blobs` (Infrastructure); `System.Text.Json` source-gen serializers  
-**Storage**: Azure Blob Storage — `ingestion-uploads` container (source CSV, `manual-overrides.json`, raw/resolved price payloads, manifest). Azure Table Storage — `ingestionruns` table (partition `GiacomPriceList`). **No SQL.** Clients via Aspire DI (`BlobServiceClient`, `TableServiceClient`) in API/Infrastructure only — no manual connection string construction  
+**Storage**: Azure Blob Storage  -  `ingestion-uploads` container (source CSV, `manual-overrides.json`, raw/resolved price payloads, manifest). Azure Table Storage  -  `ingestionruns` table (partition `GiacomPriceList`). **No SQL.** Clients via Aspire DI (`BlobServiceClient`, `TableServiceClient`) in API/Infrastructure only  -  no manual connection string construction  
 **Testing**: xUnit + FluentAssertions; CSV golden-file tests (parser, no Azure); `InMemoryIngestion*` store extensions for unit tests; Azurite integration tests; normalizer + resolver unit tests  
 **Target Platform**: Azure (Aspire AppHost + Azurite locally)  
-**Project Type**: Modular .NET Aspire solution — Application contract + Infrastructure parser + extended ingestion stores + API upload endpoint  
+**Project Type**: Modular .NET Aspire solution  -  Application contract + Infrastructure parser + extended ingestion stores + API upload endpoint  
 **Performance Goals**: Ingest 500+ catalogue rows in <30 seconds including persist (SC-001); parser-only <15s for 500 rows  
 **Constraints**: GBP default currency; deterministic output for identical CSV bytes + override set; partial row success; manual override classified NonCsp; Aspire DI storage clients only; Web calls API only (no storage clients in `BillDrift.Web`)  
 **Scale/Scope**: Single-tenant reseller; one catalogue CSV type; optional manual override JSON per upload; monthly price list refresh
@@ -67,7 +67,7 @@ Implement a Giacom `ResellerPricingVsRRP.csv` ingestion pipeline that extracts i
 | II. Testing Standards | ✅ PASS | Golden-file CSV fixtures; pricing strategy precedence tests; Azurite store integration; normalizer unit tests |
 | III. Consistent User Experience | ✅ PASS | Log reason codes align with 002/003/009; API returns structured summary with override resolution counts |
 | IV. Security by Design | ✅ PASS | File size limits; no secrets in logs; Aspire DI storage; private blob container |
-| V. Billing Accuracy & Human Control | ✅ PASS | Ingestion only — no Stripe writes; intended pricing is operator-supplied reference; manual overrides explicit and audited |
+| V. Billing Accuracy & Human Control | ✅ PASS | Ingestion only  -  no Stripe writes; intended pricing is operator-supplied reference; manual overrides explicit and audited |
 | VI. Pragmatic Simplicity | ✅ PASS | Reuse CsvHelper + existing resolver; extend 009 stores; in-memory fakes for tests; no SQL; no generic ingestion abstraction |
 
 ### Post-Design
@@ -81,7 +81,7 @@ Implement a Giacom `ResellerPricingVsRRP.csv` ingestion pipeline that extracts i
 | V | ✅ PASS | Re-import produces identical `RawImportId` keys; no invented prices for catalogue gaps |
 | VI | ✅ PASS | Extended existing stores vs parallel Azure implementations; concrete `PriceListNormalizer` |
 
-**Gate result**: PASS — proceed to `/speckit-tasks`.
+**Gate result**: PASS  -  proceed to `/speckit-tasks`.
 
 ## Project Structure
 
@@ -139,8 +139,8 @@ src/
 │   ├── Import/Giacom/
 │   │   └── GiacomImportServiceCollectionExtensions.cs  # Register price list ingester
 │   └── Ingestion/
-│       ├── AzureBlobIngestionArchiveStore.cs           # Extended — BlobServiceClient via DI
-│       ├── AzureTableIngestionRunIndexStore.cs         # Extended — TableServiceClient via DI
+│       ├── AzureBlobIngestionArchiveStore.cs           # Extended  -  BlobServiceClient via DI
+│       ├── AzureTableIngestionRunIndexStore.cs         # Extended  -  TableServiceClient via DI
 │       ├── InMemoryIngestionBlobStore.cs               # Extended for tests
 │       ├── InMemoryIngestionRunIndexStore.cs           # Extended for tests
 │       └── IngestionServiceCollectionExtensions.cs     # Register retail pricing service
@@ -166,7 +166,7 @@ tests/
 │   └── Normalization/
 │       └── PriceListNormalizerTests.cs
 └── fixtures/
-    └── reseller-pricing/                               # ★ NEW — sanitized CSV fixtures
+    └── reseller-pricing/                               # ★ NEW  -  sanitized CSV fixtures
         ├── reseller-pricing-sample-a.csv
         ├── column-variant.csv
         ├── partial-bad-rows.csv
@@ -183,11 +183,11 @@ tests/
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| — | — | — |
+|  -  |  -  |  -  |
 
 ## Phase 0: Research
 
-**Status**: ✅ Complete — see [research.md](./research.md)
+**Status**: ✅ Complete  -  see [research.md](./research.md)
 
 Key decisions:
 - Reuse CsvHelper (R1)
@@ -199,10 +199,10 @@ Key decisions:
 - GBP money parsing (R7)
 - `IntendedPriceResolver` merge for pricing strategy (R8)
 - Multipart CSV + optional manual-overrides JSON (R9)
-- Extend 009 Azure stores via Aspire DI — no SQL (R10)
+- Extend 009 Azure stores via Aspire DI  -  no SQL (R10)
 - Implement `PriceListNormalizer` (R11)
 - Last-row-wins duplicate catalogue keys (R12)
-- Extend ingestion interfaces explicitly — no generic abstraction (R13)
+- Extend ingestion interfaces explicitly  -  no generic abstraction (R13)
 - Wire to reconciliation + run history (R14)
 - Production CSV sample required before header lock-in (R15)
 
@@ -222,7 +222,7 @@ Key decisions:
 
 ### Design Invariants
 
-1. **Aspire DI only**: `AzureBlobIngestionArchiveStore(BlobServiceClient, …)` and `AzureTableIngestionRunIndexStore(TableServiceClient, …)` — never `new BlobServiceClient(connectionString)`.
+1. **Aspire DI only**: `AzureBlobIngestionArchiveStore(BlobServiceClient, …)` and `AzureTableIngestionRunIndexStore(TableServiceClient, …)`  -  never `new BlobServiceClient(connectionString)`.
 2. **Blob first, manifest last**: Write result payloads, then `manifest.json` as commit marker (009 pattern).
 3. **Parser pure**: `IResellerPricingCsvIngester` has no storage dependency; orchestration composes parser + normalizer + resolver + stores.
 4. **No Web storage access**: Upload UI (future) posts to API only.
@@ -233,7 +233,7 @@ Key decisions:
 
 ## Phase 2: Implementation Tasks
 
-**Status**: Pending — run `/speckit-tasks` to generate [tasks.md](./tasks.md)
+**Status**: Pending  -  run `/speckit-tasks` to generate [tasks.md](./tasks.md)
 
 Expected task groups:
 1. Extend domain types (`Term.Triennial`, `PricingPlatform`, `RawPriceListRow`, `IntendedPrice`)
@@ -263,11 +263,11 @@ Expected task groups:
 
 ## User Constraints (Applied)
 
-- BillDrift v1 uses **Azure Blob Storage** and **Azure Table Storage** exclusively for ingestion persistence — **no SQL**
-- Storage implemented via Aspire-provided DI-injected `BlobServiceClient` and `TableServiceClient` — no manual connection string construction unless a documented exceptional case arises (none identified)
+- BillDrift v1 uses **Azure Blob Storage** and **Azure Table Storage** exclusively for ingestion persistence  -  **no SQL**
+- Storage implemented via Aspire-provided DI-injected `BlobServiceClient` and `TableServiceClient`  -  no manual connection string construction unless a documented exceptional case arises (none identified)
 
 ## Next Steps
 
-1. `/speckit-tasks` — generate dependency-ordered implementation tasks
+1. `/speckit-tasks`  -  generate dependency-ordered implementation tasks
 2. Obtain sanitized production `ResellerPricingVsRRP.csv` exports (minimum 2 variants) before header map lock-in
-3. `/speckit-implement` — build parser, normalizer, extended Azure stores, and regression tests
+3. `/speckit-implement`  -  build parser, normalizer, extended Azure stores, and regression tests

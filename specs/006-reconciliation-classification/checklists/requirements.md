@@ -40,4 +40,4 @@
 ## Notes
 
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`
-- All items complete — ready for `/speckit-plan`
+- All items complete  -  ready for `/speckit-plan`

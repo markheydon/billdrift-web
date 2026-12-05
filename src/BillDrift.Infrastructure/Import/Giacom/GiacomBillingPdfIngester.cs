@@ -31,7 +31,7 @@ namespace BillDrift.Infrastructure.Import.Giacom;
 /// or all blocks skipped). Valid lines are emitted even when siblings are skipped.
 /// </para>
 /// <para>
-/// <b>Non-authoritative supplier data:</b> extraction only — no Offer/SKU mapping, normalization,
+/// <b>Non-authoritative supplier data:</b> extraction only  -  no Offer/SKU mapping, normalization,
 /// or Stripe writes. Downstream <c>IGiacomBillingNormalizer</c> handles authoritative billing records.
 /// </para>
 /// </remarks>

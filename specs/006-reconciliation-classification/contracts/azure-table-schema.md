@@ -29,7 +29,7 @@ Create table idempotently on first store access.
 | `UpdatedAt` | DateTimeOffset | Yes | UTC timestamp |
 | `EntityId` | string | No | In-run GUID string |
 
-**RowKey encoding**: `Uri.EscapeDataString(stableKey)` — decode on read.
+**RowKey encoding**: `Uri.EscapeDataString(stableKey)`  -  decode on read.
 
 ### History Entry (`PartitionKey = "hist"`)
 
@@ -45,9 +45,9 @@ Create table idempotently on first store access.
 | `OperatorId` | string | No | Actor |
 | `Timestamp` | DateTimeOffset | Yes | Event time |
 
-**Query history**: `PartitionKey eq 'hist' and ItemStableKey eq '{key}'` — ordered by RowKey descending, `Take(limit)`.
+**Query history**: `PartitionKey eq 'hist' and ItemStableKey eq '{key}'`  -  ordered by RowKey descending, `Take(limit)`.
 
-### Configuration — Internal Mex IDs (`PartitionKey = "config"`, `RowKey = "internal-mex-ids"`)
+### Configuration  -  Internal Mex IDs (`PartitionKey = "config"`, `RowKey = "internal-mex-ids"`)
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -55,7 +55,7 @@ Create table idempotently on first store access.
 | `UpdatedAt` | DateTimeOffset | Last config change |
 | `OperatorId` | string | Who updated |
 
-### Configuration — Product Category Rules (`PartitionKey = "config"`, `RowKey = "product-category-rules"`)
+### Configuration  -  Product Category Rules (`PartitionKey = "config"`, `RowKey = "product-category-rules"`)
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -88,8 +88,8 @@ Azurite tables via Aspire `RunAsEmulator()`. No connection strings in applicatio
 
 - No secrets in table entities
 - `OperatorId` is display identity from future Entra auth; v1 may use `"system"` or `"operator"` placeholder
-- API endpoints require auth when Entra integration lands (out of scope v1 — document in API plan)
+- API endpoints require auth when Entra integration lands (out of scope v1  -  document in API plan)
 
 ## Migration
 
-Greenfield table — no migration from prior features. Existing reconciliation tests use `InMemoryItemClassificationStore` with empty config.
+Greenfield table  -  no migration from prior features. Existing reconciliation tests use `InMemoryItemClassificationStore` with empty config.

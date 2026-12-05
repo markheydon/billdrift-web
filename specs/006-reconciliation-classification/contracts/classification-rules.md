@@ -58,9 +58,9 @@ Rules evaluate in strict order. **First matching rule wins** unless manual overr
 **Then**: `Classification = MicrosoftCsp`
 
 **Confidence**:
-- `High` — all three: offer/SKU, truth, price list
-- `Medium` — offer/SKU + truth OR price list only
-- `Low` — offer/SKU + price list only without truth (timing lag)
+- `High`  -  all three: offer/SKU, truth, price list
+- `Medium`  -  offer/SKU + truth OR price list only
+- `Low`  -  offer/SKU + price list only without truth (timing lag)
 
 **RuleBasis**: `"MicrosoftCsp:OfferSku+Truth+PriceList"` (signals joined with `+`)
 
@@ -71,7 +71,7 @@ Rules evaluate in strict order. **First matching rule wins** unless manual overr
 **When**: No prior rule matched with sufficient confidence  
 **Then**: `Classification = NonCspSupplier`, `Confidence = Low`, `RuleBasis = "ConservativeDefault:{signals}"`
 
-**Rationale**: FR-018 — prefer manual review over false CSP match.
+**Rationale**: FR-018  -  prefer manual review over false CSP match.
 
 ---
 
@@ -85,7 +85,7 @@ Evaluate `ProductCategoryRules` in declaration order:
 
 If no rule matches → `ProductCategory.Other`.
 
-Microsoft 365 detection: rules seeded with known offer ID prefixes (e.g. `CFQ7TTC0`, `MS365-`) in default config fixture — operator-editable via config API.
+Microsoft 365 detection: rules seeded with known offer ID prefixes (e.g. `CFQ7TTC0`, `MS365-`) in default config fixture  -  operator-editable via config API.
 
 ---
 

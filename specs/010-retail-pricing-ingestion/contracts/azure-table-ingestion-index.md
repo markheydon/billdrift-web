@@ -51,7 +51,7 @@ Same table as Subscription Management runs; partitioned by source kind.
 ## Interface Extension
 
 ```csharp
-// BillDrift.Application.Ingestion.IIngestionRunIndexStore — add:
+// BillDrift.Application.Ingestion.IIngestionRunIndexStore  -  add:
 Task CreateRetailPricingInProgressAsync(RetailPricingIngestionRun run, CancellationToken ct = default);
 Task CompleteRetailPricingAsync(RetailPricingIngestionRun run, CancellationToken ct = default);
 Task FailRetailPricingAsync(RetailPricingIngestionRun run, CancellationToken ct = default);
@@ -87,6 +87,6 @@ Reuse `InMemoryIngestionBlobStore` / `InMemoryIngestionRunIndexStore` extensions
 
 ## Constraints
 
-- **No SQL** — index metadata only; payloads in blobs
+- **No SQL**  -  index metadata only; payloads in blobs
 - **Aspire DI only** for `TableServiceClient`
 - **No Web storage clients**

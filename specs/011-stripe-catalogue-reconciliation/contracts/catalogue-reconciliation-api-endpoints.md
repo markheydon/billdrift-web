@@ -22,7 +22,7 @@ Trigger a catalogue reconciliation run.
 {
   "stripeIngestionRunId": "00000000-0000-0000-0000-000000000001",
   "pricingIngestionRunId": "00000000-0000-0000-0000-000000000002",
-  "productMappings": [ /* ProductMapping[] — inline snapshot */ ],
+  "productMappings": [ /* ProductMapping[]  -  inline snapshot */ ],
   "options": {
     "includeArchivedPrices": false,
     "includeNonCspProducts": true,
@@ -76,7 +76,7 @@ List catalogue reconciliation runs (paginated).
 | Param | Type | Default |
 |-------|------|---------|
 | `limit` | int | 20 |
-| `continuation` | string | — |
+| `continuation` | string |  -  |
 
 ### Response `200 OK`
 

@@ -26,7 +26,7 @@ public interface IReconciliationEngine
 
 | Member | Type | Required |
 |--------|------|----------|
-| `RunId` | `RunId?` | No — generated if null |
+| `RunId` | `RunId?` | No  -  generated if null |
 | `Scope` | `BillingPeriod` | Yes |
 | `Inputs` | `ReconciliationInputs` | Yes |
 | `Options` | `ReconciliationOptions` | No |
@@ -69,7 +69,7 @@ public interface IReconciliationEngine
 | `BillingFrequencyMismatch` | `SwitchPrice` |
 | `PriceMismatch` | `SwitchPrice` (if alternate price exists) or none (operator review) |
 | `CatalogueMissing` | `CreateOrUpdateCatalogueEntry` (when `ProposeCatalogueChanges`) |
-| `MappingMissing` / `MappingAmbiguous` | None — requires manual mapping first |
+| `MappingMissing` / `MappingAmbiguous` | None  -  requires manual mapping first |
 
 ## Error Contract
 

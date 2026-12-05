@@ -12,10 +12,10 @@ Implement a Stripe billing CSV ingestion pipeline that reads manual dashboard ex
 
 **Language/Version**: C# 14 / .NET 10  
 **Primary Dependencies**: CsvHelper (header-mapped CSV parsing); BCL only in Application contract layer  
-**Storage**: N/A — in-memory stream/file path input; blob upload deferred to infrastructure feature  
+**Storage**: N/A  -  in-memory stream/file path input; blob upload deferred to infrastructure feature  
 **Testing**: xUnit + FluentAssertions; CSV fixture regression suite in `BillDrift.Infrastructure.Tests`  
 **Target Platform**: Azure (Aspire solution); parser runs anywhere .NET 10 runs  
-**Project Type**: Modular .NET Aspire solution — Infrastructure parser + Application import contract  
+**Project Type**: Modular .NET Aspire solution  -  Infrastructure parser + Application import contract  
 **Performance Goals**: Ingest 1,000+ subscription items + catalogue in <1 minute (SC-001); typical monthly bundle <10s  
 **Constraints**: Deterministic output for identical CSV bytes (SC-004); open-source dependencies only; row failures isolated (constitution II); no Stripe API calls in MVP  
 **Scale/Scope**: Single-tenant reseller; 3 CSV file types; header alias map for export column drift; subscriptions-only ingest supported
@@ -50,7 +50,7 @@ Implement a Stripe billing CSV ingestion pipeline that reads manual dashboard ex
 | II. Testing Standards | ✅ PASS | Integration tests with representative CSV fixtures per file type; golden-file comparison for determinism |
 | III. Consistent User Experience | ✅ N/A | No UI; log reason codes align with Giacom ingestion (`partial success`, `metadata missing`) |
 | IV. Security by Design | ✅ PASS | File size limits at intake; no secrets in CSV logs; snippets capped; no Stripe API credentials required for MVP |
-| V. Billing Accuracy & Human Control | ✅ PASS | Ingestion only — no Stripe writes; Stripe treated as billing source of truth input; metadata gaps logged not invented |
+| V. Billing Accuracy & Human Control | ✅ PASS | Ingestion only  -  no Stripe writes; Stripe treated as billing source of truth input; metadata gaps logged not invented |
 
 ### Post-Design
 
@@ -58,11 +58,11 @@ Implement a Stripe billing CSV ingestion pipeline that reads manual dashboard ex
 |-----------|--------|-------|
 | I | ✅ PASS | Pipeline stages documented in contract; parse-stage types internal to Infrastructure |
 | II | ✅ PASS | quickstart.md defines fixture-based validation; golden JSON per bundle |
-| III | ✅ N/A | — |
+| III | ✅ N/A |  -  |
 | IV | ✅ PASS | `IngestionLogEntry` excludes full row content; metadata values in snippets redacted when sensitive |
 | V | ✅ PASS | Re-import produces identical `RawImportId` keys; status filter counts visible in summary |
 
-**Gate result**: PASS — proceed to `/speckit-tasks`.
+**Gate result**: PASS  -  proceed to `/speckit-tasks`.
 
 ## Project Structure
 
@@ -119,7 +119,7 @@ tests/
 │           ├── StripeStatusFilterTests.cs
 │           └── GoldenFileComparer.cs          # Reuse or share with Giacom tests
 └── fixtures/
-    └── stripe-csv/                          # ★ NEW — sanitized CSV fixtures
+    └── stripe-csv/                          # ★ NEW  -  sanitized CSV fixtures
         ├── subscriptions-sample-a.csv
         ├── products-sample-a.csv
         ├── prices-sample-a.csv
@@ -128,7 +128,7 @@ tests/
             └── bundle-sample-a.json
 ```
 
-**Structure Decision**: Mirror 002 architecture — parsers in Infrastructure, contracts in Application, domain raw types extended minimally (`RawImportId`, optional `SourceRowNumber`). Reuse existing `BillDrift.Infrastructure.Tests` project. Internal parse row types stay in Infrastructure and are not referenced by Application or Domain.
+**Structure Decision**: Mirror 002 architecture  -  parsers in Infrastructure, contracts in Application, domain raw types extended minimally (`RawImportId`, optional `SourceRowNumber`). Reuse existing `BillDrift.Infrastructure.Tests` project. Internal parse row types stay in Infrastructure and are not referenced by Application or Domain.
 
 ## Complexity Tracking
 
@@ -136,11 +136,11 @@ tests/
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| — | — | — |
+|  -  |  -  |  -  |
 
 ## Phase 0: Research
 
-**Status**: ✅ Complete — see [research.md](./research.md)
+**Status**: ✅ Complete  -  see [research.md](./research.md)
 
 Key decisions:
 - CsvHelper for header-mapped CSV parsing (R1)
@@ -165,7 +165,7 @@ Key decisions:
 
 ## Phase 2: Implementation Tasks
 
-**Status**: Pending — run `/speckit-tasks` to generate [tasks.md](./tasks.md)
+**Status**: Pending  -  run `/speckit-tasks` to generate [tasks.md](./tasks.md)
 
 Expected task groups:
 1. Add CsvHelper package reference to Infrastructure
@@ -191,6 +191,6 @@ Expected task groups:
 
 ## Next Steps
 
-1. `/speckit-tasks` — generate dependency-ordered implementation tasks
+1. `/speckit-tasks`  -  generate dependency-ordered implementation tasks
 2. Obtain sanitized production Stripe CSV exports (minimum 2 subscription variants + catalogue pair) before parser implementation
-3. `/speckit-implement` — build parser and regression tests
+3. `/speckit-implement`  -  build parser and regression tests

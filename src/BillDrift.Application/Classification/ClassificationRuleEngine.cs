@@ -70,7 +70,7 @@ public sealed class ClassificationRuleEngine
                 null);
         }
 
-        // CR-3: Non-CSP supplier — supplier evidence without subscription truth correlation.
+        // CR-3: Non-CSP supplier  -  supplier evidence without subscription truth correlation.
         if (signals.HasSupplierCostEvidence && !signals.InSubscriptionTruth)
         {
             return CreateClassification(
@@ -84,7 +84,7 @@ public sealed class ClassificationRuleEngine
                 null);
         }
 
-        // CR-4: Microsoft CSP — offer/SKU with truth or price list and Microsoft 365 category.
+        // CR-4: Microsoft CSP  -  offer/SKU with truth or price list and Microsoft 365 category.
         if (signals.HasOfferSku &&
             (signals.InSubscriptionTruth || signals.InIntendedPriceList) &&
             signals.ProductCategory == ProductCategory.Microsoft365)
@@ -103,7 +103,7 @@ public sealed class ClassificationRuleEngine
                 null);
         }
 
-        // CR-5 / CR-FALLBACK: Conservative default — prefer manual review over false CSP match.
+        // CR-5 / CR-FALLBACK: Conservative default  -  prefer manual review over false CSP match.
         var signalSummary = string.Join(
             ",",
             new[]

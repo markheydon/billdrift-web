@@ -7,7 +7,7 @@
 
 - .NET 10 SDK
 - Repository built: `dotnet build BillDrift.sln`
-- Aspire AppHost with Azure Storage emulator (Azurite) — tables + blobs wired in `AppHost.cs`
+- Aspire AppHost with Azure Storage emulator (Azurite)  -  tables + blobs wired in `AppHost.cs`
 - Features 001–006 implemented (domain, ingestion, reconciliation engine, exception surfacing, classification)
 - Fluent UI package added to `BillDrift.Web` per [fluent-ui-integration.md](./contracts/fluent-ui-integration.md)
 
@@ -145,7 +145,7 @@ Replace port with API endpoint from Aspire dashboard.
 | V9 Bulk approve token | PASS | `ApprovalService` preview/hash |
 | V10 No auto-approve | PASS | `ApprovalIngestionServiceTests` |
 
-`dotnet build` — 0 errors, 0 warnings. `dotnet test` — 167/168 passed; AppHost integration test requires Docker/Azurite (environment).
+`dotnet build`  -  0 errors, 0 warnings. `dotnet test`  -  167/168 passed; AppHost integration test requires Docker/Azurite (environment).
 
 ## Next Step
 

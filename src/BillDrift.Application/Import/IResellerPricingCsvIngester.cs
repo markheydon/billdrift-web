@@ -7,7 +7,7 @@ public interface IResellerPricingCsvIngester
 {
     /// <summary>
     /// Parses the catalogue CSV and optional manual overrides into intended pricing records.
-    /// Never throws for parse failures — inspect <see cref="RetailPricingCsvIngestionResult.Status"/>.
+    /// Never throws for parse failures  -  inspect <see cref="RetailPricingCsvIngestionResult.Status"/>.
     /// </summary>
     RetailPricingCsvIngestionResult Ingest(
         RetailPricingCsvIngestionRequest request,

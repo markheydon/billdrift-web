@@ -6,16 +6,16 @@
 
 ## Summary
 
-Implement a Giacom `SubscriptionManagementReport.csv` ingestion pipeline that extracts Microsoft 365 / CSP subscription truth, normalises customer identity on **Mex ID** and product identity on **Offer ID + SKU ID**, and emits `RawSubscriptionManagementRow` plus `MicrosoftSubscriptionLine` records for reconciliation against Stripe. Parsing uses CsvHelper with a header alias map; product scope filtering excludes non-M365 products (e.g., Exclaimer). Persist uploads and results using **Azure Blob Storage** (source CSV + JSON payloads) and **Azure Table Storage** (ingestion run index) via Aspire-injected `BlobServiceClient` and `TableServiceClient` only — **no SQL**. API multipart upload endpoint orchestrates ingest-and-persist. `SubscriptionManagementNormalizer` implemented in Application layer.
+Implement a Giacom `SubscriptionManagementReport.csv` ingestion pipeline that extracts Microsoft 365 / CSP subscription truth, normalises customer identity on **Mex ID** and product identity on **Offer ID + SKU ID**, and emits `RawSubscriptionManagementRow` plus `MicrosoftSubscriptionLine` records for reconciliation against Stripe. Parsing uses CsvHelper with a header alias map; product scope filtering excludes non-M365 products (e.g., Exclaimer). Persist uploads and results using **Azure Blob Storage** (source CSV + JSON payloads) and **Azure Table Storage** (ingestion run index) via Aspire-injected `BlobServiceClient` and `TableServiceClient` only  -  **no SQL**. API multipart upload endpoint orchestrates ingest-and-persist. `SubscriptionManagementNormalizer` implemented in Application layer.
 
 ## Technical Context
 
 **Language/Version**: C# 14 / .NET 10  
 **Primary Dependencies**: CsvHelper (existing, from Stripe ingestion); `Azure.Data.Tables`, `Azure.Storage.Blobs` (Infrastructure); `System.Text.Json` source-gen serializers  
-**Storage**: Azure Blob Storage — `ingestion-uploads` container (source CSV, raw rows JSON, subscription truth JSON, manifest). Azure Table Storage — `ingestionruns` table (queryable ingestion index). **No SQL.** Clients via Aspire DI (`BlobServiceClient`, `TableServiceClient`) in API/Infrastructure only — no manual connection string construction  
+**Storage**: Azure Blob Storage  -  `ingestion-uploads` container (source CSV, raw rows JSON, subscription truth JSON, manifest). Azure Table Storage  -  `ingestionruns` table (queryable ingestion index). **No SQL.** Clients via Aspire DI (`BlobServiceClient`, `TableServiceClient`) in API/Infrastructure only  -  no manual connection string construction  
 **Testing**: xUnit + FluentAssertions; CSV golden-file tests (parser, no Azure); `InMemoryIngestion*` stores for unit tests; Azurite integration tests for blob/table stores; API integration tests  
 **Target Platform**: Azure (Aspire AppHost + Azurite locally)  
-**Project Type**: Modular .NET Aspire solution — Application contract + Infrastructure parser + Infrastructure ingestion stores + API upload endpoint  
+**Project Type**: Modular .NET Aspire solution  -  Application contract + Infrastructure parser + Infrastructure ingestion stores + API upload endpoint  
 **Performance Goals**: Ingest 5,000 qualifying rows in <2 minutes including persist (SC-003); parser-only <30s for 1,000 rows  
 **Constraints**: Microsoft 365 / CSP scope only; deterministic output for identical CSV bytes (SC-004); partial row success; Aspire DI storage clients only; Web calls API only (no storage clients in `BillDrift.Web`)  
 **Scale/Scope**: Single-tenant reseller; one CSV file type; monthly export; optional lifecycle/pricing columns
@@ -60,7 +60,7 @@ Implement a Giacom `SubscriptionManagementReport.csv` ingestion pipeline that ex
 | II. Testing Standards | ✅ PASS | Golden-file CSV fixtures; scope filter regression; Azurite store integration; normalizer unit tests |
 | III. Consistent User Experience | ✅ PASS | Log reason codes align with 002/003; API returns structured summary |
 | IV. Security by Design | ✅ PASS | File size limits; no secrets in logs; Aspire DI storage; uploaded CSV in private blob container |
-| V. Billing Accuracy & Human Control | ✅ PASS | Ingestion only — no Stripe writes; subscription truth is Giacom-authoritative input; partial import with visible skips |
+| V. Billing Accuracy & Human Control | ✅ PASS | Ingestion only  -  no Stripe writes; subscription truth is Giacom-authoritative input; partial import with visible skips |
 | VI. Pragmatic Simplicity | ✅ PASS | Reuse CsvHelper; mirror 008 storage split; in-memory stores for tests; single orchestration service |
 
 ### Post-Design
@@ -74,7 +74,7 @@ Implement a Giacom `SubscriptionManagementReport.csv` ingestion pipeline that ex
 | V | ✅ PASS | Re-import produces identical `RawImportId` keys; scope exclusions logged not silent |
 | VI | ✅ PASS | No SQL; no new CSV library; normalizer in Application (concrete class, no extra interface beyond 001 stub) |
 
-**Gate result**: PASS — proceed to `/speckit-tasks`.
+**Gate result**: PASS  -  proceed to `/speckit-tasks`.
 
 ## Project Structure
 
@@ -159,7 +159,7 @@ tests/
 │   └── Normalization/
 │       └── SubscriptionManagementNormalizerTests.cs
 └── fixtures/
-    └── subscription-management/                        # ★ NEW — sanitized CSV fixtures
+    └── subscription-management/                        # ★ NEW  -  sanitized CSV fixtures
         ├── subscription-management-sample-a.csv
         ├── mixed-products.csv
         ├── column-variant.csv
@@ -175,11 +175,11 @@ tests/
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| — | — | — |
+|  -  |  -  |  -  |
 
 ## Phase 0: Research
 
-**Status**: ✅ Complete — see [research.md](./research.md)
+**Status**: ✅ Complete  -  see [research.md](./research.md)
 
 Key decisions:
 - Reuse CsvHelper (R1)
@@ -211,16 +211,16 @@ Key decisions:
 
 ### Design Invariants
 
-1. **Aspire DI only**: `AzureBlobIngestionArchiveStore(BlobServiceClient, …)` and `AzureTableIngestionRunIndexStore(TableServiceClient, …)` — never `new BlobServiceClient(connectionString)`.
+1. **Aspire DI only**: `AzureBlobIngestionArchiveStore(BlobServiceClient, …)` and `AzureTableIngestionRunIndexStore(TableServiceClient, …)`  -  never `new BlobServiceClient(connectionString)`.
 2. **Blob first, manifest last**: Write result payloads, then `manifest.json` as commit marker (008 pattern).
 3. **Parser pure**: `ISubscriptionManagementCsvIngester` has no storage dependency; orchestration service composes parser + stores.
 4. **No Web storage access**: Upload UI (future) posts to API only.
 5. **No SQL**: Ingestion index in Table Storage; all payloads in Blob Storage.
-6. **Scope before map**: Product scope filter runs before raw row emission — excluded rows never in output collections.
+6. **Scope before map**: Product scope filter runs before raw row emission  -  excluded rows never in output collections.
 
 ## Phase 2: Implementation Tasks
 
-**Status**: Pending — run `/speckit-tasks` to generate [tasks.md](./tasks.md)
+**Status**: Pending  -  run `/speckit-tasks` to generate [tasks.md](./tasks.md)
 
 Expected task groups:
 1. Extend domain types (`RawSubscriptionManagementRow`, `MicrosoftSubscriptionLine`, lifecycle VOs)
@@ -250,11 +250,11 @@ Expected task groups:
 
 ## User Constraints (Applied)
 
-- BillDrift v1 uses **Azure Blob Storage** and **Azure Table Storage** exclusively for ingestion persistence — **no SQL**
-- Storage implemented via Aspire-provided DI-injected `BlobServiceClient` and `TableServiceClient` — no manual connection string construction
+- BillDrift v1 uses **Azure Blob Storage** and **Azure Table Storage** exclusively for ingestion persistence  -  **no SQL**
+- Storage implemented via Aspire-provided DI-injected `BlobServiceClient` and `TableServiceClient`  -  no manual connection string construction
 
 ## Next Steps
 
-1. `/speckit-tasks` — generate dependency-ordered implementation tasks
+1. `/speckit-tasks`  -  generate dependency-ordered implementation tasks
 2. Obtain sanitized production `SubscriptionManagementReport.csv` exports (minimum 2 variants + mixed-product sample) before header map lock-in
-3. `/speckit-implement` — build parser, normalizer, Azure stores, and regression tests
+3. `/speckit-implement`  -  build parser, normalizer, Azure stores, and regression tests

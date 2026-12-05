@@ -95,15 +95,15 @@ When `SubscriptionItemId` column is absent but `SubscriptionId`, `ProductId`, an
 Test fixtures under `tests/fixtures/stripe-csv/` MUST document which alias set they exercise in a comment row or companion README:
 
 ```text
-# Fixture: subscriptions-sample-a.csv — uses Stripe Dashboard default headers (2026-Q2)
+# Fixture: subscriptions-sample-a.csv  -  uses Stripe Dashboard default headers (2026-Q2)
 ```
 
 Include at least:
 
-1. **sample-a** — canonical headers, multi-item subscription, full metadata
-2. **column-variant** — reordered columns + alternate alias labels (`customer_id` vs `Customer ID`)
-3. **partial-metadata** — rows with missing offer_id / sku_id for warning tests
-4. **mixed-status** — active + canceled rows for filter tests
+1. **sample-a**  -  canonical headers, multi-item subscription, full metadata
+2. **column-variant**  -  reordered columns + alternate alias labels (`customer_id` vs `Customer ID`)
+3. **partial-metadata**  -  rows with missing offer_id / sku_id for warning tests
+4. **mixed-status**  -  active + canceled rows for filter tests
 
 ## Versioning
 

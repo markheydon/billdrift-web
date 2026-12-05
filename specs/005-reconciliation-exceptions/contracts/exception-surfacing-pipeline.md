@@ -99,7 +99,7 @@ Record each suppression in `SurfacingContext.Suppressed` for audit (`SuppressedC
 | `run.Mismatches` contains orphan `MismatchId` in `ProposedChange` | Skip invalid link; log via `Suppressed` audit (internal invariant) |
 | Match group referenced by mismatch not found | Treat as ungrouped exception; evidence from mismatch fields only |
 
-No exceptions thrown for empty mismatch sets — returns zero-count view model with `HasExceptions == false`.
+No exceptions thrown for empty mismatch sets  -  returns zero-count view model with `HasExceptions == false`.
 
 ---
 

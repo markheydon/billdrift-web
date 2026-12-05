@@ -34,6 +34,6 @@
 ## Notes
 
 - All checklist items pass on initial validation (2026-07-02).
-- Domain entity names (`StripeBillingItem`, etc.) appear only in Assumptions and Dependencies as contract references — functional requirements use business language.
+- Domain entity names (`StripeBillingItem`, etc.) appear only in Assumptions and Dependencies as contract references  -  functional requirements use business language.
 - Default active status set (`active`, `trialing`, `past_due`) documented in FR-019 based on standard Stripe billing operator expectations; adjustable via configuration in planning phase.
 - Ready for `/speckit-plan`.

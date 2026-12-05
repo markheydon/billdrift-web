@@ -9,7 +9,7 @@
 dotnet --version   # Expect 10.x
 ```
 
-Place sanitized CSV fixtures under `tests/fixtures/subscription-management/` (obtain from production export before parser lock-in — see [research.md](./research.md) R12).
+Place sanitized CSV fixtures under `tests/fixtures/subscription-management/` (obtain from production export before parser lock-in  -  see [research.md](./research.md) R12).
 
 Start Aspire AppHost (Azurite tables + blobs):
 

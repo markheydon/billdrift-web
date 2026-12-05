@@ -12,7 +12,7 @@
 
 ### User Story 1 - Persist a Complete Reconciliation Run Record (Priority: P1)
 
-As a billing operator, I need every reconciliation run stored as an immutable historical record that captures what inputs were used, which product-mapping rules applied, what the engine found, and what was proposed—so that I can answer "what did we know and decide at the time?" months later without re-ingesting source files.
+As a billing operator, I need every reconciliation run stored as an immutable historical record that captures what inputs were used, which product-mapping rules applied, what the engine found, and what was proposed - so that I can answer "what did we know and decide at the time?" months later without re-ingesting source files.
 
 **Why this priority**: Without durable run records, all downstream comparison and trend analysis is impossible. This is the foundation for traceability and audit.
 
@@ -30,7 +30,7 @@ As a billing operator, I need every reconciliation run stored as an immutable hi
 
 ### User Story 2 - Browse and Inspect Run History (Priority: P1)
 
-As a billing operator or reviewer, I need to browse past reconciliation runs, filter by billing period and date, and open any run to inspect its inputs, results, and linked decisions—so that I can investigate historical billing drift without relying on spreadsheets or memory.
+As a billing operator or reviewer, I need to browse past reconciliation runs, filter by billing period and date, and open any run to inspect its inputs, results, and linked decisions - so that I can investigate historical billing drift without relying on spreadsheets or memory.
 
 **Why this priority**: Stored data delivers value only when operators can find and read it. Inspection is the primary day-to-day audit workflow.
 
@@ -48,11 +48,11 @@ As a billing operator or reviewer, I need to browse past reconciliation runs, fi
 
 ### User Story 3 - Compare Runs Month-to-Month (Priority: P2)
 
-As a billing operator, I need to compare two reconciliation runs—typically consecutive billing periods—to see what changed in inputs, exceptions, and proposals—so that I can distinguish new drift from carry-over issues and verify whether prior corrections took effect.
+As a billing operator, I need to compare two reconciliation runs - typically consecutive billing periods - to see what changed in inputs, exceptions, and proposals - so that I can distinguish new drift from carry-over issues and verify whether prior corrections took effect.
 
 **Why this priority**: Month-to-month comparison is the most common audit question after basic run inspection. It turns isolated snapshots into actionable change analysis.
 
-**Independent Test**: Given stored runs for January and February billing periods, the operator selects both runs and receives a structured comparison showing input deltas (new/removed/changed line counts per domain), exception deltas (new, resolved, persisting), and proposal deltas—without requiring manual diff of raw files.
+**Independent Test**: Given stored runs for January and February billing periods, the operator selects both runs and receives a structured comparison showing input deltas (new/removed/changed line counts per domain), exception deltas (new, resolved, persisting), and proposal deltas - without requiring manual diff of raw files.
 
 **Acceptance Scenarios**:
 
@@ -66,7 +66,7 @@ As a billing operator, I need to compare two reconciliation runs—typically con
 
 ### User Story 4 - Identify Recurring Drift Trends (Priority: P2)
 
-As a billing operator, I need to see which mismatches repeat across multiple runs for the same customer, product, or issue category—so that I can prioritize root-cause fixes over repeatedly reviewing the same unresolved drift.
+As a billing operator, I need to see which mismatches repeat across multiple runs for the same customer, product, or issue category - so that I can prioritize root-cause fixes over repeatedly reviewing the same unresolved drift.
 
 **Why this priority**: Recurring mismatches indicate systemic mapping, pricing, or process gaps. Trend visibility reduces operator fatigue and focuses effort.
 
@@ -84,7 +84,7 @@ As a billing operator, I need to see which mismatches repeat across multiple run
 
 ### User Story 5 - Track Pricing Drift Between Intended Retail Pricing and Stripe Catalogue (Priority: P2)
 
-As a billing operator, I need to see how intended retail pricing and the Stripe product/price catalogue evolved across runs—so that I can detect when RRP changes were not reflected in Stripe, when manual overrides shifted effective pricing, or when catalogue gaps persist over time.
+As a billing operator, I need to see how intended retail pricing and the Stripe product/price catalogue evolved across runs - so that I can detect when RRP changes were not reflected in Stripe, when manual overrides shifted effective pricing, or when catalogue gaps persist over time.
 
 **Why this priority**: Pricing drift affects margin and customer billing at scale. Separating RRP-vs-Stripe catalogue trends from subscription-level mismatches clarifies where catalogue maintenance is failing.
 
@@ -102,7 +102,7 @@ As a billing operator, I need to see how intended retail pricing and the Stripe 
 
 ### User Story 6 - Link Approval and Execution Outcomes to Run History (Priority: P3)
 
-As a billing operator or auditor, I need each run record to reflect the approval decisions made on its proposals and, when write-back is enabled in the future, the execution outcomes—so that the full lifecycle from detection through decision through application is traceable from one place.
+As a billing operator or auditor, I need each run record to reflect the approval decisions made on its proposals and, when write-back is enabled in the future, the execution outcomes - so that the full lifecycle from detection through decision through application is traceable from one place.
 
 **Why this priority**: Approval audit exists separately today; linking it to run history completes the story but depends on persisted runs and the existing approval workflow.
 
@@ -120,7 +120,7 @@ As a billing operator or auditor, I need each run record to reflect the approval
 
 ### Edge Cases
 
-- What happens when a run is started but fails before producing results? A failed run record is stored with failure reason, partial input snapshot state, and no results—so operators know the attempt occurred.
+- What happens when a run is started but fails before producing results? A failed run record is stored with failure reason, partial input snapshot state, and no results - so operators know the attempt occurred.
 - What happens when input source files are re-uploaded with the same name but different content? Each snapshot records a content fingerprint; duplicate filenames across runs are distinguished by fingerprint and upload timestamp.
 - What happens when storage limits approach configured retention thresholds? Older runs are eligible for archival or tiered retention per policy; archived runs remain discoverable with restored-on-demand detail, and operators receive notice before any run is purged.
 - What happens when mapping version is updated mid-period and a re-run occurs? Both runs are retained with their respective mapping version identifiers; comparisons flag the version change.
@@ -158,7 +158,7 @@ As a billing operator or auditor, I need each run record to reflect the approval
 - **ReconciliationRunRecord**: Immutable aggregate for one run attempt. Attributes include run identifier, billing period scope, timestamps, initiator, mapping version reference, input snapshot references, results snapshot, status (completed, failed), and summary metrics.
 - **InputSnapshot**: Point-in-time capture of one input domain used by a run. Attributes include domain type (supplier cost, subscription truth, intended retail pricing, Stripe billing/catalogue), source metadata, normalized record count, content fingerprint, and serialized normalized payload or reference to stored payload.
 - **MappingVersionReference**: Identifies the canonical product-mapping rules applied. Attributes include version identifier, effective date, and optional change summary label.
-- **RunResultsSnapshot**: Frozen reconciliation output. Attributes include match groups, exceptions, proposed actions, and summary counts by issue category—aligned with engine output at run time.
+- **RunResultsSnapshot**: Frozen reconciliation output. Attributes include match groups, exceptions, proposed actions, and summary counts by issue category - aligned with engine output at run time.
 - **RunComparisonReport**: Derived artifact comparing two runs. Attributes include earlier and later run references, exception deltas (new, resolved, persisting), input change summaries, and mapping version change indicator.
 - **DriftTrendEntry**: Aggregated view of a recurring mismatch. Attributes include stable mismatch identity, occurrence count, first seen run, last seen run, associated proposal decision summary across runs, and issue category.
 - **PricingDriftTimelineEntry**: Aggregated pricing change view for one commercial product key. Attributes include commercial key, event type (RRP change, override change, Stripe price change, catalogue missing), effective amounts, run date, and persistence duration when applicable.

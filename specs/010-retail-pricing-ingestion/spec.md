@@ -108,16 +108,16 @@ As a billing operator, I need ingestion to tolerate minor column changes across 
 
 ### Edge Cases
 
-- Price list contains zero qualifying rows — import completes with an empty intended pricing collection and informational summary, not treated as error.
-- Duplicate commercial keys within the same catalogue file — each row is processed independently; when duplicates exist, the last successfully processed row for that key wins for catalogue sourcing, with a warning logged for the duplicate.
-- Manual override and catalogue row for the same commercial key — manual override always wins for effective intended retail price regardless of processing order.
-- Product status is End of Sale but subscriptions remain active — RRP is still the intended retail price; status is flagged for operator review during reconciliation.
-- Platform column absent or blank — record is emitted with platform classified as unknown; reconciliation proceeds without blocking.
-- Term is Triennial but billing frequency is Annual — both dimensions are preserved independently on the commercial key as exported.
-- Wholesale present but RRP blank — row is skipped with a logged failure because intended retail price cannot be established from catalogue data.
-- Manual override for a product with only partial commercial key dimensions (e.g., missing SKU ID) — entry is rejected with a validation message listing required fields.
-- Currency not stated in source — amounts are interpreted using the operator's configured default billing currency (assumed GBP for UK resellers).
-- Margin percentage and absolute margin disagree with wholesale/RRP — source values are preserved as written; reconciliation may flag inconsistency downstream rather than correcting at ingestion.
+- Price list contains zero qualifying rows  -  import completes with an empty intended pricing collection and informational summary, not treated as error.
+- Duplicate commercial keys within the same catalogue file  -  each row is processed independently; when duplicates exist, the last successfully processed row for that key wins for catalogue sourcing, with a warning logged for the duplicate.
+- Manual override and catalogue row for the same commercial key  -  manual override always wins for effective intended retail price regardless of processing order.
+- Product status is End of Sale but subscriptions remain active  -  RRP is still the intended retail price; status is flagged for operator review during reconciliation.
+- Platform column absent or blank  -  record is emitted with platform classified as unknown; reconciliation proceeds without blocking.
+- Term is Triennial but billing frequency is Annual  -  both dimensions are preserved independently on the commercial key as exported.
+- Wholesale present but RRP blank  -  row is skipped with a logged failure because intended retail price cannot be established from catalogue data.
+- Manual override for a product with only partial commercial key dimensions (e.g., missing SKU ID)  -  entry is rejected with a validation message listing required fields.
+- Currency not stated in source  -  amounts are interpreted using the operator's configured default billing currency (assumed GBP for UK resellers).
+- Margin percentage and absolute margin disagree with wholesale/RRP  -  source values are preserved as written; reconciliation may flag inconsistency downstream rather than correcting at ingestion.
 
 ## Requirements *(mandatory)*
 
@@ -187,7 +187,7 @@ As a billing operator, I need ingestion to tolerate minor column changes across 
 - **SC-003**: When catalogue and manual override conflict on the same commercial key, 100% of resolution outcomes use the manual override RRP in pricing regression fixtures.
 - **SC-004**: Intended pricing records enable Stripe catalogue validation: in reconciliation regression fixtures, at least 95% of catalogue price mismatches are detected when Stripe unit amounts differ from intended RRP beyond tolerance.
 - **SC-005**: Intended pricing records enable margin analysis: wholesale amounts from ingestion align with supplier cost comparison scenarios in at least 95% of matched commercial-key fixtures.
-- **SC-006**: Partial-import scenarios (fixture with 5% malformed rows) complete with all valid rows emitted, structured skip logs for failures, and partial-success status — without aborting the entire import.
+- **SC-006**: Partial-import scenarios (fixture with 5% malformed rows) complete with all valid rows emitted, structured skip logs for failures, and partial-success status  -  without aborting the entire import.
 
 ## Assumptions
 

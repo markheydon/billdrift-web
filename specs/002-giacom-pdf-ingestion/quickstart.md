@@ -11,7 +11,7 @@ This guide validates the PDF ingestion pipeline once implementation tasks are co
 dotnet --version   # Expect 10.x
 ```
 
-Place sanitized PDF fixtures under `tests/fixtures/giacom-pdf/` (not committed until obtained — see plan.md).
+Place sanitized PDF fixtures under `tests/fixtures/giacom-pdf/` (not committed until obtained  -  see plan.md).
 
 ## Solution Layout (after implementation)
 
@@ -115,15 +115,15 @@ dotnet test tests/BillDrift.Infrastructure.Tests --configuration Release --verbo
 | `partial-success-sample.pdf` | FR-018, SC-003 |
 | `encrypted-sample.pdf` | Document fail, FR-020 edge case |
 
-Golden JSON files contain arrays of expected line field objects (not full `RawImportId` if timestamps differ — compare business fields and line keys separately).
+Golden JSON files contain arrays of expected line field objects (not full `RawImportId` if timestamps differ  -  compare business fields and line keys separately).
 
 ## Related Artifacts
 
-- [data-model.md](./data-model.md) — result and log types
-- [contracts/pdf-ingestion-pipeline.md](./contracts/pdf-ingestion-pipeline.md) — interface guarantees
-- [contracts/giacom-block-grammar.md](./contracts/giacom-block-grammar.md) — parsing rules
-- [spec.md](./spec.md) — business requirements
-- [../001-billing-domain-model/contracts/normalization.md](../001-billing-domain-model/contracts/normalization.md) — downstream normalizer
+- [data-model.md](./data-model.md)  -  result and log types
+- [contracts/pdf-ingestion-pipeline.md](./contracts/pdf-ingestion-pipeline.md)  -  interface guarantees
+- [contracts/giacom-block-grammar.md](./contracts/giacom-block-grammar.md)  -  parsing rules
+- [spec.md](./spec.md)  -  business requirements
+- [../001-billing-domain-model/contracts/normalization.md](../001-billing-domain-model/contracts/normalization.md)  -  downstream normalizer
 
 ## Out of Scope for This Quickstart
 

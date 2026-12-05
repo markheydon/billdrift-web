@@ -7,7 +7,7 @@ public interface ISubscriptionManagementCsvIngester
 {
     /// <summary>
     /// Parses <c>SubscriptionManagementReport.csv</c> into raw rows and normalized subscription truth lines.
-    /// Never throws for parse failures — inspect <see cref="SubscriptionManagementCsvIngestionResult.Status"/>.
+    /// Never throws for parse failures  -  inspect <see cref="SubscriptionManagementCsvIngestionResult.Status"/>.
     /// </summary>
     SubscriptionManagementCsvIngestionResult Ingest(
         SubscriptionManagementCsvIngestionRequest request,

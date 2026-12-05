@@ -4,7 +4,7 @@ using BillDrift.Application.Reconciliation.ExceptionSurfacing.Mapping;
 
 namespace BillDrift.Application.Reconciliation.ExceptionSurfacing.Phases;
 
-/// <summary>Phase 1 — collects mismatch-mapped and derived exception candidates.</summary>
+/// <summary>Phase 1  -  collects mismatch-mapped and derived exception candidates.</summary>
 public sealed class CollectPhase
 {
     private readonly MismatchToExceptionMapper _mapper = new();

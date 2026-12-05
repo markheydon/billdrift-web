@@ -11,11 +11,11 @@ Implement a deterministic reconciliation engine in `BillDrift.Application.Reconc
 ## Technical Context
 
 **Language/Version**: C# 14 / .NET 10  
-**Primary Dependencies**: BCL only — no external matching libraries; reuse existing `BillDrift.Domain` types  
-**Storage**: N/A — in-memory `ReconciliationInputs` snapshot; persistence deferred  
+**Primary Dependencies**: BCL only  -  no external matching libraries; reuse existing `BillDrift.Domain` types  
+**Storage**: N/A  -  in-memory `ReconciliationInputs` snapshot; persistence deferred  
 **Testing**: xUnit + FluentAssertions in `BillDrift.Application.Tests`; extend domain fixtures from 001  
 **Target Platform**: Azure (Aspire solution); engine runs anywhere .NET 10 runs  
-**Project Type**: Modular .NET Aspire solution — Application-layer pure reconciliation pipeline  
+**Project Type**: Modular .NET Aspire solution  -  Application-layer pure reconciliation pipeline  
 **Performance Goals**: Reconcile 50 customers × ~20 products (<1,000 match groups) in <5 seconds (SC-005); typical monthly run <1s  
 **Constraints**: Deterministic output (FR-015, SC-002); no Stripe API calls; no side effects; mandatory code comments on matching rules (constitution I); human approval boundary preserved (FR-020)  
 **Scale/Scope**: Single-tenant reseller; 7 mismatch types + non-CSP manual review flag; configurable run options via `ReconciliationOptions`
@@ -24,10 +24,10 @@ Implement a deterministic reconciliation engine in `BillDrift.Application.Reconc
 
 | Artifact | Usage |
 |----------|-------|
-| `ReconciliationRun`, `ReconciliationInputs`, `EntityMatchGroup`, `Mismatch`, `ProposedChange` | Output and input types — no schema changes expected |
+| `ReconciliationRun`, `ReconciliationInputs`, `EntityMatchGroup`, `Mismatch`, `ProposedChange` | Output and input types  -  no schema changes expected |
 | `MismatchType`, `ProposedActionType`, `MatchConfidence` | Rule engine enums |
 | `ProductMapping`, `CommercialKey`, `CustomerIdentity` | Matching keys |
-| `contracts/reconciliation-engine.md` | Baseline contract — extended by this feature's contracts |
+| `contracts/reconciliation-engine.md` | Baseline contract  -  extended by this feature's contracts |
 | Domain test fixtures | `reconciliation-quantity-mismatch`, `reconciliation-determinism` |
 
 ### Dependency on 002-giacom-pdf-ingestion / 003-stripe-csv-ingestion
@@ -37,7 +37,7 @@ Implement a deterministic reconciliation engine in `BillDrift.Application.Reconc
 | Normalized `SupplierCostLine` | Supplier cost reconciliation input |
 | Normalized `MicrosoftSubscriptionLine` | Subscription truth reconciliation input |
 | Normalized `StripeBillingItem` + catalogue | Stripe billing state input |
-| Normalizer interfaces (`IGiacomBillingNormalizer`, etc.) | Upstream — engine consumes outputs only |
+| Normalizer interfaces (`IGiacomBillingNormalizer`, etc.) | Upstream  -  engine consumes outputs only |
 
 ### Dependency on pricing ingestion (adjacent)
 
@@ -66,11 +66,11 @@ Implement a deterministic reconciliation engine in `BillDrift.Application.Reconc
 |-----------|--------|-------|
 | I | ✅ PASS | Stage contracts in `contracts/`; fuzzy fallback algorithm specified deterministically in research R3 |
 | II | ✅ PASS | quickstart.md defines fixture scenarios per mismatch type + golden run comparison |
-| III | ✅ N/A | — |
+| III | ✅ N/A |  -  |
 | IV | ✅ PASS | Engine is read-only over inputs |
 | V | ✅ PASS | Proposed changes carry idempotency keys; low-confidence matches suppress bill-impacting actions |
 
-**Gate result**: PASS — proceed to `/speckit-tasks`.
+**Gate result**: PASS  -  proceed to `/speckit-tasks`.
 
 ## Project Structure
 
@@ -120,11 +120,11 @@ src/
 │   │       ├── StripeCatalogueIndex.cs
 │   │       └── ProductMappingIndex.cs
 │   ├── Mapping/
-│   │   └── IProductMappingResolver.cs        # Existing — reuse
+│   │   └── IProductMappingResolver.cs        # Existing  -  reuse
 │   └── Reconciliation/
-│       └── IReconciliationEngine.cs            # Existing — remove stub to separate file
+│       └── IReconciliationEngine.cs            # Existing  -  remove stub to separate file
 └── BillDrift.Domain/
-    └── Reconciliation/                         # Existing domain types — no changes expected
+    └── Reconciliation/                         # Existing domain types  -  no changes expected
 
 tests/
 ├── BillDrift.Application.Tests/
@@ -137,7 +137,7 @@ tests/
 │       ├── MismatchDetectorTests.cs
 │       └── GoldenRunComparer.cs
 └── fixtures/
-    └── reconciliation/                       # ★ NEW — full ReconciliationInputs JSON
+    └── reconciliation/                       # ★ NEW  -  full ReconciliationInputs JSON
         ├── clean-match-all-domains.json
         ├── missing-in-stripe.json
         ├── quantity-mismatch.json
@@ -152,7 +152,7 @@ tests/
             └── quantity-mismatch-run.json
 ```
 
-**Structure Decision**: Reconciliation logic lives entirely in `BillDrift.Application` — no Infrastructure dependency. The engine is a pure function over domain types. `ReconciliationEngineStub` moves to test helpers or is removed once real engine ships. Pipeline stages are internal; public surface remains `IReconciliationEngine` + existing request/options types.
+**Structure Decision**: Reconciliation logic lives entirely in `BillDrift.Application`  -  no Infrastructure dependency. The engine is a pure function over domain types. `ReconciliationEngineStub` moves to test helpers or is removed once real engine ships. Pipeline stages are internal; public surface remains `IReconciliationEngine` + existing request/options types.
 
 ## Complexity Tracking
 
@@ -160,11 +160,11 @@ tests/
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| — | — | — |
+|  -  |  -  |  -  |
 
 ## Phase 0: Research
 
-**Status**: ✅ Complete — see [research.md](./research.md)
+**Status**: ✅ Complete  -  see [research.md](./research.md)
 
 Key decisions:
 - Pipeline of ordered stages with shared `ReconciliationContext` (R1)
@@ -189,7 +189,7 @@ Key decisions:
 
 ## Phase 2: Implementation Tasks
 
-**Status**: Pending — run `/speckit-tasks` to generate [tasks.md](./tasks.md)
+**Status**: Pending  -  run `/speckit-tasks` to generate [tasks.md](./tasks.md)
 
 Expected task groups:
 1. Extract `ReconciliationEngineStub` to test helpers; scaffold pipeline + context
@@ -216,6 +216,6 @@ Expected task groups:
 
 ## Next Steps
 
-1. `/speckit-tasks` — generate dependency-ordered implementation tasks
+1. `/speckit-tasks`  -  generate dependency-ordered implementation tasks
 2. Ensure normalized input fixtures exist for all four domains (may require normalizer stubs)
-3. `/speckit-implement` — build engine and regression tests
+3. `/speckit-implement`  -  build engine and regression tests

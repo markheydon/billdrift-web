@@ -105,7 +105,7 @@ internal sealed class ProductLineParser
             return null;
         }
 
-        // Overlapping ranges (e.g. wide product column) — prefer the rightmost matching column.
+        // Overlapping ranges (e.g. wide product column)  -  prefer the rightmost matching column.
         return matches.Count == 1
             ? matches[0]
             : matches.OrderByDescending(c => c.MinX).First();

@@ -1,0 +1,48 @@
+# Solution architecture
+
+## Audience
+
+Contributors orienting to the .NET solution layout and runtime topology.
+
+## Logical layers
+
+BillDrift follows a modular monolith split across class libraries and deployable projects:
+
+| Layer | Project | Responsibility |
+| --- | --- | --- |
+| Domain | `BillDrift.Domain` | Billing types, reconciliation concepts, invariants |
+| Application | `BillDrift.Application` | Use cases, orchestration, interfaces for infrastructure |
+| Infrastructure | `BillDrift.Infrastructure` | Azure Table/Blob stores, PDF/CSV ingestion, external adapters |
+| API | `BillDrift.Api` | Minimal APIs and HTTP boundaries over Application services |
+| Web | `BillDrift.Web` | Fluent UI Blazor operator UI; calls API only (no direct storage) |
+| Service defaults | `BillDrift.ServiceDefaults` | Shared Aspire service configuration |
+| AppHost | `BillDrift.AppHost` | Aspire distributed application: API, Web, Azure Storage emulator |
+
+Tests mirror production projects under `tests/` (`Domain`, `Application`, `Infrastructure`, `Api`).
+
+## Runtime topology (local)
+
+[AppHost.cs](../../src/BillDrift.AppHost/AppHost.cs) registers:
+
+- Azure Storage with `RunAsEmulator()` (tables and blobs resources).
+- **api** project with health check, table and blob references.
+- **webfrontend** with external HTTP, API reference, and `WaitFor(api)`.
+
+The Web app resolves the API via Aspire service discovery (for example `https+http://api`), not hard-coded URLs in source.
+
+## Data storage
+
+v1 uses **Azure Blob and Table** storage for ingestion archives, run history, approval workflow, and related indices. There is **no SQL** database in the current architecture. Integration tests may use in-memory stores or Azurite depending on the test project.
+
+Consume storage only through DI-registered clients from Aspire integration packages when running under AppHost (see [AGENTS.md](../../AGENTS.md)).
+
+## UI stack
+
+Operator pages use **Microsoft Fluent UI for Blazor** (v5). Patterns and component usage are documented in [`.cursor/skills/fluentui-blazor-usage/`](../../.cursor/skills/fluentui-blazor-usage/).
+
+## Spec Kit and ADRs
+
+- **Feature specs:** `specs/NNN-feature-name/` (spec, plan, tasks, contracts).
+- **Architectural decisions:** `adr/` (binding ADRs only when status is Accepted; see [adr/README.md](../../adr/README.md)).
+
+Significant architecture changes need an ADR before implementation diverges from documented intent.

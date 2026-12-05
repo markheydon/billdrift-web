@@ -72,4 +72,4 @@ Reconciliation results page and run detail "Proposals" tab show **"Send to appro
 ## Notes
 
 - No Application-layer ingest contract change.
-- Idempotency: second ingest may supersede stale proposals per 007 rules — surface counts in response.
+- Idempotency: second ingest may supersede stale proposals per 007 rules  -  surface counts in response.

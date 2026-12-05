@@ -219,12 +219,12 @@ Empty PDF with zero lines but valid structure (e.g., cover only) → `Success` w
 
 | Constant | Default | Rationale |
 |----------|---------|-----------|
-| `MaxFileSizeBytes` | 20 MB | Constitution IV — bounded upload |
+| `MaxFileSizeBytes` | 20 MB | Constitution IV  -  bounded upload |
 | `MaxPageCount` | 500 | Prevents runaway parse on corrupt files |
 | `MaxLogSnippetLength` | 200 | Avoid logging full customer data |
 
 ## Related Artifacts
 
-- [contracts/pdf-ingestion-pipeline.md](./contracts/pdf-ingestion-pipeline.md) — interface contract
-- [contracts/giacom-block-grammar.md](./contracts/giacom-block-grammar.md) — segmentation rules
-- [../001-billing-domain-model/data-model.md](../001-billing-domain-model/data-model.md) — domain raw import types
+- [contracts/pdf-ingestion-pipeline.md](./contracts/pdf-ingestion-pipeline.md)  -  interface contract
+- [contracts/giacom-block-grammar.md](./contracts/giacom-block-grammar.md)  -  segmentation rules
+- [../001-billing-domain-model/data-model.md](../001-billing-domain-model/data-model.md)  -  domain raw import types

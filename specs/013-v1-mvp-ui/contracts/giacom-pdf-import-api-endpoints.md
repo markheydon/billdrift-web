@@ -47,7 +47,7 @@ Base: `/api/imports/giacom-pdf`
 |--------|-----------|
 | 400 | Missing file |
 | 413 | File too large |
-| 422 | Parse failed (zero valid lines) — include `FailureReason` and diagnostic summary |
+| 422 | Parse failed (zero valid lines)  -  include `FailureReason` and diagnostic summary |
 
 ---
 
@@ -98,6 +98,6 @@ app.MapGiacomPdfImportEndpoints();
 
 ## Notes
 
-- No new domain parsing rules — ingester behaviour unchanged.
+- No new domain parsing rules  -  ingester behaviour unchanged.
 - `SourceDocumentId` fingerprint stable per 002 contract.
 - Operator context from `IOperatorContext` for audit (future).

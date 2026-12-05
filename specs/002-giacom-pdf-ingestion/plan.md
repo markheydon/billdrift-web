@@ -12,10 +12,10 @@ Implement a Giacom pre-billing and post-billing PDF ingestion pipeline that extr
 
 **Language/Version**: C# 14 / .NET 10  
 **Primary Dependencies**: UglyToad.PdfPig (PDF text + bounding boxes); BCL only in Application contract layer  
-**Storage**: N/A — in-memory stream input; blob upload deferred to infrastructure feature  
+**Storage**: N/A  -  in-memory stream input; blob upload deferred to infrastructure feature  
 **Testing**: xUnit + FluentAssertions; PDF fixture regression suite in `BillDrift.Infrastructure.Tests`  
 **Target Platform**: Azure (Aspire solution); parser runs anywhere .NET 10 runs  
-**Project Type**: Modular .NET Aspire solution — Infrastructure parser + Application import contract  
+**Project Type**: Modular .NET Aspire solution  -  Infrastructure parser + Application import contract  
 **Performance Goals**: Parse 500+ lines / 50+ customers in <2 minutes (SC-001); typical monthly PDF <30s  
 **Constraints**: Deterministic output for identical PDF bytes (SC-004); open-source dependency only; parser failures isolated per line/block (constitution IV)  
 **Scale/Scope**: Single-tenant reseller; 2 report variants (pre/post billing); monthly batch; format drift tolerance without per-month templates
@@ -41,7 +41,7 @@ Implement a Giacom pre-billing and post-billing PDF ingestion pipeline that extr
 | II. Testing Standards | ✅ PASS | Integration tests with representative PDF fixtures per format variant; regression required before merge |
 | III. Consistent User Experience | ✅ N/A | No UI; log reason codes and outcome status align with future operator terminology (`partial success`, `skipped line`) |
 | IV. Security by Design | ✅ PASS | PDF size/page limits at intake; no secrets in logs; password-protected PDFs rejected at document level |
-| V. Billing Accuracy & Human Control | ✅ PASS | Extraction only — no Stripe writes; supplier lines explicitly non-authoritative; partial import with visible skips |
+| V. Billing Accuracy & Human Control | ✅ PASS | Extraction only  -  no Stripe writes; supplier lines explicitly non-authoritative; partial import with visible skips |
 
 ### Post-Design
 
@@ -49,11 +49,11 @@ Implement a Giacom pre-billing and post-billing PDF ingestion pipeline that extr
 |-----------|--------|-------|
 | I | ✅ PASS | Pipeline stages documented in contract; internal parse types not leaked across assembly boundary |
 | II | ✅ PASS | quickstart.md defines fixture-based validation; golden-file comparison for determinism |
-| III | ✅ N/A | — |
+| III | ✅ N/A |  -  |
 | IV | ✅ PASS | `IngestionLogEntry` excludes full document content; snippets capped |
 | V | ✅ PASS | Re-import produces identical `RawImportId` keys; no silent line drops (FR-023) |
 
-**Gate result**: PASS — proceed to `/speckit-tasks`.
+**Gate result**: PASS  -  proceed to `/speckit-tasks`.
 
 ## Project Structure
 
@@ -96,10 +96,10 @@ src/
 │               ├── PdfTextLine.cs
 │               ├── CustomerBlock.cs
 │               └── ParsedProductLine.cs
-└── BillDrift.Domain/                         # Existing — no changes required
+└── BillDrift.Domain/                         # Existing  -  no changes required
 
 tests/
-├── BillDrift.Infrastructure.Tests/           # ★ NEW — PDF parser integration tests
+├── BillDrift.Infrastructure.Tests/           # ★ NEW  -  PDF parser integration tests
 │   └── Import/
 │       └── Giacom/
 │           ├── GiacomBillingPdfIngesterTests.cs
@@ -107,7 +107,7 @@ tests/
 │           ├── BlockSegmenterTests.cs
 │           └── GoldenFileComparer.cs
 └── fixtures/
-    └── giacom-pdf/                           # ★ NEW — sanitized PDF fixtures
+    └── giacom-pdf/                           # ★ NEW  -  sanitized PDF fixtures
         ├── pre-billing-sample-a.pdf
         ├── pre-billing-sample-b.pdf
         ├── post-billing-sample-a.pdf
@@ -117,7 +117,7 @@ tests/
             └── ...
 ```
 
-**Structure Decision**: Follow 001 architecture — parsers in Infrastructure, contracts in Application, domain types unchanged. New `BillDrift.Infrastructure.Tests` project holds PDF regression tests (constitution II requires ingestion integration tests). Internal parse types stay in Infrastructure and are not referenced by Application or Domain.
+**Structure Decision**: Follow 001 architecture  -  parsers in Infrastructure, contracts in Application, domain types unchanged. New `BillDrift.Infrastructure.Tests` project holds PDF regression tests (constitution II requires ingestion integration tests). Internal parse types stay in Infrastructure and are not referenced by Application or Domain.
 
 ## Complexity Tracking
 
@@ -125,11 +125,11 @@ tests/
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| — | — | — |
+|  -  |  -  |  -  |
 
 ## Phase 0: Research
 
-**Status**: ✅ Complete — see [research.md](./research.md)
+**Status**: ✅ Complete  -  see [research.md](./research.md)
 
 Key decisions:
 - PdfPig for positional text extraction (R1)
@@ -153,7 +153,7 @@ Key decisions:
 
 ## Phase 2: Implementation Tasks
 
-**Status**: Pending — run `/speckit-tasks` to generate [tasks.md](./tasks.md)
+**Status**: Pending  -  run `/speckit-tasks` to generate [tasks.md](./tasks.md)
 
 Expected task groups:
 1. Add PdfPig package reference to Infrastructure
@@ -179,6 +179,6 @@ Expected task groups:
 
 ## Next Steps
 
-1. `/speckit-tasks` — generate dependency-ordered implementation tasks
+1. `/speckit-tasks`  -  generate dependency-ordered implementation tasks
 2. Obtain sanitized production PDF fixtures (minimum 2 pre + 2 post) before parser implementation
-3. `/speckit-implement` — build parser and regression tests
+3. `/speckit-implement`  -  build parser and regression tests

@@ -70,7 +70,7 @@
                 <FluentLabel Weight="LabelWeight.Semibold">Subscriptions (required)</FluentLabel>
                 <StripeFilePicker InputId="stripe-subscriptions"
                                   Accept=".csv"
-                                  Hint="subscriptions.csv — required"
+                                  Hint="subscriptions.csv  -  required"
                                   SelectedFileName="@_stripeSubscriptionsName"
                                   OnFileSelected="@OnStripeSubscriptionsSelected" />
             </div>
@@ -78,7 +78,7 @@
                 <FluentLabel Weight="LabelWeight.Semibold">Products (optional)</FluentLabel>
                 <StripeFilePicker InputId="stripe-products"
                                   Accept=".csv"
-                                  Hint="products.csv — optional"
+                                  Hint="products.csv  -  optional"
                                   SelectedFileName="@_stripeProductsName"
                                   OnFileSelected="@OnStripeProductsSelected" />
             </div>
@@ -86,7 +86,7 @@
                 <FluentLabel Weight="LabelWeight.Semibold">Prices (optional)</FluentLabel>
                 <StripeFilePicker InputId="stripe-prices"
                                   Accept=".csv"
-                                  Hint="prices.csv — optional"
+                                  Hint="prices.csv  -  optional"
                                   SelectedFileName="@_stripePricesName"
                                   OnFileSelected="@OnStripePricesSelected" />
             </div>
@@ -268,7 +268,7 @@
         runs.Select(r => new IngestionRunHistoryGrid.IngestionRunHistoryRow(
             r.UploadedAt,
             r.Status,
-            r.OriginalFileName ?? "—",
+            r.OriginalFileName ?? "-",
             FormatDetails(r.Summary?.RowsEmitted, r.FailureReason))).ToList();
 
     private static IReadOnlyList<IngestionRunHistoryGrid.IngestionRunHistoryRow> MapRetailRuns(
@@ -276,7 +276,7 @@
         runs.Select(r => new IngestionRunHistoryGrid.IngestionRunHistoryRow(
             r.UploadedAt,
             r.Status,
-            r.OriginalFileName ?? "—",
+            r.OriginalFileName ?? "-",
             FormatDetails(r.Summary?.CatalogueRowsEmitted, r.FailureReason))).ToList();
 
     private static IReadOnlyList<IngestionRunHistoryGrid.IngestionRunHistoryRow> MapPdfRuns(
@@ -284,7 +284,7 @@
         runs.Select(r => new IngestionRunHistoryGrid.IngestionRunHistoryRow(
             r.UploadedAt,
             r.Status,
-            r.OriginalFileName ?? "—",
+            r.OriginalFileName ?? "-",
             FormatDetails(r.Summary?.LinesExtracted, r.FailureReason))).ToList();
 
     private static IReadOnlyList<IngestionRunHistoryGrid.IngestionRunHistoryRow> MapStripeRuns(
@@ -292,7 +292,7 @@
         runs.Select(r => new IngestionRunHistoryGrid.IngestionRunHistoryRow(
             r.UploadedAt,
             r.Status,
-            r.OriginalFileName ?? "—",
+            r.OriginalFileName ?? "-",
             FormatDetails(r.Summary?.SubscriptionItemsExtracted, r.FailureReason))).ToList();
 
     private static string FormatDetails(int? recordCount, string? failureReason)
@@ -302,6 +302,6 @@
             return failureReason;
         }
 
-        return recordCount is null ? "—" : $"{recordCount:N0} records";
+        return recordCount is null ? "-" : $"{recordCount:N0} records";
     }
 }

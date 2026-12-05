@@ -80,7 +80,7 @@ List catalogue reconciliation runs (paginated from table index).
 | Param | Type | Default |
 |-------|------|---------|
 | `limit` | int | 20 |
-| `continuation` | string | — |
+| `continuation` | string |  -  |
 
 ### Response `200 OK`
 
@@ -142,4 +142,4 @@ Idempotent: re-ingest skips already-ingested idempotency keys.
 
 ## Web Integration (deferred)
 
-`BillDrift.Web` consumes these endpoints via HTTP client — **no** direct `BlobServiceClient` / `TableServiceClient` in Web project. v1 validation uses API + quickstart scenarios.
+`BillDrift.Web` consumes these endpoints via HTTP client  -  **no** direct `BlobServiceClient` / `TableServiceClient` in Web project. v1 validation uses API + quickstart scenarios.

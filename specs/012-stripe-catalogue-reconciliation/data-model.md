@@ -6,7 +6,7 @@
 
 ## Overview
 
-Catalogue reconciliation compares a Stripe product/price snapshot against canonical product mappings and intended retail pricing, emitting typed exceptions and approval-ready proposed fixes. Persistence uses Azure Blob (snapshots) + Azure Table (index) via Aspire-injected clients — **no SQL**.
+Catalogue reconciliation compares a Stripe product/price snapshot against canonical product mappings and intended retail pricing, emitting typed exceptions and approval-ready proposed fixes. Persistence uses Azure Blob (snapshots) + Azure Table (index) via Aspire-injected clients  -  **no SQL**.
 
 ```mermaid
 flowchart LR
@@ -197,7 +197,7 @@ In-memory index for product/price lookup, duplicate grouping, and RRP comparison
 | Archive run inputs + results | Blob (`catalogue-reconciliation-runs`) |
 | Run list, filter by date | Table (`cataloguereconciliationruns`) |
 
-Constructor: `(BlobServiceClient, TableServiceClient, IOptions<CatalogueReconciliationStorageOptions>)` — clients injected by Aspire; **no manual connection strings**.
+Constructor: `(BlobServiceClient, TableServiceClient, IOptions<CatalogueReconciliationStorageOptions>)`  -  clients injected by Aspire; **no manual connection strings**.
 
 ### `InMemoryCatalogueReconciliationStore`
 

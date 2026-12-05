@@ -9,7 +9,7 @@
 
 **Rationale**:
 - MIT license; proven in 003 for header-mapped dashboard exports.
-- Handles quoted fields, embedded commas, UTF-8 BOM — typical Giacom CSV characteristics.
+- Handles quoted fields, embedded commas, UTF-8 BOM  -  typical Giacom CSV characteristics.
 - No new dependency; constitution VI (pragmatic simplicity).
 
 **Alternatives considered**:
@@ -58,7 +58,7 @@
 
 **Decision**: Two-tier **`ProductScopeClassifier`**:
 
-1. **Hard exclude** when `Service`, `Product Type`, or `Product` matches known non-CSP patterns (e.g., `Exclaimer`, `Non-CSP`, `Third Party`, `Add-on` — configurable deny list in contract).
+1. **Hard exclude** when `Service`, `Product Type`, or `Product` matches known non-CSP patterns (e.g., `Exclaimer`, `Non-CSP`, `Third Party`, `Add-on`  -  configurable deny list in contract).
 2. **Hard include** when any of: `Service` contains `Microsoft` / `Office 365` / `Microsoft 365`; `Product Type` contains `CSP` / `NCE`; `Product` matches Microsoft 365 naming patterns (`Microsoft 365`, `Office 365`, `Exchange Online`, `SharePoint`, `Teams`, `Defender`, `Entra`, `Azure AD`, `Dynamics 365 Business`).
 3. **Ambiguous** (blank service, Microsoft-like product name): **include with warning** log (`ProductScopeAmbiguous`); **exclude with warning** only when deny-list token matches.
 
@@ -88,7 +88,7 @@
 **Decision**: Align with 002 R10 and 003 metadata rules:
 - **Mex ID**: trim whitespace; preserve casing in `MexIdRaw`; normalised `MexId` value object applies trim + uppercase for correlation (consistent with PDF ingestion).
 - **Offer ID / SKU ID**: trim whitespace; preserve raw; normalised `OfferId`/`SkuId` value objects apply trim + consistent casing per 001 normalization contract.
-- Missing Offer ID or SKU ID: emit raw row with warning; normalizer skips row or produces line without `CommercialKeyRoot` — **ingestion emits raw row**; **normalization** fails individual rows when commercial key required (documented in pipeline contract).
+- Missing Offer ID or SKU ID: emit raw row with warning; normalizer skips row or produces line without `CommercialKeyRoot`  -  **ingestion emits raw row**; **normalization** fails individual rows when commercial key required (documented in pipeline contract).
 
 **Rationale**:
 - FR-015/FR-016/FR-017 alignment.
@@ -114,7 +114,7 @@
 **Decision**: Implement **`SubscriptionManagementNormalizer`** in `BillDrift.Application.Normalization` as part of this feature (not deferred).
 
 **Rationale**:
-- Spec FR-024 requires output ready for Stripe reconciliation — that is `MicrosoftSubscriptionLine`, not raw rows alone.
+- Spec FR-024 requires output ready for Stripe reconciliation  -  that is `MicrosoftSubscriptionLine`, not raw rows alone.
 - 001 stubbed interface; implementation is bounded and testable with CSV fixtures.
 - Status/term/frequency mapping reuses 001 normalization contract tables.
 
@@ -127,12 +127,12 @@
 | **Azure Blob** (`ingestion-uploads` container) | Original CSV bytes at `{ingestionId}/source/SubscriptionManagementReport.csv`; result JSON at `{ingestionId}/result/manifest.json` + `raw-rows.json` + `subscription-truth.json` |
 | **Azure Table** (`ingestionruns` table) | Queryable index: ingestion ID, source kind, filename, content hash, uploaded at, status, summary counts, blob paths |
 
-**Clients**: Aspire-injected `BlobServiceClient` and `TableServiceClient` only — `builder.AddAzureBlobServiceClient("blobs")` / `AddAzureTableServiceClient("tables")` already in `BillDrift.Api/Program.cs`.
+**Clients**: Aspire-injected `BlobServiceClient` and `TableServiceClient` only  -  `builder.AddAzureBlobServiceClient("blobs")` / `AddAzureTableServiceClient("tables")` already in `BillDrift.Api/Program.cs`.
 
 **Rationale**:
 - User constraint: v1 uses Blob + Table exclusively; no SQL.
 - User constraint: no manual connection string construction.
-- 008 `InputSnapshotMetadata` consumes fingerprints from ingestion — table index enables operator upload history and API listing.
+- 008 `InputSnapshotMetadata` consumes fingerprints from ingestion  -  table index enables operator upload history and API listing.
 - Parser tests remain stream-based (no Azure required); Azurite integration tests for stores.
 
 **Alternatives considered**:

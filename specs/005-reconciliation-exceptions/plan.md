@@ -6,16 +6,16 @@
 
 ## Summary
 
-Implement a deterministic exception surfacing layer in `BillDrift.Application.Reconciliation.ExceptionSurfacing` that consumes a completed `ReconciliationRun` from the reconciliation engine (feature 004) and produces a `ReconciliationExceptionViewModel` — a UI-ready, presentation-agnostic graph with run summary, customer groups, and individual exceptions carrying type, severity, category, explanation, and evidence. The layer maps engine `Mismatch` records to 11 operator-facing categories, derives gap-filling exceptions (orphaned Stripe items, Mex ID mismatch, product mismatch), applies suppression and catalogue consolidation to reduce false positives, computes `RequiresActionNow` triage flags, and orders output for operator workflows. No UI, no Stripe writes, no domain schema changes.
+Implement a deterministic exception surfacing layer in `BillDrift.Application.Reconciliation.ExceptionSurfacing` that consumes a completed `ReconciliationRun` from the reconciliation engine (feature 004) and produces a `ReconciliationExceptionViewModel`  -  a UI-ready, presentation-agnostic graph with run summary, customer groups, and individual exceptions carrying type, severity, category, explanation, and evidence. The layer maps engine `Mismatch` records to 11 operator-facing categories, derives gap-filling exceptions (orphaned Stripe items, Mex ID mismatch, product mismatch), applies suppression and catalogue consolidation to reduce false positives, computes `RequiresActionNow` triage flags, and orders output for operator workflows. No UI, no Stripe writes, no domain schema changes.
 
 ## Technical Context
 
 **Language/Version**: C# 14 / .NET 10  
-**Primary Dependencies**: BCL only — consumes existing `BillDrift.Domain` reconciliation types; no external libraries  
-**Storage**: N/A — in-memory `ReconciliationRun` → view model transformation  
+**Primary Dependencies**: BCL only  -  consumes existing `BillDrift.Domain` reconciliation types; no external libraries  
+**Storage**: N/A  -  in-memory `ReconciliationRun` → view model transformation  
 **Testing**: xUnit + FluentAssertions in `BillDrift.Application.Tests/ExceptionSurfacing/`; fixtures chain engine + surfacing  
 **Target Platform**: Azure (Aspire solution); surfacing runs anywhere .NET 10 runs  
-**Project Type**: Modular .NET Aspire solution — Application-layer presentation transform over reconciliation output  
+**Project Type**: Modular .NET Aspire solution  -  Application-layer presentation transform over reconciliation output  
 **Performance Goals**: Surface exceptions for 50-customer run (<500 match groups) in <500ms; negligible overhead vs engine execution  
 **Constraints**: Deterministic output (FR-022, SC-002); no Stripe API calls; no side effects; mandatory code comments on suppression and mapping rules (constitution I); operator terminology consistency (FR-024, constitution III)  
 **Scale/Scope**: 11 exception categories; 3 reconciliation domains; 5 suppression rules; 3 derived detectors; single concrete `ExceptionSurfacingService`
@@ -24,7 +24,7 @@ Implement a deterministic exception surfacing layer in `BillDrift.Application.Re
 
 | Artifact | Usage |
 |----------|-------|
-| `ReconciliationRun`, `EntityMatchGroup`, `Mismatch`, `ProposedChange` | Input types — no schema changes |
+| `ReconciliationRun`, `EntityMatchGroup`, `Mismatch`, `ProposedChange` | Input types  -  no schema changes |
 | `MismatchType`, `MismatchSeverity`, `MatchConfidence` | Mapping and guard inputs |
 | `CustomerIdentity`, `CommercialKey` | Grouping and product context |
 | `contracts/reconciliation-engine.md` | Baseline contract |
@@ -61,9 +61,9 @@ Implement a deterministic exception surfacing layer in `BillDrift.Application.Re
 | III | ✅ PASS | Evidence builder produces labelled multi-source bundles per FR-019 |
 | IV | ✅ PASS | Evidence values formatted from domain fields only; no credential fields |
 | V | ✅ PASS | `ProposedChangeId` reference only; no approval/apply logic in surfacing |
-| VI | ✅ PASS | No new interfaces; Application subfolder only; complexity tracked — no violations |
+| VI | ✅ PASS | No new interfaces; Application subfolder only; complexity tracked  -  no violations |
 
-**Gate result**: PASS — proceed to `/speckit-tasks`.
+**Gate result**: PASS  -  proceed to `/speckit-tasks`.
 
 ## Project Structure
 
@@ -137,7 +137,7 @@ tests/
 
 ## Phase 0 Output
 
-See [research.md](./research.md) — all technical context items resolved:
+See [research.md](./research.md)  -  all technical context items resolved:
 - R1: Application layer placement
 - R2: Concrete `ExceptionSurfacingService` (no interface)
 - R3: Mismatch-to-exception mapping with catalogue subdivision

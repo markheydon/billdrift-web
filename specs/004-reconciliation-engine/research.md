@@ -72,7 +72,7 @@
 **Decision**: Build `IntendedPriceIndex` keyed by `CommercialKey`:
 
 - Insert all catalogue-sourced prices first
-- Overlay manual overrides (`PriceSource.ManualOverride`) — **override wins on key collision** (FR-017)
+- Overlay manual overrides (`PriceSource.ManualOverride`)  -  **override wins on key collision** (FR-017)
 - Missing key → no invented price; downstream stages flag pricing reference gap in mismatch description
 
 **Rationale**: Implements FR-017 and spec edge case for override precedence. Index built once per run for O(1) lookup during price comparison.
@@ -134,7 +134,7 @@
 - Emit **`MappingAmbiguous`** mismatch referencing all candidate Stripe item IDs
 - No quantity/price comparison until resolved
 
-**Rationale**: Spec edge case — duplicate billing must not silently merge. Ambiguous mapping blocks false corrective actions.
+**Rationale**: Spec edge case  -  duplicate billing must not silently merge. Ambiguous mapping blocks false corrective actions.
 
 **Alternatives considered**:
 
@@ -202,7 +202,7 @@
 
 **Decision**: Keep **`IReconciliationEngine` in Application**; implementation in **`BillDrift.Application.Reconciliation`** namespace; **no Infrastructure project involvement**.
 
-**Rationale**: Engine is pure orchestration over domain types. Matches 001 R5 normalization boundary — ingestion in Infrastructure, business rules in Application.
+**Rationale**: Engine is pure orchestration over domain types. Matches 001 R5 normalization boundary  -  ingestion in Infrastructure, business rules in Application.
 
 **Alternatives considered**:
 

@@ -84,7 +84,7 @@ Built from `StripeBillingItem` collection plus embedded product/price metadata o
 
 ### `StripePriceSnapshot` / `StripeProductSnapshot`
 
-Internal read-only views extracted during indexing — not persisted domain entities.
+Internal read-only views extracted during indexing  -  not persisted domain entities.
 
 | Snapshot | Key fields |
 |----------|------------|
@@ -236,4 +236,4 @@ src/BillDrift.Application/Reconciliation/
 | `MismatchType` enum | No | Non-CSP uses `MappingMissing` + description |
 | `ReconciliationInputs` | No | Input snapshot |
 
-If implementation discovers `ReconciliationInputs` lacks Stripe catalogue products/prices separate from billing items, extend inputs in a minimal follow-up PR — prefer extracting catalogue data from billing items + optional catalogue list on inputs.
+If implementation discovers `ReconciliationInputs` lacks Stripe catalogue products/prices separate from billing items, extend inputs in a minimal follow-up PR  -  prefer extracting catalogue data from billing items + optional catalogue list on inputs.

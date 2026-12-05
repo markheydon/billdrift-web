@@ -8,9 +8,9 @@
 **Decision**: Use **CsvHelper** (v30+) with `ClassMap` / dynamic header mapping for Stripe dashboard exports.
 
 **Rationale**:
-- MIT license — compatible with open-source BillDrift constitution.
+- MIT license  -  compatible with open-source BillDrift constitution.
 - Header-name-based column binding supports FR-010 (column order drift) without fixed indexes.
-- Handles quoted fields, embedded commas, and UTF-8 BOM — common in Stripe exports.
+- Handles quoted fields, embedded commas, and UTF-8 BOM  -  common in Stripe exports.
 - Pure .NET, widely adopted; minimal learning curve for contributors.
 
 **Alternatives considered**:
@@ -106,7 +106,7 @@ Parsed into `IReadOnlyDictionary<string, string>` on raw records; typed fields (
 **Rationale**:
 - Matches spec FR-019/FR-020 and edge cases (trialing/past_due billable or recoverable).
 - Operator opt-in for diagnostics without polluting routine reconciliation.
-- Excluded rows increment `Summary.SubscriptionsFilteredByStatus` — not errors (FR-021).
+- Excluded rows increment `Summary.SubscriptionsFilteredByStatus`  -  not errors (FR-021).
 
 **Alternatives considered**:
 

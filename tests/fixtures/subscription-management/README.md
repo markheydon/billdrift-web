@@ -14,4 +14,4 @@ Production CSV exports were unavailable when this feature was implemented; fixtu
 
 Golden expected output lives under `expected/`. Regenerate with test helper `GoldenFileComparer.WriteGoldenFile` when parser behaviour is intentionally changed.
 
-**Commit policy**: Only sanitized synthetic data — no production customer names, tenant IDs, or commercial keys from live exports.
+**Commit policy**: Only sanitized synthetic data  -  no production customer names, tenant IDs, or commercial keys from live exports.

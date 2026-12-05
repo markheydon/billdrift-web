@@ -11,6 +11,9 @@
 *.sln.docstates
 *.env
 
+# Local dev artefacts (for example ASP.NET HTTPS cert export for Windows host)
+.local/
+
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 

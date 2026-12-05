@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: User description: "Define the core domain model for a billing drift reconciliation system used by a Microsoft 365 reseller. Stripe is the source of truth for customer billing. The system reconciles four data domains: supplier cost billing (Giacom PDFs), Microsoft subscription truth (Giacom Subscription Management report), intended retail pricing (Giacom price list / ResellerPricingVsRRP.csv), and customer billing state (Stripe subscriptions + product catalogue). Include canonical mapping, reconciliation run concepts, mismatch types, and proposed corrective actions. Domain-only scope — no UI, persistence, or API."
+**Input**: User description: "Define the core domain model for a billing drift reconciliation system used by a Microsoft 365 reseller. Stripe is the source of truth for customer billing. The system reconciles four data domains: supplier cost billing (Giacom PDFs), Microsoft subscription truth (Giacom Subscription Management report), intended retail pricing (Giacom price list / ResellerPricingVsRRP.csv), and customer billing state (Stripe subscriptions + product catalogue). Include canonical mapping, reconciliation run concepts, mismatch types, and proposed corrective actions. Domain-only scope  -  no UI, persistence, or API."
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -95,15 +95,15 @@ As a reconciliation operator, I need mismatches categorized by type (missing in 
 
 ### Edge Cases
 
-- Supplier PDF contains pro-rated adjustment lines alongside recurring lines for the same product and period — charge type distinguishes them; recurring totals must not double-count adjustments.
-- Subscription Management report includes suspended or cancelled subscriptions — status must be modeled so reconciliation can exclude or flag non-active lines according to business rules.
-- Price list entry marked EndOfSale — pricing comparison must still use last known RRP but flag status for operator review.
-- Manual price override conflicts with price list for the same offer/SKU/term/frequency — domain must represent precedence (manual override wins) and record override source.
-- Stripe metadata missing Mex ID, offer ID, or SKU ID — mapping-missing mismatch rather than incorrect auto-match.
-- Same product appears under multiple supplier naming variants in one billing period — ProductMapping supplier naming variants resolve to one canonical product.
-- Duplicate supplier reference identifiers across lines — idempotency keys prevent duplicate normalization on re-import.
-- Customer has multiple Stripe subscriptions — matching scoped by customer + subscription + item, not customer alone.
-- Non-CSP products (non-Microsoft-365) present in supplier billing — ProductMapping classification (CSP vs non-CSP) allows scoped reconciliation to Microsoft 365 only.
+- Supplier PDF contains pro-rated adjustment lines alongside recurring lines for the same product and period  -  charge type distinguishes them; recurring totals must not double-count adjustments.
+- Subscription Management report includes suspended or cancelled subscriptions  -  status must be modeled so reconciliation can exclude or flag non-active lines according to business rules.
+- Price list entry marked EndOfSale  -  pricing comparison must still use last known RRP but flag status for operator review.
+- Manual price override conflicts with price list for the same offer/SKU/term/frequency  -  domain must represent precedence (manual override wins) and record override source.
+- Stripe metadata missing Mex ID, offer ID, or SKU ID  -  mapping-missing mismatch rather than incorrect auto-match.
+- Same product appears under multiple supplier naming variants in one billing period  -  ProductMapping supplier naming variants resolve to one canonical product.
+- Duplicate supplier reference identifiers across lines  -  idempotency keys prevent duplicate normalization on re-import.
+- Customer has multiple Stripe subscriptions  -  matching scoped by customer + subscription + item, not customer alone.
+- Non-CSP products (non-Microsoft-365) present in supplier billing  -  ProductMapping classification (CSP vs non-CSP) allows scoped reconciliation to Microsoft 365 only.
 
 ## Requirements *(mandatory)*
 
@@ -140,7 +140,7 @@ As a reconciliation operator, I need mismatches categorized by type (missing in 
 
 - **FR-013**: Domain model MUST define shared value objects for: MexId, TenantId, OfferId, SkuId, BillingPeriod, Term, BillingFrequency, Money/CurrencyAmount, and CommercialKey (offer + SKU + term + frequency).
 - **FR-014**: Normalized entities MUST be immutable after creation; corrections produce new instances rather than mutating shared state.
-- **FR-015**: Domain model MUST separate raw import types from normalized domain types — normalization is a distinct conceptual operation, not embedded in import structures.
+- **FR-015**: Domain model MUST separate raw import types from normalized domain types  -  normalization is a distinct conceptual operation, not embedded in import structures.
 
 #### Canonical Product Mapping
 
@@ -167,10 +167,10 @@ As a reconciliation operator, I need mismatches categorized by type (missing in 
 
 #### Raw Import Layer
 
-- **RawGiacomBillingLine**: Single line from pre/post billing PDF — Mex ID, raw product name, quantity, raw charge type text, period text, cost text, supplier reference fields, source document reference.
-- **RawSubscriptionManagementRow**: Row from Giacom Subscription Management report — customer name, Mex ID, tenant ID, offer ID, SKU ID, licences, term, frequency, renewal date, status, supplier subscription ID.
-- **RawPriceListRow**: Row from ResellerPricingVsRRP.csv — offer ID, SKU ID, term, frequency, wholesale, RRP, margin, margin %, status.
-- **RawManualPriceEntry**: Operator-entered price not in list — same commercial dimensions as price list row plus entry reason and effective date.
+- **RawGiacomBillingLine**: Single line from pre/post billing PDF  -  Mex ID, raw product name, quantity, raw charge type text, period text, cost text, supplier reference fields, source document reference.
+- **RawSubscriptionManagementRow**: Row from Giacom Subscription Management report  -  customer name, Mex ID, tenant ID, offer ID, SKU ID, licences, term, frequency, renewal date, status, supplier subscription ID.
+- **RawPriceListRow**: Row from ResellerPricingVsRRP.csv  -  offer ID, SKU ID, term, frequency, wholesale, RRP, margin, margin %, status.
+- **RawManualPriceEntry**: Operator-entered price not in list  -  same commercial dimensions as price list row plus entry reason and effective date.
 - **RawStripeCustomer**, **RawStripeSubscription**, **RawStripeSubscriptionItem**, **RawStripeProduct**, **RawStripePrice**: Stripe objects with IDs, amounts, intervals, quantities, and metadata dictionary.
 
 #### Normalized Domain Entities
@@ -210,11 +210,11 @@ As a reconciliation operator, I need mismatches categorized by type (missing in 
 
 ### Measurable Outcomes
 
-- **SC-001**: Domain model covers 100% of fields enumerated in the feature description across all four data domains, canonical mapping, and reconciliation concepts — verifiable by checklist against source field list.
+- **SC-001**: Domain model covers 100% of fields enumerated in the feature description across all four data domains, canonical mapping, and reconciliation concepts  -  verifiable by checklist against source field list.
 - **SC-002**: Every normalized entity type includes a stable identifier or composite key enabling idempotent re-processing of the same import data without duplicate reconciliation artifacts.
 - **SC-003**: All seven mismatch types and four proposed action types are representable with at least one concrete example scenario documented in acceptance tests (no untyped "other" bucket required).
-- **SC-004**: Raw import and normalized entity types are distinct for every external source — zero shared mutable types between layers.
-- **SC-005**: A developer can implement reconciliation engine logic using only the domain types without referencing UI, persistence, or API concerns — verifiable by plan-phase architecture review.
+- **SC-004**: Raw import and normalized entity types are distinct for every external source  -  zero shared mutable types between layers.
+- **SC-005**: A developer can implement reconciliation engine logic using only the domain types without referencing UI, persistence, or API concerns  -  verifiable by plan-phase architecture review.
 - **SC-006**: Determinism requirement (FR-025) is testable: given two identical ReconciliationInputs instances, output mismatch sets are equivalent by MismatchType and entity reference.
 
 ## Assumptions
@@ -231,6 +231,6 @@ As a reconciliation operator, I need mismatches categorized by type (missing in 
 
 ## Dependencies
 
-- BillDrift Constitution v1.0.0 — billing accuracy, determinism, and human approval principles constrain how ProposedChange will later be applied (approval workflow out of scope here but informs action modeling).
+- BillDrift Constitution v1.0.0  -  billing accuracy, determinism, and human approval principles constrain how ProposedChange will later be applied (approval workflow out of scope here but informs action modeling).
 - Future ingestion features will produce Raw* types; this domain model is their normalization target.
 - ProductMapping may initially be seeded manually or from CSV before automated inference exists.

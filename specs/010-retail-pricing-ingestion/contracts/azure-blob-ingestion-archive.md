@@ -96,7 +96,7 @@ Feeds:
 ## Interface Extension
 
 ```csharp
-// BillDrift.Application.Ingestion.IIngestionBlobStore — add:
+// BillDrift.Application.Ingestion.IIngestionBlobStore  -  add:
 Task<string> PersistRetailPricingResultAsync(
     Guid ingestionId,
     RetailPricingCsvIngestionResult result,
@@ -125,4 +125,4 @@ Task<IReadOnlyList<IntendedPrice>?> GetResolvedPricesAsync(
 
 - **No SQL**
 - **Aspire DI only** for `BlobServiceClient`
-- **No Web storage clients** — UI posts to API
+- **No Web storage clients**  -  UI posts to API

@@ -2,7 +2,7 @@
 
 @if (Exceptions is null || !Exceptions.HasExceptions)
 {
-    <FluentMessageBar Intent="MessageBarIntent.Success">No exceptions — clean run.</FluentMessageBar>
+    <FluentMessageBar Intent="MessageBarIntent.Success">No exceptions  -  clean run.</FluentMessageBar>
 }
 else
 {
@@ -20,7 +20,7 @@ else
         @foreach (var ex in group.Exceptions.Where(Filter))
         {
             <FluentCard>
-                <strong>@ex.Category</strong> — @ex.Explanation
+                <strong>@ex.Category</strong>  -  @ex.Explanation
                 @if (ex.Evidence.Count > 0)
                 {
                     <ul>

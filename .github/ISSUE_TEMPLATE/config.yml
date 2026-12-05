@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support Policy
+    url: https://github.com/markheydon/billdrift-web/blob/main/SUPPORT.md
+    about: Read support routing and expectations before opening an issue.
+  - name: Usage Questions and Support
+    url: https://github.com/markheydon/billdrift-web/discussions
+    about: Ask setup and usage questions, or start a discussion before opening a new issue.
+  - name: Security Vulnerability Reporting
+    url: https://github.com/markheydon/billdrift-web/security/policy
+    about: Report vulnerabilities privately and review the disclosure policy.

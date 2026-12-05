@@ -1,4 +1,4 @@
-# Contract: Azure Table Schema — Approval Workflow
+# Contract: Azure Table Schema  -  Approval Workflow
 
 **Feature**: `007-reconciliation-approval-workflow`  
 **Storage**: Azure Table Storage via Aspire-injected `TableServiceClient`  
@@ -16,7 +16,7 @@ Create table idempotently on first store access via `AzureTableApprovalStore.Ens
 builder.AddAzureTableServiceClient("tables");
 ```
 
-Store constructor: `AzureTableApprovalStore(TableServiceClient client, IOptions<ApprovalStorageOptions> options)` — **no manual connection strings**.
+Store constructor: `AzureTableApprovalStore(TableServiceClient client, IOptions<ApprovalStorageOptions> options)`  -  **no manual connection strings**.
 
 ---
 
@@ -50,7 +50,7 @@ Store constructor: `AzureTableApprovalStore(TableServiceClient client, IOptions<
 | `LastOperatorId` | string | No | Last actor |
 | `LastUpdatedAt` | DateTimeOffset | Yes | UTC |
 
-**RowKey format**: `{runId:N}:{Uri.EscapeDataString(idempotencyKey)}` — max 1024 chars.
+**RowKey format**: `{runId:N}:{Uri.EscapeDataString(idempotencyKey)}`  -  max 1024 chars.
 
 ---
 
@@ -73,7 +73,7 @@ Append-only. **Never update or delete.**
 | `PriorValuesJson` | string | No | Snapshot at decision |
 | `ProposedValuesJson` | string | No | Snapshot at decision |
 
-**Query**: `PartitionKey eq 'decision' and RunId eq '{runId}'` — order by RowKey desc.
+**Query**: `PartitionKey eq 'decision' and RunId eq '{runId}'`  -  order by RowKey desc.
 
 ---
 

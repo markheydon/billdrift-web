@@ -76,14 +76,14 @@ As a reconciliation developer, I need ingested supplier cost lines normalized en
 
 ### Edge Cases
 
-- PDF contains zero product lines (cover sheet or summary only) — import completes with empty line collection and informational log, not treated as error.
-- Duplicate supplier reference identifiers appear on separate lines — each line is emitted independently; deduplication is deferred to normalization using idempotency keys.
-- Negative or credit amounts on pro-rated adjustment lines — line cost is captured as signed value; charge type distinguishes from recurring charges.
-- Customer name appears once per block with many product lines — all lines inherit the block's customer name and Mex ID.
-- Same Mex ID appears under different customer name spellings across blocks — each block preserved as extracted; customer identity reconciliation is downstream.
-- Non-Microsoft products (e.g., third-party add-ons) appear alongside CSP products — all lines extracted equally; CSP classification is not applied during ingestion.
-- Pre-billing PDF re-imported after post-billing PDF for same period — both imports retained with document type and source document reference; operator chooses which snapshot to reconcile.
-- PDF password-protected or corrupted — import fails at document level with clear operator message before line extraction begins.
+- PDF contains zero product lines (cover sheet or summary only)  -  import completes with empty line collection and informational log, not treated as error.
+- Duplicate supplier reference identifiers appear on separate lines  -  each line is emitted independently; deduplication is deferred to normalization using idempotency keys.
+- Negative or credit amounts on pro-rated adjustment lines  -  line cost is captured as signed value; charge type distinguishes from recurring charges.
+- Customer name appears once per block with many product lines  -  all lines inherit the block's customer name and Mex ID.
+- Same Mex ID appears under different customer name spellings across blocks  -  each block preserved as extracted; customer identity reconciliation is downstream.
+- Non-Microsoft products (e.g., third-party add-ons) appear alongside CSP products  -  all lines extracted equally; CSP classification is not applied during ingestion.
+- Pre-billing PDF re-imported after post-billing PDF for same period  -  both imports retained with document type and source document reference; operator chooses which snapshot to reconcile.
+- PDF password-protected or corrupted  -  import fails at document level with clear operator message before line extraction begins.
 
 ## Requirements *(mandatory)*
 
@@ -159,13 +159,13 @@ As a reconciliation developer, I need ingested supplier cost lines normalized en
 
 ## Assumptions
 
-- PDFs are provided to the pipeline as files (upload or stored blob); automated email pickup is out of scope for this feature — operators retrieve monthly emailed PDFs and submit them manually or via a separate delivery mechanism.
+- PDFs are provided to the pipeline as files (upload or stored blob); automated email pickup is out of scope for this feature  -  operators retrieve monthly emailed PDFs and submit them manually or via a separate delivery mechanism.
 - Currency is single-currency per document (GBP for UK Giacom resellers); multi-currency PDFs are out of scope for v1.
 - One PDF corresponds to one billing period snapshot; cross-PDF aggregation is handled downstream.
 - The domain raw import type (`RawGiacomBillingLine`) and normalized type (`SupplierCostLine`) defined in the billing domain model feature are the target output contracts; this feature specifies the extraction pipeline design, not the domain types themselves.
-- Offer/SKU mapping, CSP classification, and reconciliation are performed by separate pipelines using subscription management reports, price lists, and canonical product mapping — not during PDF ingestion.
+- Offer/SKU mapping, CSP classification, and reconciliation are performed by separate pipelines using subscription management reports, price lists, and canonical product mapping  -  not during PDF ingestion.
 - Password-protected PDFs are not supported; operators must provide unencrypted files.
-- "Supplier cost billing lines represent supplier charges, not authoritative subscription truth" — ingestion treats PDF content as supplier-reported data without validating against Microsoft or Stripe.
+- "Supplier cost billing lines represent supplier charges, not authoritative subscription truth"  -  ingestion treats PDF content as supplier-reported data without validating against Microsoft or Stripe.
 
 ## Dependencies
 

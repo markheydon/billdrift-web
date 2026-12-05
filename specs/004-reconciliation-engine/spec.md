@@ -87,7 +87,7 @@ As a billing operator, I need each reconciliation result for a customer and prod
 
 **Why this priority**: Correctness without explainability does not meet operator needs. The engine must make every flagged issue and proposed action traceable to source data.
 
-**Independent Test**: Given a fixture with at least one issue of each mismatch category, the operator can read each reconciliation result and identify which source values differ, why the issue was raised, and what change is proposed—without inspecting raw input files.
+**Independent Test**: Given a fixture with at least one issue of each mismatch category, the operator can read each reconciliation result and identify which source values differ, why the issue was raised, and what change is proposed - without inspecting raw input files.
 
 **Acceptance Scenarios**:
 

@@ -16,7 +16,7 @@ Create container idempotently on first write via `AzureBlobRunArchiveStore.Ensur
 builder.AddAzureBlobServiceClient("blobs");
 ```
 
-Store constructor: `AzureBlobRunArchiveStore(BlobServiceClient client, IOptions<RunHistoryStorageOptions> options)` — **no manual connection strings**.
+Store constructor: `AzureBlobRunArchiveStore(BlobServiceClient client, IOptions<RunHistoryStorageOptions> options)`  -  **no manual connection strings**.
 
 ---
 
@@ -119,7 +119,7 @@ Each file includes top-level `contentHash` field matching manifest (computed ove
 ## Write Protocol
 
 1. Write all input + results blobs with `Content-Type: application/json`
-2. Compute SHA-256 over UTF-8 bytes (canonical serialization — no pretty-print variance)
+2. Compute SHA-256 over UTF-8 bytes (canonical serialization  -  no pretty-print variance)
 3. Write `manifest.json` last (commit marker)
 4. Set blob metadata: `runid`, `status`, `schemaversion`
 
@@ -139,7 +139,7 @@ Each file includes top-level `contentHash` field matching manifest (computed ove
 
 When `IsArchived=true` on table row:
 - Set blob access tier to `Cool` (configurable)
-- Blobs remain at same paths — no path change on archive
+- Blobs remain at same paths  -  no path change on archive
 
 ---
 

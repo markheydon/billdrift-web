@@ -134,10 +134,10 @@ dotnet test tests/BillDrift.Application.Tests --filter "FullyQualifiedName~Catal
 
 | Symptom | Check |
 |---------|-------|
-| Empty exception set but catalogue wrong | Stripe ingestion missing products/prices files — only subscriptions uploaded |
+| Empty exception set but catalogue wrong | Stripe ingestion missing products/prices files  -  only subscriptions uploaded |
 | All `PricingReferenceGap` | Pricing ingestion run ID wrong or resolved-prices blob empty |
 | Azurite connection failures | AppHost storage emulator running; API has `tables` + `blobs` references |
-| Storage client not registered | `Program.cs` must use `AddAzureBlobServiceClient` / `AddAzureTableServiceClient` — no manual `BlobServiceClient` construction |
+| Storage client not registered | `Program.cs` must use `AddAzureBlobServiceClient` / `AddAzureTableServiceClient`  -  no manual `BlobServiceClient` construction |
 
 ---
 

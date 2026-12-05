@@ -20,4 +20,4 @@ Golden JSON files live under `expected/`. Regenerate with test helper `WriteGold
 
 ## Commit policy
 
-Use sanitized or synthetic data only — no production customer emails or payment details.
+Use sanitized or synthetic data only  -  no production customer emails or payment details.

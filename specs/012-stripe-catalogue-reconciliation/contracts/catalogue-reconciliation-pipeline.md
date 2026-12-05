@@ -15,7 +15,7 @@ Defines the staged pipeline for standalone Stripe catalogue reconciliation indep
 ### 1. `ValidateInputsStage`
 
 - Require non-empty `StripeProducts` or `StripePrices` (at least one catalogue record).
-- Validate `ProductMappings` non-null (may be empty — limits scope).
+- Validate `ProductMappings` non-null (may be empty  -  limits scope).
 - Validate `IntendedPrices` non-null.
 
 **Failure**: Return run with validation error in summary; no exceptions fabricated.
@@ -23,8 +23,8 @@ Defines the staged pipeline for standalone Stripe catalogue reconciliation indep
 ### 2. `BuildIndexesStage`
 
 - `StripeCatalogueSnapshotIndex.Build(products, prices)`
-- `ProductMappingIndex.Build(mappings, resolver, fuzzyMatcher)` — reuse 004 index
-- `IntendedPriceIndex.Build(intendedPrices)` — reuse 004 index with manual override precedence
+- `ProductMappingIndex.Build(mappings, resolver, fuzzyMatcher)`  -  reuse 004 index
+- `IntendedPriceIndex.Build(intendedPrices)`  -  reuse 004 index with manual override precedence
 
 ### 3. `DetectDuplicateConflictsStage`
 

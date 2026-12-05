@@ -4,7 +4,7 @@
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/, quickstart.md; `004-reconciliation-engine` complete (`IReconciliationEngine`, `ReconciliationRun`, mismatch detection fixtures)
 
-**UI note**: Backend-only — no Blazor exception list UI in scope (see plan.md). Delivers `ReconciliationExceptionViewModel` for future consumers.
+**UI note**: Backend-only  -  no Blazor exception list UI in scope (see plan.md). Delivers `ReconciliationExceptionViewModel` for future consumers.
 
 **Tests**: Included per constitution Principle II, `quickstart.md` validation scenarios, and contract test tables in `contracts/`.
 
@@ -53,7 +53,7 @@
 
 ---
 
-## Phase 3: User Story 3 — Work Through Exception Categories Across Reconciliation Domains (Priority: P1)
+## Phase 3: User Story 3  -  Work Through Exception Categories Across Reconciliation Domains (Priority: P1)
 
 **Goal**: Map engine mismatches to 11 operator categories across three reconciliation domains; derive orphaned Stripe, Mex ID, and product mismatch exceptions.
 
@@ -84,7 +84,7 @@
 
 ---
 
-## Phase 4: User Story 2 — Understand Each Exception with Clear Explanation and Evidence (Priority: P1)
+## Phase 4: User Story 2  -  Understand Each Exception with Clear Explanation and Evidence (Priority: P1)
 
 **Goal**: Every surfaced exception includes plain-language explanation and labelled multi-source evidence for operator verification.
 
@@ -108,7 +108,7 @@
 
 ---
 
-## Phase 5: User Story 1 — Review Prioritised Exceptions for a Customer (Priority: P1) 🎯 MVP
+## Phase 5: User Story 1  -  Review Prioritised Exceptions for a Customer (Priority: P1) 🎯 MVP
 
 **Goal**: Group exceptions by customer; order customer groups and exceptions by severity and action urgency; expose run summary counts.
 
@@ -130,11 +130,11 @@
 - [X] T042 [US1] Add within-group ordering test (severity → action urgency → category priority) in `OrderingTests.cs`
 - [X] T043 [US1] Add mixed-three-customers integration test asserting `Summary.BySeverity` and `RequiresActionNowCount` in `ExceptionSurfacingServiceTests.cs`
 
-**Checkpoint**: MVP — prioritised customer groups with summary statistics; ordering tests pass.
+**Checkpoint**: MVP  -  prioritised customer groups with summary statistics; ordering tests pass.
 
 ---
 
-## Phase 6: User Story 4 — Avoid Noise from Duplicate or Low-Confidence False Positives (Priority: P2)
+## Phase 6: User Story 4  -  Avoid Noise from Duplicate or Low-Confidence False Positives (Priority: P2)
 
 **Goal**: Suppress dependent exceptions, consolidate catalogue gaps, strip low-confidence proposed actions; surface fewer distinct problems than raw mismatch count.
 
@@ -163,7 +163,7 @@
 
 ---
 
-## Phase 7: User Story 5 — Consume a UI-Ready View Model Without Presentation Logic (Priority: P2)
+## Phase 7: User Story 5  -  Consume a UI-Ready View Model Without Presentation Logic (Priority: P2)
 
 **Goal**: Complete pipeline integration; expose `FlatExceptions()`, empty-state handling, and deterministic output for API/UI consumers.
 
@@ -205,13 +205,13 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
-- **US3 (Phase 3)**: Depends on Foundational — provides categorised `CollectPhase` output
-- **US2 (Phase 4)**: Depends on US3 CollectPhase — enriches exceptions with evidence
-- **US1 (Phase 5)**: Depends on US2 — **MVP** grouping/ordering on enriched exceptions
-- **US4 (Phase 6)**: Depends on US1 FinalizePhase stubs replaced — suppression runs before finalize in pipeline; implement Suppress/Consolidate then re-wire service order
-- **US5 (Phase 7)**: Depends on US4 — full pipeline integration
+- **Setup (Phase 1)**: No dependencies  -  start immediately
+- **Foundational (Phase 2)**: Depends on Setup  -  **BLOCKS all user stories**
+- **US3 (Phase 3)**: Depends on Foundational  -  provides categorised `CollectPhase` output
+- **US2 (Phase 4)**: Depends on US3 CollectPhase  -  enriches exceptions with evidence
+- **US1 (Phase 5)**: Depends on US2  -  **MVP** grouping/ordering on enriched exceptions
+- **US4 (Phase 6)**: Depends on US1 FinalizePhase stubs replaced  -  suppression runs before finalize in pipeline; implement Suppress/Consolidate then re-wire service order
+- **US5 (Phase 7)**: Depends on US4  -  full pipeline integration
 - **Polish (Phase 8)**: Depends on US5 completion
 
 ### User Story Dependencies
@@ -220,7 +220,7 @@
 |-------|------------|------------------------|
 | US3 (P1) | Foundational | Category mapping + derived detection via unit tests |
 | US2 (P1) | US3 | Evidence bundles via unit tests |
-| US1 (P1) | US2 | **MVP** — prioritised customer groups + summary |
+| US1 (P1) | US2 | **MVP**  -  prioritised customer groups + summary |
 | US4 (P2) | US1 | Suppression/consolidation via unit tests |
 | US5 (P2) | US4 | Complete view model + determinism |
 
@@ -306,6 +306,6 @@ With multiple developers after Phase 2:
 - Domain types in `BillDrift.Domain.Reconciliation` are unchanged (001); surfacing view models live in Application only
 - Fixtures may chain `IReconciliationEngine.Execute` on existing `tests/fixtures/reconciliation/` inputs or define `ReconciliationRequest` JSON per `ExceptionSurfacingTestBuilder`
 - Pipeline order in service: Collect → Suppress → Consolidate → Finalize (re-wire in T057 after US4 phases implemented)
-- `[P]` tasks touch different files — safe to parallelize within phase constraints above
+- `[P]` tasks touch different files  -  safe to parallelize within phase constraints above
 - Commit after each task or logical group
 - Stop at any **Checkpoint** to validate story independence before continuing

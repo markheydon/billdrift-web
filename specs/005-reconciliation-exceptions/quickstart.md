@@ -96,7 +96,7 @@ dotnet test tests/BillDrift.Application.Tests --configuration Release --filter "
 
 ---
 
-### Scenario 6: Low Confidence — No Action Flag
+### Scenario 6: Low Confidence  -  No Action Flag
 
 1. Use fixture `tests/fixtures/exception-surfacing/low-confidence-no-action.json`.
 2. Surface exceptions.
@@ -108,7 +108,7 @@ dotnet test tests/BillDrift.Application.Tests --configuration Release --filter "
 
 ---
 
-### Scenario 7: Clean Run — Empty State
+### Scenario 7: Clean Run  -  Empty State
 
 1. Run engine on `tests/fixtures/reconciliation/clean-match-all-domains.json`.
 2. Surface exceptions.
@@ -142,7 +142,7 @@ tests/fixtures/exception-surfacing/
 └── clean-run-empty.json
 ```
 
-Fixtures may be expressed as `ReconciliationRequest` JSON (engine input) or pre-built `ReconciliationRun` snapshots — implementation chooses; tests must document which.
+Fixtures may be expressed as `ReconciliationRequest` JSON (engine input) or pre-built `ReconciliationRun` snapshots  -  implementation chooses; tests must document which.
 
 ## Contract References
 

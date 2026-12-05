@@ -141,7 +141,7 @@ Ambiguous match for [customer/product context]. Candidates: [id list].
 
 **Proposed action**: `SwitchPrice` when correct price ID exists at intended amount
 
-**If no alternate price at correct amount**: Mismatch only — operator must create catalogue entry first.
+**If no alternate price at correct amount**: Mismatch only  -  operator must create catalogue entry first.
 
 **Precondition**: Frequency must already match (frequency rule runs first).
 

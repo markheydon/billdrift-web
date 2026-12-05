@@ -25,7 +25,7 @@ flowchart TD
 
 | Type | Role |
 |------|------|
-| `ExceptionSurfacingService` | Entry point — `Surface(run, options?)` |
+| `ExceptionSurfacingService` | Entry point  -  `Surface(run, options?)` |
 | `ReconciliationExceptionViewModel` | Top-level output |
 | `ExceptionRunSummary` | Run-level statistics |
 | `CustomerExceptionGroup` | Per-customer bucket |
@@ -64,7 +64,7 @@ flowchart TD
 | `ByDomain` | `IReadOnlyDictionary<ReconciliationDomain, int>` |
 | `CustomersAffected` | `int` |
 | `RequiresActionNowCount` | `int` |
-| `SuppressedCount` | `int` | Audit — candidates removed by suppression |
+| `SuppressedCount` | `int` | Audit  -  candidates removed by suppression |
 
 ---
 
@@ -115,7 +115,7 @@ flowchart TD
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `Source` | `EvidenceSource` | Enum — which data domain |
+| `Source` | `EvidenceSource` | Enum  -  which data domain |
 | `Field` | `string` | e.g., `"Licence Count"`, `"Unit Amount"` |
 | `Value` | `string` | Human-readable formatted value |
 | `EntityRef` | `string?` | Optional domain entity ID for drill-down |

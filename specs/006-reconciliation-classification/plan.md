@@ -12,10 +12,10 @@ Implement a deterministic reconciliation item classification system that assigns
 
 **Language/Version**: C# 14 / .NET 10  
 **Primary Dependencies**: `Azure.Data.Tables`, `Azure.Storage.Blobs` (Infrastructure only); BCL in Application rule engine  
-**Storage**: Azure Table Storage — `itemclassifications` table for overrides, history, config; optional Blob container for config snapshots. **No SQL.** Clients via Aspire DI (`TableServiceClient`, `BlobServiceClient`) — no manual connection string construction  
+**Storage**: Azure Table Storage  -  `itemclassifications` table for overrides, history, config; optional Blob container for config snapshots. **No SQL.** Clients via Aspire DI (`TableServiceClient`, `BlobServiceClient`)  -  no manual connection string construction  
 **Testing**: xUnit + FluentAssertions; `InMemoryItemClassificationStore` for rule/pipeline tests; Azurite integration tests for table store  
 **Target Platform**: Azure (Aspire AppHost + storage emulator locally)  
-**Project Type**: Modular .NET Aspire solution — Domain + Application + Infrastructure + API  
+**Project Type**: Modular .NET Aspire solution  -  Domain + Application + Infrastructure + API  
 **Performance Goals**: Classify 2,000 items + load config/overrides in <2s; table lookups cached per reconciliation run  
 **Constraints**: Deterministic classification (FR-017); conservative defaults (FR-018); mandatory code comments on rule precedence; Aspire-injected storage clients only; Fluent UI deferred to future UI feature  
 **Scale/Scope**: Single-tenant reseller; 4 classification types; 5 automatic rules + override; stable business keys for persistence across re-ingestion
@@ -71,7 +71,7 @@ Implement a deterministic reconciliation item classification system that assigns
 | V | ✅ PASS | Override notes required for alert-suppressing classifications |
 | VI | ✅ PASS | In-memory store for tests; no SQL; blob secondary to tables |
 
-**Gate result**: PASS — proceed to `/speckit-tasks`.
+**Gate result**: PASS  -  proceed to `/speckit-tasks`.
 
 ## Project Structure
 
@@ -148,7 +148,7 @@ tests/
         └── classify-conservative-partial-sku.json
 ```
 
-**Structure Decision**: Classification spans Domain (types), Application (rules + reconciliation hooks), Infrastructure (Azure Tables), and API (override/config endpoints). Reconciliation engine modifications stay in existing Application `Reconciliation` folder. No new solution projects. Fluent UI Blazor classification UI deferred — when built, follow `.cursor/skills/fluentui-blazor-usage/SKILL.md` and consume API endpoints from this feature.
+**Structure Decision**: Classification spans Domain (types), Application (rules + reconciliation hooks), Infrastructure (Azure Tables), and API (override/config endpoints). Reconciliation engine modifications stay in existing Application `Reconciliation` folder. No new solution projects. Fluent UI Blazor classification UI deferred  -  when built, follow `.cursor/skills/fluentui-blazor-usage/SKILL.md` and consume API endpoints from this feature.
 
 ## Complexity Tracking
 
@@ -156,11 +156,11 @@ tests/
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| — | — | — |
+|  -  |  -  |  -  |
 
 ## Phase 0 Output
 
-See [research.md](./research.md) — all technical context items resolved:
+See [research.md](./research.md)  -  all technical context items resolved:
 
 - R1: Separate `ReconciliationItemClassification` enum
 - R2: Stable `ReconciliationItemRef` business keys
@@ -188,7 +188,7 @@ See [research.md](./research.md) — all technical context items resolved:
 ## Implementation Notes
 
 1. **Aspire first**: Wire `AddAzureStorage` + table/blob references in AppHost before implementing store; register `AddAzureTableServiceClient("tables")` in API/Infrastructure.
-2. **Stable keys**: `ReconciliationItemRefFactory` centralises key derivation — single place to audit identity rules.
+2. **Stable keys**: `ReconciliationItemRefFactory` centralises key derivation  -  single place to audit identity rules.
 3. **Backward compatibility**: `ClassificationContext == null` preserves existing 004 test behaviour until fixtures updated.
 4. **First persistence feature**: This introduces Azure Tables to the solution; establish `ClassificationStorageExtensions` pattern for future blob/table features.
 5. **Override API**: Implement PUT/DELETE before UI; enables manual testing and future Fluent UI forms.
@@ -197,7 +197,7 @@ See [research.md](./research.md) — all technical context items resolved:
 
 ## Storage Constraints (user-provided)
 
-- Azure Blob + Table Storage exclusively for v1 — no SQL
+- Azure Blob + Table Storage exclusively for v1  -  no SQL
 - Use Aspire DI-injected `BlobServiceClient` and `TableServiceClient` only
 - Blobs secondary (optional config snapshots); Tables primary for operational data
 

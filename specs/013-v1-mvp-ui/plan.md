@@ -8,7 +8,7 @@
 
 ## Summary
 
-Deliver the V1 operator experience end-to-end: upload all source files (Giacom PDF, Stripe CSV, Subscription Management CSV, retail pricing CSV), trigger reconciliation, review exceptions and margins, manage session mappings/classification, run catalogue reconciliation, approve proposals, export changesets, and browse run history — all from the Blazor UI without CLI tooling.
+Deliver the V1 operator experience end-to-end: upload all source files (Giacom PDF, Stripe CSV, Subscription Management CSV, retail pricing CSV), trigger reconciliation, review exceptions and margins, manage session mappings/classification, run catalogue reconciliation, approve proposals, export changesets, and browse run history  -  all from the Blazor UI without CLI tooling.
 
 **Technical approach**: Add missing API endpoints (`/api/imports/giacom-pdf`, `/api/imports/stripe-csv`, `/api/reconciliation/runs`, approval `ingest-from-run`) as thin adapters over existing Application services. Build Fluent UI Blazor v5 pages and typed HTTP clients. Extend partial implementations (approvals ~70%, run history ~60%) rather than rewrite. Defer persistent product mapping catalogue (Application-layer gap).
 
@@ -16,10 +16,10 @@ Deliver the V1 operator experience end-to-end: upload all source files (Giacom P
 
 **Language/Version**: C# 14 / .NET 10  
 **Primary Dependencies**: Microsoft.FluentUI.AspNetCore.Components v5 (Web); existing BillDrift Application/Infrastructure services (frozen); Aspire service discovery (`https+http://api`)  
-**Storage**: Azure Blob + Table via Aspire DI (existing — ingestion archives, run history, approval store); **no SQL**  
+**Storage**: Azure Blob + Table via Aspire DI (existing  -  ingestion archives, run history, approval store); **no SQL**  
 **Testing**: xUnit v3 + NSubstitute + built-in Assert; API contract tests via WebApplicationFactory; existing Application tests unchanged  
 **Target Platform**: .NET Aspire AppHost (local Azurite + Blazor Interactive Server)  
-**Project Type**: Modular Aspire solution — Api (new endpoints) + Web (new/extended pages) + minimal enablement glue  
+**Project Type**: Modular Aspire solution  -  Api (new endpoints) + Web (new/extended pages) + minimal enablement glue  
 **Performance Goals**: Upload confirmation <1 min per file (SC-001); reconciliation orchestration <30s for typical monthly bundle  
 **Constraints**: No Application domain logic changes; no Stripe writes; human approval required; export-only corrective actions  
 **Scale/Scope**: Single-tenant operator; ~15 new/extended Blazor pages; 4 new API endpoint groups; 4 new/extended HTTP clients
@@ -66,7 +66,7 @@ Deliver the V1 operator experience end-to-end: upload all source files (Giacom P
 | V | ✅ PASS | ingest-from-run preserves approval gate; no engine changes |
 | VI | ✅ PASS | Enablement glue only; Complexity Tracking empty; mapping store deferred to future feature |
 
-**Gate result**: PASS — proceed to `/speckit-tasks`.
+**Gate result**: PASS  -  proceed to `/speckit-tasks`.
 
 ## Project Structure
 
@@ -140,11 +140,11 @@ src/
     └── Components/                         # shared UI components
 
 tests/
-├── BillDrift.Api.Tests/                    # NEW or extend — endpoint contract tests
+├── BillDrift.Api.Tests/                    # NEW or extend  -  endpoint contract tests
 └── BillDrift.Web/                          # manual quickstart validation
 ```
 
-**Structure Decision**: Follow established BillDrift layering. New API endpoints in `BillDrift.Api`. Thin orchestration services in Application classified as enablement glue (mirrors 009/010 — not new domain logic). All UI in `BillDrift.Web` consuming API via typed clients only. **No BlobServiceClient in Web.**
+**Structure Decision**: Follow established BillDrift layering. New API endpoints in `BillDrift.Api`. Thin orchestration services in Application classified as enablement glue (mirrors 009/010  -  not new domain logic). All UI in `BillDrift.Web` consuming API via typed clients only. **No BlobServiceClient in Web.**
 
 ## Complexity Tracking
 
@@ -152,7 +152,7 @@ tests/
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| — | — | — |
+|  -  |  -  |  -  |
 
 ## Phase 0 & Phase 1 Artifacts
 
@@ -171,11 +171,11 @@ tests/
 
 | Phase | Scope | Delivers |
 |-------|-------|----------|
-| **A — API enablement** | PDF import, Stripe import, reconciliation orchestration, ingest-from-run | UI can call all workflows |
-| **B — Ingestion UI** | `/ingestion` hub for all 4 source types | SC-001 |
-| **C — Reconciliation UI** | `/reconciliation`, exceptions, margin | SC-002, SC-004, SC-005, SC-009 |
-| **D — Complete partial UI** | Approvals bulk/ingest, history polish, compare dropdowns | SC-006, SC-008 |
-| **E — Remaining pages** | Mapping (session), classification, catalogue, home | SC-003, SC-010 |
+| **A  -  API enablement** | PDF import, Stripe import, reconciliation orchestration, ingest-from-run | UI can call all workflows |
+| **B  -  Ingestion UI** | `/ingestion` hub for all 4 source types | SC-001 |
+| **C  -  Reconciliation UI** | `/reconciliation`, exceptions, margin | SC-002, SC-004, SC-005, SC-009 |
+| **D  -  Complete partial UI** | Approvals bulk/ingest, history polish, compare dropdowns | SC-006, SC-008 |
+| **E  -  Remaining pages** | Mapping (session), classification, catalogue, home | SC-003, SC-010 |
 
 ## Application-Layer Freeze Checklist
 

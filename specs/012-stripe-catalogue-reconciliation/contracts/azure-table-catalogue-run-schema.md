@@ -6,7 +6,7 @@
 
 ## Storage Policy
 
-BillDrift v1 uses Azure Table Storage for queryable run indexes. **No SQL database** for catalogue run listing or filtering. Client MUST be Aspire-injected — **no manual connection string construction**.
+BillDrift v1 uses Azure Table Storage for queryable run indexes. **No SQL database** for catalogue run listing or filtering. Client MUST be Aspire-injected  -  **no manual connection string construction**.
 
 ## Table
 
@@ -25,7 +25,7 @@ var tables = storage.AddTables("tables");
 api.WithReference(tables);
 ```
 
-**Store constructor**: `AzureCatalogueReconciliationStore` accepts `TableServiceClient` via constructor DI alongside `BlobServiceClient` — shared class, **no manual connection strings**.
+**Store constructor**: `AzureCatalogueReconciliationStore` accepts `TableServiceClient` via constructor DI alongside `BlobServiceClient`  -  shared class, **no manual connection strings**.
 
 ---
 
@@ -65,7 +65,7 @@ Pagination: `$top` + continuation token; default page size 20.
 ## Registration
 
 ```csharp
-// Program.cs — order matters: Aspire clients before storage extension
+// Program.cs  -  order matters: Aspire clients before storage extension
 builder.AddAzureTableServiceClient("tables");
 builder.AddAzureBlobServiceClient("blobs");
 services.AddCatalogueReconciliation();
@@ -78,4 +78,4 @@ services.AddCatalogueReconciliationStorage();
 
 ## Test Override
 
-Integration tests may register `InMemoryCatalogueReconciliationStore` instead of `AzureCatalogueReconciliationStore` — no Aspire clients required for engine-only tests.
+Integration tests may register `InMemoryCatalogueReconciliationStore` instead of `AzureCatalogueReconciliationStore`  -  no Aspire clients required for engine-only tests.

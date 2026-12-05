@@ -10,20 +10,20 @@
 **Rationale**: The spec (FR-026) and constitution (Principle I) require domain logic isolated from infrastructure. A pure library enables fast unit tests, deterministic reconciliation tests, and future reuse by CLI or background workers without pulling web stack dependencies.
 
 **Alternatives considered**:
-- *Domain types inside `BillDrift.Application`* — rejected; couples entities to use-case orchestration and encourages infrastructure leaks.
-- *Shared DTO project for raw + normalized* — rejected; violates raw/normalized separation (FR-015).
+- *Domain types inside `BillDrift.Application`*  -  rejected; couples entities to use-case orchestration and encourages infrastructure leaks.
+- *Shared DTO project for raw + normalized*  -  rejected; violates raw/normalized separation (FR-015).
 
 ---
 
-## R2: C# Type Style — Records and Value Objects
+## R2: C# Type Style  -  Records and Value Objects
 
 **Decision**: Use `readonly record struct` for small value objects (identifiers, money, commercial keys) and `sealed record` for entity aggregates (normalized lines, reconciliation run). Use `enum` for closed sets (ChargeType, MismatchType, etc.).
 
 **Rationale**: Immutability is a spec requirement (FR-014). Records provide value equality, `with` expressions for derived corrections, and align with modern C# conventions (FR-027). Struct records avoid heap allocation for frequently compared keys during matching.
 
 **Alternatives considered**:
-- *Mutable classes with private setters* — rejected; harder to guarantee determinism and thread safety during reconciliation.
-- *Source generators for value objects* — rejected for v1; adds complexity without current need.
+- *Mutable classes with private setters*  -  rejected; harder to guarantee determinism and thread safety during reconciliation.
+- *Source generators for value objects*  -  rejected for v1; adds complexity without current need.
 
 ---
 
@@ -37,8 +37,8 @@
 **Rationale**: Supports FR-003, FR-024, FR-025. Guid IDs avoid collision during in-memory tests; string wrappers prevent accidental cross-typing of Stripe vs Giacom IDs.
 
 **Alternatives considered**:
-- *ULID for all IDs* — deferred; Guid sufficient for v1, ULID adds dependency.
-- *Hash-based idempotency only* — rejected; harder to debug operator-facing audit trails.
+- *ULID for all IDs*  -  deferred; Guid sufficient for v1, ULID adds dependency.
+- *Hash-based idempotency only*  -  rejected; harder to debug operator-facing audit trails.
 
 ---
 
@@ -49,19 +49,19 @@
 **Rationale**: Spec assumes single currency per reseller (GBP). Decimal is standard for billing in .NET. Multi-currency deferred.
 
 **Alternatives considered**:
-- *Minor units (long pence)* — viable but adds conversion noise for v1 single-currency scope.
-- *NodaMoney library* — rejected for v1; domain stays dependency-free.
+- *Minor units (long pence)*  -  viable but adds conversion noise for v1 single-currency scope.
+- *NodaMoney library*  -  rejected for v1; domain stays dependency-free.
 
 ---
 
 ## R5: Normalization Boundary
 
-**Decision**: Normalization is defined as pure functions / services in `BillDrift.Application` (future), accepting raw import types from `BillDrift.Domain.Import` and returning normalized types from `BillDrift.Domain`. Domain project defines both type families and validation rules only — no parsing logic in domain.
+**Decision**: Normalization is defined as pure functions / services in `BillDrift.Application` (future), accepting raw import types from `BillDrift.Domain.Import` and returning normalized types from `BillDrift.Domain`. Domain project defines both type families and validation rules only  -  no parsing logic in domain.
 
 **Rationale**: Keeps PDF/CSV parsing in infrastructure while domain owns the shape contracts ingestion must produce.
 
 **Alternatives considered**:
-- *Normalization methods on raw records* — rejected; mixes layers and complicates testing raw fidelity.
+- *Normalization methods on raw records*  -  rejected; mixes layers and complicates testing raw fidelity.
 
 ---
 
@@ -72,7 +72,7 @@
 **Rationale**: Implements FR-016–FR-018 and user story 3 acceptance scenarios.
 
 **Alternatives considered**:
-- *Fuzzy string matching at runtime* — rejected; non-deterministic, violates FR-025.
+- *Fuzzy string matching at runtime*  -  rejected; non-deterministic, violates FR-025.
 
 ---
 
@@ -87,7 +87,7 @@
 **Rationale**: Deterministic ordering ensures stable output (FR-025). Mapping-first prevents false quantity/price mismatches on wrong product joins.
 
 **Alternatives considered**:
-- *Single-pass join on product name* — rejected; fragile across Giacom naming variants.
+- *Single-pass join on product name*  -  rejected; fragile across Giacom naming variants.
 
 ---
 
@@ -98,18 +98,18 @@
 **Rationale**: Constitution Principle II (NON-NEGOTIABLE) requires unit tests for reconciliation logic. xUnit is .NET default; FluentAssertions improve mismatch assertion readability.
 
 **Alternatives considered**:
-- *NUnit* — equivalent; xUnit chosen for Aspire template alignment.
+- *NUnit*  -  equivalent; xUnit chosen for Aspire template alignment.
 
 ---
 
 ## R9: Modular Architecture for Future Platforms
 
 **Decision**: Namespace and folder layout use bounded contexts:
-- `BillDrift.Domain.Import.*` — raw types per supplier
-- `BillDrift.Domain.Billing.*` — normalized billing entities
-- `BillDrift.Domain.Mapping` — product mapping
-- `BillDrift.Domain.Reconciliation` — runs, matches, mismatches, proposed changes
-- `BillDrift.Domain.Common` — shared value objects
+- `BillDrift.Domain.Import.*`  -  raw types per supplier
+- `BillDrift.Domain.Billing.*`  -  normalized billing entities
+- `BillDrift.Domain.Mapping`  -  product mapping
+- `BillDrift.Domain.Reconciliation`  -  runs, matches, mismatches, proposed changes
+- `BillDrift.Domain.Common`  -  shared value objects
 
 Future accounting platforms add `BillDrift.Domain.Import.{Platform}` without changing reconciliation core.
 
@@ -139,7 +139,7 @@ Future accounting platforms add `BillDrift.Domain.Import.{Platform}` without cha
 |---------|------------|
 | Language/version | C# 14 / .NET 10 |
 | Testing | xUnit + FluentAssertions |
-| Storage in domain | None — persistence deferred |
-| Auth in domain | None — deferred |
+| Storage in domain | None  -  persistence deferred |
+| Auth in domain | None  -  deferred |
 | Performance targets | Reconcile 10k subscription lines in <30s single-threaded (design goal, not hard SLA) |
 | Scale | Single-tenant reseller operator tool; hundreds of customers, thousands of lines per run |

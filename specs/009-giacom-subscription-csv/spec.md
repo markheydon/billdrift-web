@@ -60,7 +60,7 @@ As a reconciliation operator, I need customer identity anchored on Mex ID and pr
 
 ### User Story 4 - Capture Extended Subscription Lifecycle and Pricing Fields (Priority: P2)
 
-As a billing operator, I need optional report columns—NCE and trial flags, end-of-term action, cancellable-until date, migration-to-NCE indicator, assigned licence count, and price/ERP columns when present—captured on subscription truth records so that lifecycle and pricing drift can be investigated during reconciliation without re-opening the source CSV.
+As a billing operator, I need optional report columns - NCE and trial flags, end-of-term action, cancellable-until date, migration-to-NCE indicator, assigned licence count, and price/ERP columns when present - captured on subscription truth records so that lifecycle and pricing drift can be investigated during reconciliation without re-opening the source CSV.
 
 **Why this priority**: These fields explain why quantities or prices differ between Giacom truth and Stripe (trials, pending cancellations, NCE migrations, partial assignment). Omitting them forces operators back to manual CSV review.
 
@@ -93,15 +93,15 @@ As a billing operator, I need ingestion to tolerate minor column changes across 
 
 ### Edge Cases
 
-- Report contains zero qualifying Microsoft 365 rows (empty or all non-CSP products) — import completes with empty subscription truth collection and informational summary, not treated as error.
-- Duplicate supplier subscription IDs on separate rows — each row is emitted independently; deduplication is deferred to downstream processing using stable source keys.
-- Same Mex ID appears under different customer name spellings — each row preserved as extracted; customer name reconciliation is downstream.
-- Product name varies for the same offer ID + SKU ID pair — product name preserved as written per row; commercial key normalisation uses offer ID and SKU ID only.
-- Licence count is zero on a non-cancelled row — row is emitted with zero licences and a warning log entry for operator review.
-- Renewal date blank on an active subscription — row is emitted with absent renewal date; date reconciliation deferred to mismatch detection.
-- Trial or NCE flag columns use varied representations (yes/no, true/false, Y/N) — flags are normalised to a consistent boolean or enumerated representation on output.
-- Assigned licence count differs from total licence count — both values are preserved when present; quantity reconciliation rules apply downstream.
-- Entirely unreadable file (missing expected headers or not a CSV) — import fails with a summary error and no subscription truth records are emitted.
+- Report contains zero qualifying Microsoft 365 rows (empty or all non-CSP products)  -  import completes with empty subscription truth collection and informational summary, not treated as error.
+- Duplicate supplier subscription IDs on separate rows  -  each row is emitted independently; deduplication is deferred to downstream processing using stable source keys.
+- Same Mex ID appears under different customer name spellings  -  each row preserved as extracted; customer name reconciliation is downstream.
+- Product name varies for the same offer ID + SKU ID pair  -  product name preserved as written per row; commercial key normalisation uses offer ID and SKU ID only.
+- Licence count is zero on a non-cancelled row  -  row is emitted with zero licences and a warning log entry for operator review.
+- Renewal date blank on an active subscription  -  row is emitted with absent renewal date; date reconciliation deferred to mismatch detection.
+- Trial or NCE flag columns use varied representations (yes/no, true/false, Y/N)  -  flags are normalised to a consistent boolean or enumerated representation on output.
+- Assigned licence count differs from total licence count  -  both values are preserved when present; quantity reconciliation rules apply downstream.
+- Entirely unreadable file (missing expected headers or not a CSV)  -  import fails with a summary error and no subscription truth records are emitted.
 
 ## Requirements *(mandatory)*
 

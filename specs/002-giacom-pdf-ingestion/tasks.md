@@ -4,7 +4,7 @@
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/, quickstart.md; `001-billing-domain-model` complete (`RawGiacomBillingLine`, `RawImportId`)
 
-**UI note**: This feature is **backend-only** — no Blazor upload UI, API endpoints, or Fluent UI work is in scope (see plan.md Out of Scope). `BillDrift.Web` still uses the Aspire starter Bootstrap shell. When a future upload UI feature is specified, migrate to Fluent UI Blazor v5 per `.cursor/skills/fluentui-blazor-usage/` (NuGet package, `AddFluentUIComponents()`, `<FluentProviders />`, stylesheet in `App.razor`).
+**UI note**: This feature is **backend-only**  -  no Blazor upload UI, API endpoints, or Fluent UI work is in scope (see plan.md Out of Scope). `BillDrift.Web` still uses the Aspire starter Bootstrap shell. When a future upload UI feature is specified, migrate to Fluent UI Blazor v5 per `.cursor/skills/fluentui-blazor-usage/` (NuGet package, `AddFluentUIComponents()`, `<FluentProviders />`, stylesheet in `App.razor`).
 
 **Tests**: Included per constitution Principle II, `quickstart.md` validation scenarios, and `contracts/pdf-ingestion-pipeline.md` test contract.
 
@@ -58,7 +58,7 @@
 
 ---
 
-## Phase 3: User Story 1 — Import Monthly Supplier Billing PDF (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1  -  Import Monthly Supplier Billing PDF (Priority: P1) 🎯 MVP
 
 **Goal**: Submit a Giacom pre-billing or post-billing PDF and receive structured `RawGiacomBillingLine` records for every parseable charge row, with correct customer/Mex ID association and report type detection.
 
@@ -89,7 +89,7 @@
 
 ---
 
-## Phase 4: User Story 2 — Handle Format Variation and Multi-Line Product Entries (Priority: P1)
+## Phase 4: User Story 2  -  Handle Format Variation and Multi-Line Product Entries (Priority: P1)
 
 **Goal**: Tolerate minor column/header drift across monthly PDFs; merge wrapped product names into single values; preserve distinct charge types for recurring vs pro-rated lines.
 
@@ -113,7 +113,7 @@
 
 ---
 
-## Phase 5: User Story 3 — Recover from Partial Extraction Failures (Priority: P2)
+## Phase 5: User Story 3  -  Recover from Partial Extraction Failures (Priority: P2)
 
 **Goal**: Continue ingestion when individual lines or blocks fail; emit structured skip/warning logs; summarize outcome as Success, PartialSuccess, or Failure.
 
@@ -137,7 +137,7 @@
 
 ---
 
-## Phase 6: User Story 4 — Prepare Lines for Downstream Product Mapping (Priority: P2)
+## Phase 6: User Story 4  -  Prepare Lines for Downstream Product Mapping (Priority: P2)
 
 **Goal**: Emit domain-ready lines with stable idempotency keys, trim-only Mex ID normalization, character-preserving product names, and no premature Offer/SKU assignment.
 
@@ -175,10 +175,10 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
+- **Setup (Phase 1)**: No dependencies  -  start immediately
+- **Foundational (Phase 2)**: Depends on Setup  -  **BLOCKS all user stories**
 - **User Stories (Phase 3–6)**: All depend on Foundational completion
-  - US1 (Phase 3) is MVP — complete before US2–US4 for incremental delivery
+  - US1 (Phase 3) is MVP  -  complete before US2–US4 for incremental delivery
   - US2 builds on US1 parser components (column detection, name merge)
   - US3 extends orchestrator error handling (can parallelize tests with US2 after US1 core exists)
   - US4 completes mapping/idempotency (depends on US1 mapper; determinism tests need stable parser)
@@ -235,7 +235,7 @@ Task T025: "Implement PdfTextExtractor.cs"
 2. Complete Phase 2: Foundational (CRITICAL)
 3. Complete Phase 3: User Story 1
 4. **STOP and VALIDATE**: Golden tests for pre/post billing fixtures pass
-5. Demo via test runner or CLI stub — no UI required
+5. Demo via test runner or CLI stub  -  no UI required
 
 ### Incremental Delivery
 
@@ -261,6 +261,6 @@ With multiple developers after Foundational:
 - [P] tasks = different files, no dependencies on incomplete tasks
 - [Story] label maps task to user story for traceability
 - PDF fixtures (T006) may block golden tests but not type/contract work
-- **No Fluent UI tasks** in this feature — UI deferred to future upload feature; refer to `.cursor/skills/fluentui-blazor-usage/` when that feature is planned
-- Parser MUST NOT throw for parse failures — return `GiacomPdfIngestionResult` with appropriate `Status` (only `ArgumentNullException` / `OperationCanceledException` per contract)
+- **No Fluent UI tasks** in this feature  -  UI deferred to future upload feature; refer to `.cursor/skills/fluentui-blazor-usage/` when that feature is planned
+- Parser MUST NOT throw for parse failures  -  return `GiacomPdfIngestionResult` with appropriate `Status` (only `ArgumentNullException` / `OperationCanceledException` per contract)
 - Commit after each task or logical group

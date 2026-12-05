@@ -8,7 +8,7 @@ public interface IGiacomBillingPdfIngester
 {
     /// <summary>
     /// Parses a Giacom pre-billing or post-billing PDF and returns raw import lines.
-    /// Never throws for parse failures — inspect <see cref="GiacomPdfIngestionResult.Status"/>.
+    /// Never throws for parse failures  -  inspect <see cref="GiacomPdfIngestionResult.Status"/>.
     /// </summary>
     /// <param name="pdfStream">Readable stream of PDF bytes; the implementation reads from the current position.</param>
     /// <param name="cancellationToken">Token to cancel long-running extraction (e.g. large or multi-page documents).</param>

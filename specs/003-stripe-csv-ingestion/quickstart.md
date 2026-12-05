@@ -11,7 +11,7 @@ This guide validates the Stripe CSV ingestion pipeline once implementation tasks
 dotnet --version   # Expect 10.x
 ```
 
-Place sanitized CSV fixtures under `tests/fixtures/stripe-csv/` (not committed until obtained — see [plan.md](./plan.md)).
+Place sanitized CSV fixtures under `tests/fixtures/stripe-csv/` (not committed until obtained  -  see [plan.md](./plan.md)).
 
 ## Solution Layout (after implementation)
 
@@ -123,7 +123,7 @@ dotnet test tests/BillDrift.Infrastructure.Tests --filter "FullyQualifiedName~St
 |---------|-------|
 | `MandatoryHeaderMissing` | Compare headers to [stripe-csv-header-map.md](./contracts/stripe-csv-header-map.md) |
 | All rows skipped | Verify `Status` column values and filter options |
-| Wrong quantity | CSV locale — ensure no thousands separators in quantity column |
+| Wrong quantity | CSV locale  -  ensure no thousands separators in quantity column |
 | Missing metadata | Confirm `metadata[key]` columns exported in Stripe dashboard |
 
 ## Next Steps

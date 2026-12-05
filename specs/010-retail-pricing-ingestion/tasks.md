@@ -4,9 +4,9 @@
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/, quickstart.md; `001-billing-domain-model` complete (`RawPriceListRow`, `RawManualPriceEntry`, `IntendedPrice`, `IPriceListNormalizer` stub, `IntendedPriceResolver`); `003-stripe-csv-ingestion` and `009-giacom-subscription-csv` complete (shared `IngestionLogEntry`, `GoldenFileComparer`, CsvHelper, `IIngestionBlobStore`, `IIngestionRunIndexStore`, Aspire DI storage pattern)
 
-**UI note**: Blazor upload UI is **out of scope** — API endpoints only. `BillDrift.Web` calls API; no `BlobServiceClient` or `TableServiceClient` in Web project.
+**UI note**: Blazor upload UI is **out of scope**  -  API endpoints only. `BillDrift.Web` calls API; no `BlobServiceClient` or `TableServiceClient` in Web project.
 
-**Storage note**: Extend existing 009 ingestion stores for retail pricing — **Azure Blob + Table only, no SQL**, Aspire-injected clients only.
+**Storage note**: Extend existing 009 ingestion stores for retail pricing  -  **Azure Blob + Table only, no SQL**, Aspire-injected clients only.
 
 **Tests**: Included per constitution Principle II, `quickstart.md` validation scenarios, and `contracts/csv-ingestion-pipeline.md`.
 
@@ -67,7 +67,7 @@
 
 ---
 
-## Phase 3: User Story 1 — Import Intended Retail Pricing from Giacom Price List (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1  -  Import Intended Retail Pricing from Giacom Price List (Priority: P1) 🎯 MVP
 
 **Goal**: Submit `ResellerPricingVsRRP.csv` and receive `RawPriceListRow` plus `IntendedPrice` records with commercial keys, wholesale, RRP, margin fields, product status, and platform classification.
 
@@ -98,7 +98,7 @@
 
 ---
 
-## Phase 4: User Story 2 — Apply Default Pricing Strategy (Charge Catalogue RRP) (Priority: P1)
+## Phase 4: User Story 2  -  Apply Default Pricing Strategy (Charge Catalogue RRP) (Priority: P1)
 
 **Goal**: Catalogue-sourced prices establish RRP as the default intended retail charge; `ResolvedPrices` equals catalogue RRP when no manual override exists.
 
@@ -122,7 +122,7 @@
 
 ---
 
-## Phase 5: User Story 3 — Support Manual RRP Overrides (Priority: P1)
+## Phase 5: User Story 3  -  Support Manual RRP Overrides (Priority: P1)
 
 **Goal**: Accept manual RRP entries for products absent from catalogue; classify as Non-CSP / bespoke; manual override wins on conflict.
 
@@ -147,7 +147,7 @@
 
 ---
 
-## Phase 6: User Story 4 — Normalise Commercial Keys for Cross-Domain Matching (Priority: P1)
+## Phase 6: User Story 4  -  Normalise Commercial Keys for Cross-Domain Matching (Priority: P1)
 
 **Goal**: Offer ID + SKU ID + term + frequency normalised consistently; raw values retained; missing commercial keys skipped with warning.
 
@@ -171,7 +171,7 @@
 
 ---
 
-## Phase 7: User Story 5 — Enable Stripe Catalogue Validation and Margin Analysis (Priority: P2)
+## Phase 7: User Story 5  -  Enable Stripe Catalogue Validation and Margin Analysis (Priority: P2)
 
 **Goal**: Output records carry wholesale, RRP, margin amount, and margin percentage; platform classification when column present.
 
@@ -196,7 +196,7 @@
 
 ---
 
-## Phase 8: User Story 6 — Tolerate Format Variation and Partial Row Failures (Priority: P2)
+## Phase 8: User Story 6  -  Tolerate Format Variation and Partial Row Failures (Priority: P2)
 
 **Goal**: Tolerate column reordering/synonyms; continue on individual row failures with structured logging and partial success status.
 
@@ -223,7 +223,7 @@
 
 ## Phase 9: Azure Persistence and API Upload
 
-**Purpose**: Extend 009 ingestion stores for retail pricing via Aspire-injected `BlobServiceClient` and `TableServiceClient` only — **no SQL**, no manual connection strings.
+**Purpose**: Extend 009 ingestion stores for retail pricing via Aspire-injected `BlobServiceClient` and `TableServiceClient` only  -  **no SQL**, no manual connection strings.
 
 **Independent Test**: `POST /api/imports/retail-pricing` stores source CSV blob, resolved-prices JSON, table index row; `GET` returns run summary and resolved prices.
 
@@ -258,7 +258,7 @@
 - [X] T099 Add reconciliation consumer smoke test loading resolved prices into price-mismatch fixture in `tests/BillDrift.Application.Tests/Reconciliation/RetailPricingConsumerTests.cs` per `quickstart.md` Scenario 9
 - [X] T100 Run full `quickstart.md` validation scenarios (1–10) and document pass/fail in `specs/010-retail-pricing-ingestion/quickstart.md` checklist section
 - [X] T101 Run `dotnet clean`, `dotnet restore`, `dotnet build --no-restore`, `dotnet test --no-build` from solution root per workspace build-quality rules
-- [X] T102 Verify no `new BlobServiceClient(connectionString)` or `new TableServiceClient(connectionString)` introduced — Aspire DI only (grep audit)
+- [X] T102 Verify no `new BlobServiceClient(connectionString)` or `new TableServiceClient(connectionString)` introduced  -  Aspire DI only (grep audit)
 - [X] T103 Verify no SQL database dependencies introduced for retail pricing ingestion (grep audit for EF Core / SqlClient in new code paths)
 
 **Checkpoint**: All tests pass; quickstart validated; storage constraints verified; fourth reconciliation domain ingestion complete.
@@ -269,8 +269,8 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
+- **Setup (Phase 1)**: No dependencies  -  start immediately
+- **Foundational (Phase 2)**: Depends on Setup  -  **BLOCKS all user stories**
 - **User Stories (Phases 3–8)**: Depend on Foundational; recommended order US1 → US2 → US3 → US4 → US5 → US6 (US4 normalizer tasks can start in parallel with US2 after US1 mapper exists)
 - **Azure Persistence (Phase 9)**: Depends on US1 ingester minimum; full value after US2–US3 resolution stages
 - **Polish (Phase 10)**: Depends on Phases 3–9
@@ -331,7 +331,7 @@ Task T070: PlatformClassifier.cs implementation
 ### MVP First (User Story 1 Only)
 
 1. Complete Phase 1: Setup
-2. Complete Phase 2: Foundational (CRITICAL — blocks all stories)
+2. Complete Phase 2: Foundational (CRITICAL  -  blocks all stories)
 3. Complete Phase 3: User Story 1
 4. **STOP and VALIDATE**: Golden-file test + parser-only ingest per `quickstart.md` Scenario 1
 5. Demo catalogue extraction without Azure if needed
@@ -362,8 +362,8 @@ With multiple developers after Foundational:
 
 - [P] tasks = different files, no dependencies on incomplete work in the same phase
 - [Story] label maps task to spec user story for traceability
-- Extend 009 stores — do not create parallel `AzureBlob*` / `AzureTable*` classes
-- `IntendedPriceResolver` already exists — do not reimplement precedence logic
+- Extend 009 stores  -  do not create parallel `AzureBlob*` / `AzureTable*` classes
+- `IntendedPriceResolver` already exists  -  do not reimplement precedence logic
 - Obtain production `ResellerPricingVsRRP.csv` samples before locking `ResellerPricingCsvHeaderMap.cs` (T004, T084)
 - Stop at any checkpoint to validate story independently
 - Commit after each task or logical group

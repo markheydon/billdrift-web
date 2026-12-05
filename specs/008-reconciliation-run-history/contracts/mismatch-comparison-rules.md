@@ -82,7 +82,7 @@ Per `InputDomainType`:
 |-------|------|
 | `EarlierRecordCount` / `LaterRecordCount` | From input metadata |
 | `FingerprintChanged` | Source `ContentFingerprint` differs |
-| Line-level diff | **Out of scope v1** — counts and fingerprint only |
+| Line-level diff | **Out of scope v1**  -  counts and fingerprint only |
 
 ---
 
