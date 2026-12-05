@@ -1,5 +1,7 @@
 # Spec Kit analyze loop (after tasks)
 
+**Availability:** Runnable only after Spec Kit is re-initialised in this repository (`.specify/`, `specs/<feature>/`, and `.cursor/skills/speckit-*` present). Until then, follow [AGENTS.md](../../AGENTS.md) and use `GOALS.md`, `SCOPE.md`, and `adr/` for product work.
+
 Automate the optional read-only **analyze** gate: cross-check `spec.md`, `plan.md`, and `tasks.md` for the active feature, then fix paperwork only until the audit is clean enough to start implementation. You do not have to run analyze on every feature; invoke this command when you want that gate.
 
 ## When to run (workflow gate)
@@ -27,7 +29,7 @@ Run this command **only** after task generation and **before** implementation (w
 - You are already executing or finishing `/speckit-implement` for this feature  -  analyze is a **pre-implementation** artifact audit, not a code review or `/speckit-converge` pass.
 - The goal is to change application code under `src/`, `tests/`, or AppHost projects  -  use `/speckit-implement` (and [loop-code-review.md](./loop-code-review.md) later for code).
 
-Constitution conflicts are **CRITICAL** per [.specify/memory/constitution.md](../../.specify/memory/constitution.md); resolve them in spec/plan/tasks (or an explicit constitution update), never by weakening principles in passing.
+When [`.specify/memory/constitution.md`](../../.specify/memory/constitution.md) is present, treat constitution conflicts as **CRITICAL**; resolve them in spec/plan/tasks (or an explicit constitution update), never by weakening principles in passing.
 
 ## Your job
 

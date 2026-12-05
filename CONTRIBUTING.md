@@ -4,7 +4,7 @@ Thanks for your interest in BillDrift.
 
 Read [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), [VERSIONING.md](VERSIONING.md), and [AGENTS.md](AGENTS.md).
 
-Extended contributor guides: [docs/README.md](docs/README.md) (local development, architecture, feature index).
+Extended contributor guides: [docs/README.md](docs/README.md) (local development, architecture, and the [capability map](docs/reference/projects-and-features.md)).
 
 ## Build and test
 
@@ -25,6 +25,6 @@ For HTTPS trust when browsing the app from a Windows host against a Dev Containe
 
 Follow [plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md) and complete [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
 
-## Spec Kit
+## Architectural decisions
 
-Feature specs live under `specs/`. Use the Spec Kit skills and commands in [AGENTS.md](AGENTS.md). Do not edit `.specify/` templates unless you are intentionally changing the workflow.
+Significant design choices are recorded under [`adr/`](adr/README.md). Propose a new ADR (via the ADR skill) before diverging from an accepted decision.

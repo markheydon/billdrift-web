@@ -35,4 +35,11 @@ Approved binding decisions use **Accepted**. Amend with an inline status note (s
 
 | ADR | Title | Status | Agent note |
 | --- | --- | --- | --- |
-| *(none yet)* | | | |
+| [0001](./adr-0001-pure-domain-library.md) | Pure domain library without external dependencies | Accepted | Binding |
+| [0002](./adr-0002-azure-blob-and-table-persistence.md) | Azure Blob and Table persistence layout | Accepted | Binding |
+| [0003](./adr-0003-reconciliation-engine-pipeline.md) | Deterministic reconciliation engine and product-matching precedence | Accepted | Binding |
+| [0004](./adr-0004-exception-surfacing-separate-from-mismatches.md) | Exception surfacing separate from engine mismatches | Accepted | Binding |
+| [0005](./adr-0005-approval-exports-changesets-only.md) | Human approval exports changesets only | Accepted | Binding |
+| [0006](./adr-0006-immutable-run-archives.md) | Immutable reconciliation run archives | Accepted | Binding |
+| [0007](./adr-0007-catalogue-reconciliation-price-replacement.md) | Standalone catalogue reconciliation and price replacement fixes | Accepted | Binding |
+| [0008](./adr-0008-reconciliation-item-classification-rules.md) | Reconciliation item classification rule precedence | Accepted | Binding |

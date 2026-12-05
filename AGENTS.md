@@ -11,7 +11,6 @@ Read before non-trivial changes:
 - `SCOPE.md`
 - `CONVENTIONS.md`
 - `adr/` - accepted decisions
-- `.specify/memory/constitution.md` - when doing Spec Kit feature work (billing principles and quality gates). Until the constitution is amended, `CONVENTIONS.md` and `.cursor/rules/testing.mdc` override it on test tooling (no Playwright).
 
 Also follow [`.cursor/rules/dotnet-build-quality.mdc`](.cursor/rules/dotnet-build-quality.mdc) for build and test gates.
 
@@ -42,7 +41,6 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 | Project skills | [`.agents/skills/`](.agents/skills/) (authored in git) |
 | .NET plugin bundles | `dotnet`, `dotnet-blazor`, `dotnet-test`, `dotnet-data`, `dotnet-nuget` |
 | Aspire workflow bundle | `aspire-skills/aspire` |
-| Spec Kit | `.cursor/skills/speckit-*` (installed by `specify init`) |
 | Fluent UI | `.cursor/skills/fluentui-blazor-usage/` |
 | `dotnet-inspect` companion | Vendored [`.agents/skills/dotnet-inspect/`](.agents/skills/dotnet-inspect/) ([richlander/dotnet-inspect](https://github.com/richlander/dotnet-inspect)) |
 
@@ -100,13 +98,14 @@ Do not add or remove NuGet packages unless the user has explicitly instructed th
 
 - xUnit v3, built-in `Assert`, NSubstitute; fixture and integration tests for ingestion and APIs.
 - Do **not** add Playwright, browser E2E projects, or a `playwright-cli` skill. Browser checks stay manual or in-editor when needed.
-- The constitution may still mention Playwright until amended; follow `CONVENTIONS.md` until then.
 
 ## Spec Kit
 
-The Dev Container includes the Specify CLI (`spec-kit` feature). Prerequisites scripts live under `.specify/scripts/powershell/` until the repo moves to `sh` (invoke with `pwsh`). Do not edit `.specify/` templates or Spec Kit skill sources unless the user explicitly asks.
+The Dev Container includes the Specify CLI (`spec-kit` feature). Repository Spec Kit assets (`.specify/`, `specs/`, `.cursor/skills/speckit-*`) are not checked in until Spec Kit is initialised again for the next product direction. Until then, use `GOALS.md`, `SCOPE.md`, and `adr/` for product constraints. Do not edit `.specify/` templates or Spec Kit skill sources unless the user explicitly asks.
 
-Typical flow:
+When `specs/` and `.specify/memory/constitution.md` are present, ground feature work in Spec Kit; where the constitution conflicts with this file on test tooling, `CONVENTIONS.md` wins until amended.
+
+Typical flow once Spec Kit is active:
 
 ```text
 /speckit-constitution → /speckit-specify → /speckit-plan → /speckit-tasks
@@ -118,13 +117,13 @@ Typical flow:
 | --- | --- |
 | [do-analyse-after-tasks.md](.cursor/commands/do-analyse-after-tasks.md) | Optional pre-implementation audit of spec/plan/tasks |
 | [do-implement.md](.cursor/commands/do-implement.md) | Implement `tasks.md` with branch, build/test, and PR conventions |
-| [do-converge-after-implement.md](.cursor/commands/do-converge-after-implement.md) | Optional post-implement gap pass |
+| [do-converge-after-implement.md](.cursor/commands/do-converge-after-implement.md) | Optional post-implementation gap pass |
 | [loop-code-review.md](.cursor/commands/loop-code-review.md) | Looped merge-readiness review |
 
 ## Task Routing
 
 - **Code** (`src/`, `tests/`): `CONVENTIONS.md` and path-scoped rules in `.cursor/rules/`.
-- **New product work:** Spec Kit under `specs/`; product code still follows `CONVENTIONS.md` and `implementation-guardrails`.
+- **New product work:** `GOALS.md`, `SCOPE.md`, ADRs, and `implementation-guardrails`; add Spec Kit under `specs/` when reintroduced.
 - **Documentation** (`**/*.md` except `adr/`): `project-documentation` skill.
 - **ADRs** (`adr/*.md`): ADR skill only.
 - **Feature specs** (`specs/**`): Spec Kit skills and constitution when present.

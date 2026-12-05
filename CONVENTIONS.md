@@ -5,7 +5,7 @@
 **Project:** BillDrift
 **Last updated:** 5 December 2026
 
-When in doubt, follow this file. Significant architecture changes need an ADR. For billing-specific principles in Spec Kit work, see `.specify/memory/constitution.md`; where it conflicts with this file on test tooling, this file wins until the constitution is amended.
+When in doubt, follow this file. Significant architecture changes need an ADR ([adr/README.md](adr/README.md)).
 
 ---
 
@@ -27,7 +27,6 @@ tests/
 ├── BillDrift.Infrastructure.Tests/
 └── BillDrift.Api.Tests/
 
-specs/          # Spec Kit feature folders
 adr/            # Architectural decision records
 ```
 
@@ -45,7 +44,7 @@ adr/            # Architectural decision records
 - **Async/await** for I/O; propagate `CancellationToken` on public async APIs.
 - **Treat warnings as errors** on domain, application, and infrastructure projects; other projects follow project files.
 - **XML documentation** on public API members in libraries with `TreatWarningsAsErrors`.
-- **Comments** on billing rules, parsers, reconciliation algorithms, and non-obvious behaviour (constitution expectation).
+- **Comments** on billing rules, parsers, reconciliation algorithms, and non-obvious behaviour.
 - **HTTP outbound calls:** use `IHttpClientFactory` and typed clients.
 
 ---
@@ -59,6 +58,17 @@ adr/            # Architectural decision records
 - Do **not** add Playwright, browser E2E projects, or the `playwright-cli` skill.
 - Do not unit-test Aspire AppHost resource modelling or orchestration.
 - Test methods: describe business outcomes; `Method_State_Expected` or narrative names are acceptable.
+
+---
+
+## Pragmatic simplicity
+
+- Start with the simplest design that meets the current requirement.
+- Do not introduce abstractions (interfaces, factories, mediators, extra project boundaries) unless at least one of the following applies:
+  - More than one active implementation exists or is being added.
+  - A test seam is required and concrete types cannot reasonably provide it.
+  - Duplication would remain without the abstraction.
+  - An external dependency must be isolated from domain or application logic.
 
 ---
 

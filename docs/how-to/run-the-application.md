@@ -34,11 +34,16 @@ Health endpoints exist on API and Web at `/health`.
 3. Review exceptions, classification, and catalogue checks as applicable.
 4. Create approval proposals, review them, and export approved changesets (no unattended Stripe writes; see [reconciliation workflow](../explanation/reconciliation-workflow.md)).
 
-Detailed UI validation scenarios: [specs/013-v1-mvp-ui/quickstart.md](../../specs/013-v1-mvp-ui/quickstart.md). Test fixtures live under `tests/fixtures/`.
+Exercise each primary workflow through the operator UI (imports, reconciliation run, exceptions, classification, catalogue checks, approval proposals, export). Test fixtures live under `tests/fixtures/` and back automated tests in `tests/BillDrift.*.Tests/`.
 
 ### 4. Operator identity in development
 
-Approval APIs use an operator context; development often sends `X-Operator-Id` on requests. Follow the approval feature quickstart for the current header convention: [specs/007-reconciliation-approval-workflow/quickstart.md](../../specs/007-reconciliation-approval-workflow/quickstart.md).
+Approval APIs resolve operator context on the server ([ADR-0005](../../adr/adr-0005-approval-exports-changesets-only.md)). In **Development** only, you may send:
+
+- `X-Operator-Id`: sets the operator identifier for the request.
+- `X-Operator-ReadOnly: true`: denies approval write access even if an id is present.
+
+Outside Development these headers are ignored. When authentication is wired in, use claims and the `ApprovalOperator` role (`OperatorContextResolver` in `BillDrift.Api`).
 
 ## Troubleshooting
 

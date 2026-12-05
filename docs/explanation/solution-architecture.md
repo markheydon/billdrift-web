@@ -40,9 +40,8 @@ Consume storage only through DI-registered clients from Aspire integration packa
 
 Operator pages use **Microsoft Fluent UI for Blazor** (v5). Patterns and component usage are documented in [`.cursor/skills/fluentui-blazor-usage/`](../../.cursor/skills/fluentui-blazor-usage/).
 
-## Spec Kit and ADRs
+## Architectural decisions
 
-- **Feature specs:** `specs/NNN-feature-name/` (spec, plan, tasks, contracts).
-- **Architectural decisions:** `adr/` (binding ADRs only when status is Accepted; see [adr/README.md](../../adr/README.md)).
+Binding design decisions live under [`adr/`](../../adr/). Read [adr/README.md](../../adr/README.md) first, then open an ADR when the index row matches your task.
 
-Significant architecture changes need an ADR before implementation diverges from documented intent.
+Significant architecture changes need an ADR before implementation diverges from documented intent. The accepted ADRs record persistence layout, the reconciliation engine, exception surfacing, approval export-only behaviour, run archive immutability, and catalogue reconciliation.

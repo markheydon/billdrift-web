@@ -2,13 +2,13 @@
 
 ## Audience
 
-Operators and contributors who need to understand what BillDrift does before diving into Spec Kit contracts or source code.
+Operators and contributors who need to understand what BillDrift does before diving into ADRs or source code.
 
 ## Problem
 
 Microsoft 365 resellers using Giacom often receive supplier billing that does not match Stripe subscription quantities, products, or prices. Manual spreadsheet reconciliation is slow and error-prone.
 
-BillDrift ingests both sides into a shared billing model, runs **deterministic** reconciliation (same inputs produce the same discrepancy set), surfaces mismatches with explainable proposed changes, and applies **no** corrective Stripe writes until a human approves (with optional dry-run on write paths when implemented).
+BillDrift ingests both sides into a shared billing model, runs **deterministic** reconciliation (same inputs produce the same discrepancy set), surfaces mismatches with explainable proposed changes, and applies **no** payment-provider API writes in this codebase. A human approves proposals and the system exports an approved changeset JSON for external apply.
 
 ## End-to-end flow
 
@@ -49,19 +49,21 @@ Aligned with [GOALS.md](../../GOALS.md):
 
 - **Determinism:** Reconciliation rules are unit-tested with fixtures; non-deterministic behaviour is a stop-work issue.
 - **Traceability:** Proposed changes should map to rules and field-level diffs.
-- **Human gate:** Approval is required before Stripe write paths; export-only corrective actions are acceptable where API writes are not yet enabled.
+- **Human gate:** Operators must approve proposals before an approved changeset is exported ([ADR-0005](../../adr/adr-0005-approval-exports-changesets-only.md)). This repository does not call payment-provider mutation APIs; applying exports to Stripe stays outside the codebase until scope and an ADR say otherwise.
 - **No implied partnership:** Documentation and UI must not suggest official Giacom or Stripe endorsement.
 
 ## Where behaviour is specified
 
-Feature behaviour is captured in Spec Kit folders under `specs/` (numbered features). Implementation spans:
+Architectural rules are in [`adr/`](../../adr/) (see [adr/README.md](../../adr/README.md)). Implementation spans:
 
 - **Domain and rules:** `BillDrift.Domain`, `BillDrift.Application`
 - **Persistence and parsers:** `BillDrift.Infrastructure`
 - **HTTP API:** `BillDrift.Api`
 - **Operator UI:** `BillDrift.Web` (Fluent UI Blazor)
 
-See [projects and features](../reference/projects-and-features.md) for a folder index.
+Key ADRs: engine determinism and matching ([ADR-0003](../../adr/adr-0003-reconciliation-engine-pipeline.md)), item classification ([ADR-0008](../../adr/adr-0008-reconciliation-item-classification-rules.md)), exception surfacing ([ADR-0004](../../adr/adr-0004-exception-surfacing-separate-from-mismatches.md)), approval export-only ([ADR-0005](../../adr/adr-0005-approval-exports-changesets-only.md)), storage layout ([ADR-0002](../../adr/adr-0002-azure-blob-and-table-persistence.md)).
+
+See [projects and features](../reference/projects-and-features.md) for a project map.
 
 ## Out of scope (unless scope changes)
 
